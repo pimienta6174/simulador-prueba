@@ -212,7 +212,7 @@ const TIPOS=[{k:'grupo',n:'Trabajo en grupo en clase',d:'Se hace dentro del sal�
 let tipo=null,entregas=[];
 const ESTT={atento:'Atento',distraido:'Distraído',celular:'Con el celular',confundido:'Confundido'};
 const $=i=>document.getElementById(i);
-let pob=null,est=[],hechos=new Set(),hist=[],t0=0,tick=null,fase='inicio',sample=null,tts=null,dict=null,ocupado=false;
+let hablando=false,pob=null,est=[],hechos=new Set(),hist=[],t0=0,tick=null,fase='inicio',sample=null,tts=null,dict=null,ocupado=false;
 const show=id=>{document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id))};
 $('pobs').innerHTML=Object.entries(POB).map(([k,o])=>`<button class="pob" data-k="${k}" aria-pressed="false"><b>${o.n}</b><span>${o.d}</span></button>`).join('');
 const listo=()=>{const f=!pob?'Primero elija una población (paso 1).':!tipo?'Elija el tipo de actividad.':$('act').value.trim().length<=10?'Escriba la actividad.':'';$('entrar').disabled=!!f;const x=$('falta');if(x)x.textContent=f};
@@ -263,17 +263,23 @@ async function hablar(lineas){
 function local(txt){
  const t=txt.toLowerCase(),r={reacciones:[],cumple:[],fase};
  const has=(...w)=>w.some(x=>t.includes(x));
- if(has('buenos días','buenas tardes','buenas noches','hola','bienvenid'))r.cumple.push('saludo');
- if(has('objetivo','vamos a aprender','al final de','propósito','hoy aprenderemos','hoy vamos'))r.cumple.push('objetivo');
- if(has('qué saben','que saben','alguna vez','cómo lo hacen','como lo hacen','qué hacen','qué creen'))r.cumple.push('previos');
- if(has('paso','primero','segundo','luego','por ejemplo','ingreso','gasto','ahorro'))r.cumple.push('explica');
- if(has('entendieron','quedó claro','quedo claro','me pueden decir','alguien me explica','repítame','muéstrenme'))r.cumple.push('verifica');
- if(has('en resumen','resumiendo','para terminar','recapitul','lo más importante'))r.cumple.push('cierre');
- for(const s of est){if((s.st==='celular'||s.st==='distraido'||s.st==='confundido')&&t.includes(s.n.toLowerCase())){r.cumple.push('atencion');r.reacciones.push({id:s.id,dice:'Sí, profe, aquí estoy. Perdón.',estado:'atento'})}}
- if(has('en grupo','formen','actividad','van a hacer','les voy a pedir'))r.cumple.push('actividad');
+ const pick=a=>a[Math.floor(Math.random()*a.length)];
+ const libre=()=>est.filter(x=>!r.reacciones.some(y=>y.id===x.id));
+ const dice=(s,txt,st)=>{if(s&&r.reacciones.length<2)r.reacciones.push({id:s.id,dice:txt,estado:st||s.st})};
+ const at=()=>libre().filter(x=>x.st==='atento'),dis=()=>libre().filter(x=>x.st!=='atento');
+ for(const s of est){if(t.includes(s.n.toLowerCase())){if(s.st!=='atento')r.cumple.push('atencion');
+  dice(s,s.st==='atento'?pick(['Sí, profe, yo en mi casa anoto lo que gasto, pero a veces se me olvida.','Pues yo creo que primero hay que saber cuánto le entra a uno.','Yo nunca he hecho uno, la verdad.']):pick(['Ay, perdón, profe. Sí, aquí estoy.','Uy, sí, profe, ¿me repite la pregunta?','Perdón, estaba con el celular. Ya le pongo atención.']),'atento')}}
+ if(has('buenos días','buenas tardes','buenas noches','hola','bienvenid')){r.cumple.push('saludo');for(const s of at().slice(0,2))dice(s,pick(['Buenos días, profe.','Buenas, ¿cómo le va?','Hola, profe.']))}
+ if(has('me llamo','mi nombre','soy ','les habla'))r.cumple.push('saludo');
+ if(has('objetivo','vamos a aprender','al final de','propósito','aprenderemos','hoy vamos','van a aprender','vamos a ver')){r.cumple.push('objetivo');dice(pick(at()),pick(['Listo, eso me sirve, porque a mí nunca me alcanza.','Ah, bueno. ¿Y eso es difícil?','Me parece bien.']))}
+ if(has('qué saben','que saben','alguna vez','cómo lo hacen','como lo hacen','qué hacen','que hacen','qué creen','que creen','quién ha','quien ha','ustedes')){r.cumple.push('previos');dice(pick(at()),pick(['Yo anoto en un cuaderno, pero no sé si eso es un presupuesto.','Yo hago las cuentas en la cabeza nomás.','La verdad no, profe, uno gasta y ya.']))}
+ if(has('paso','primero','segundo','luego','por ejemplo','ingreso','gasto','ahorro','fijo','variable')){r.cumple.push('explica');const c=libre().find(x=>x.st==='confundido');if(c)dice(c,pick(['Profe, ¿y qué es un gasto fijo?','No entendí bien la diferencia, ¿me la explica otra vez?']));else if(Math.random()<.5)dice(pick(at()),pick(['O sea que primero se anota lo que entra.','¿Y el arriendo cuenta como gasto fijo?']))}
+ if(has('entendieron','quedó claro','quedo claro','me pueden decir','alguien me explica','alguna pregunta','dudas','me cuentan')){r.cumple.push('verifica');dice(pick(at()),pick(['Sí, más o menos.','Yo sí entendí: lo que entra menos lo que sale.','¿Me repite la parte del ahorro?']))}
+ if(has('en resumen','resumiendo','para terminar','recapitul','lo más importante','para cerrar'))r.cumple.push('cierre');
+ if(has('en grupo','formen','actividad','van a hacer','les voy a pedir','debate','debatir')){r.cumple.push('actividad');dice(pick(at()),pick(['¿En grupos de cuántos, profe?','¿Y cuánto tiempo tenemos?','Listo, profe.']))}
  if(fase==='actividad'&&has('muy bien','faltó','falto','correcto','error','les quedó','mejorar'))r.cumple.push('retro');
- if(has('más despacio','repito','les repito','con calma','en sus palabras'))r.cumple.push('adapta');
- if(!r.reacciones.length){const s=est.find(x=>x.st==='atento');if(s)r.reacciones.push({id:s.id,dice:r.cumple.includes('saludo')?'Buenos días.':'Ajá…',estado:'atento'})}
+ if(has('despacio','repito','les repito','con calma','en sus palabras','sencillo','de la vida'))r.cumple.push('adapta');
+ if(!r.reacciones.length){const s=pick(at());if(s)dice(s,pick(['Ajá…','Mmm, ya.','Sí, profe.']));else{const d=dis()[0];if(d)dice(d,'…')}}
  return r;
 }
 async function turno(txt){
@@ -339,7 +345,7 @@ ${grupo?`Se arman en grupos (por ejemplo dos parejas, o todos juntos, según ten
 });
 $('frm').addEventListener('submit',e=>{e.preventDefault();const v=$('txt').value;$('txt').value='';turno(v)});
 $('terminar').addEventListener('click',async()=>{parar();if(yoStream){yoStream.getTracks().forEach(t=>t.stop());yoStream=null}
- clearInterval(tick);if(dict){try{await dict.stop()}catch(e){}}if(tts)try{tts.stop()}catch(e){}
+ clearInterval(tick);if(dict&&dict.stop){try{await dict.stop()}catch(e){}}if(window.__pausaMic)window.__pausaMic();if(tts)try{tts.stop()}catch(e){}
  finUpd();
  $('trans').textContent=hist.join('\n')||'Sin intervenciones.';
  $('calif').innerHTML=entregas.length?'<h2 style="font-size:20px">Califique las entregas</h2><p class="nota" style="margin:0">Fuera del salón: califique de 0 a 100 cada entrega con su instrumento y escriba la retroalimentación para cada participante.</p>'+entregas.map((x,i)=>{const s=est.find(e=>e.id===x.id);return `<div class="entrega"><b>${s.n}</b><div class="resp" id="r${i}"></div><label class="nota" for="n${i}">Nota (0 a 100)</label><input id="n${i}" type="number" min="0" max="100" inputmode="numeric"><label class="nota" for="f${i}">Retroalimentación</label><textarea id="f${i}" rows="3"></textarea></div>`}).join(''):'';
@@ -374,16 +380,25 @@ $('enviar').addEventListener('click',async()=>{
 (async()=>{try{sample=await claude.use('sample')}catch(e){}if(!sample)$('estIA').textContent='Sin IA: el simulador usa reglas básicas.'})();
 
 // Respaldo fuera del visor de Claude: voz a texto y voces del navegador
-const webDict=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;let r=null,on=false,cb={p:()=>{},f:()=>{},s:()=>{}};
- const mk=()=>{r=new SR();r.lang='es-CO';r.continuous=true;r.interimResults=true;
-  r.onresult=e=>{let p='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)cb.f({text:t.trim()});else p+=t}if(p)cb.p({text:p})};
-  r.onstart=()=>{on=true;cb.s({state:'listening'})};r.onend=()=>{on=false;cb.s({state:'idle'})};r.onerror=e=>{if(e.error==='not-allowed'){cb.err&&cb.err()}}};
- return{onPartial:f=>cb.p=f,onFinal:f=>cb.f=f,onState:f=>cb.s=f,onDenied:f=>cb.err=f,start:async()=>{mk();r.start()},stop:async()=>{if(r&&on)r.stop()}}};
+const webDict=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;return {web:true,SR}};
 const webTts=()=>{if(!window.speechSynthesis)return null;const pit={rounded:.9,airy:1.15,glassy:1};
  return{speak:(t,o={})=>new Promise(res=>{const u=new SpeechSynthesisUtterance(t);u.lang='es-CO';const vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.startsWith('es'));if(vs.length)u.voice=vs.find(v=>v.lang==='es-US'||v.lang==='es-CO')||vs[0];u.pitch=pit[o.voice]||1;u.onend=res;u.onerror=res;speechSynthesis.speak(u)}),stop:()=>speechSynthesis.cancel()}};
 (async()=>{try{tts=await claude.use('tts')}catch(e){}if(!tts)tts=webTts()})();
-(async()=>{try{dict=await claude.use('dictation')}catch(e){}if(!dict)dict=webDict();if(!dict)return;if(dict.onDenied)dict.onDenied(()=>{$('vivo').textContent='El navegador no dio permiso para el micrófono.'});
- const m=$('mic');m.hidden=false;let buf='';
+(async()=>{try{dict=await claude.use('dictation')}catch(e){}if(!dict)dict=webDict();if(!dict)return;
+ const m=$('mic');m.hidden=false;
+ if(dict.web){
+  let abierto=false,rec=null,vivoRec=false,cola=[];
+  const prender=()=>{if(!abierto||vivoRec||hablando)return;rec=new dict.SR();rec.lang='es-CO';rec.continuous=false;rec.interimResults=true;
+   rec.onresult=e=>{let p='',f='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)f+=t;else p+=t}if(p)$('vivo').textContent='Escuchando: '+p;if(f.trim())cola.push(f.trim())};
+   rec.onstart=()=>{vivoRec=true;if(!cola.length)$('vivo').textContent='Escuchando… hable con naturalidad.'};
+   rec.onend=()=>{vivoRec=false;enviar();setTimeout(prender,250)};
+   rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){abierto=false;m.setAttribute('aria-pressed','false');$('vivo').textContent='Chrome no dio permiso para el micrófono. Revise el candado junto a la dirección.'}};
+   try{rec.start()}catch(e){}};
+  const enviar=async()=>{if(!cola.length||ocupado)return;const v=cola.join(' ');cola=[];hablando=true;await turno(v);hablando=false;if(abierto){$('vivo').textContent='Escuchando… siga cuando quiera.';prender()}};
+  window.__pausaMic=()=>{abierto=false;m.setAttribute('aria-pressed','false');if(rec&&vivoRec)try{rec.abort()}catch(e){}};
+  m.addEventListener('click',()=>{abierto=!abierto;m.setAttribute('aria-pressed',abierto);if(abierto){if(tts)try{tts.stop()}catch(e){}prender()}else{try{rec&&rec.stop()}catch(e){}$('vivo').textContent='Micrófono apagado.'}});
+  return}
+ let buf='';
  dict.onPartial(({text})=>{$('vivo').textContent='Escuchando: '+buf+text});
  dict.onFinal(({text})=>{buf+=text+' ';$('txt').value=buf.trim()});
  dict.onState(({state})=>{m.setAttribute('aria-pressed',state==='listening');if(state==='idle'){const v=buf.trim();buf='';$('txt').value='';if(v)turno(v)}});
