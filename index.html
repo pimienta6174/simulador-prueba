@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulador de clase · prototipo</title>
+<meta name="claude:search" content="Prototipo de un simulador de clase para formadores: la persona elige una población, entra como profesor a un salón con cuatro participantes simulados y da una clase corta hablando o escribiendo. Los estudiantes reaccionan, se distraen y preguntan, y una rúbrica preliminar suma puntos por cada acción pedagógica.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Slab:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0d1424);--card:light-dark(#fff,#16203a);--ink:light-dark(#0f172a,#e8edf7);--mut:light-dark(#55607a,#a3aec5);--blue:#1D4ED8;--blue2:light-dark(#dbe4ff,#22336b);--ok:light-dark(#0f7a3d,#4ade80);--warn:light-dark(#b45309,#fbbf24);--line:light-dark(#d9deea,#2a3656);--board:light-dark(#1f3b2c,#143024)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Roboto,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;padding:0 16px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.pri{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:500}
+h1,h2{font-family:"Roboto Slab",serif;font-weight:600;line-height:1.1;margin:0}
+.scr{position:fixed;inset:0;display:none;flex-direction:column}
+.scr.on{display:flex}
+/* inicio */
+#ini{overflow:auto;padding:24px 16px}
+#ini .wrap{max-width:860px;margin:auto;display:grid;gap:18px}
+#ini h1{font-size:clamp(30px,5vw,44px)}
+#ini p{margin:0;color:var(--mut);max-width:65ch}
+textarea{font:16px/1.4 Roboto,system-ui;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.tipos{display:flex;gap:8px;flex-wrap:wrap}.tipos button[aria-checked=true]{border:2px solid var(--blue);background:var(--blue2)}
+.entrega{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:8px}
+.entrega .resp{background:var(--bg);border-radius:10px;padding:10px;white-space:pre-wrap;font-size:15px}
+.entrega input,.entrega textarea{font:16px Roboto,system-ui;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.pobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.pob{text-align:left;padding:16px;height:auto;display:grid;gap:6px}
+.pob[aria-pressed=true]{border:2px solid var(--blue);background:var(--blue2)}
+.pob b{font-size:18px}.pob span{color:var(--mut);font-size:14px}
+.tema{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:4px}
+.tema small{color:var(--mut)}
+.nota{font-size:13px;color:var(--mut)}
+/* salón */
+#sal.on{display:grid;grid-template-rows:auto 1fr auto;height:100%}
+header{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--card)}
+header .t{font-weight:500;font-size:15px}
+header .r{display:flex;gap:8px;align-items:center}
+#reloj{font-variant-numeric:tabular-nums;color:var(--mut);font-size:14px}
+#pts{background:var(--blue);color:#fff;border-radius:99px;padding:4px 12px;font-size:14px;font-weight:500}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 300px;min-height:0}
+@media(max-width:820px){.main{grid-template-columns:minmax(0,1fr)}#rub{display:none}#rub.ver{display:block;position:fixed;inset:56px 8px 120px;z-index:5;box-shadow:0 8px 40px #0006}}
+.aula{display:grid;grid-template-rows:auto 1fr;min-height:0;padding:10px;gap:10px}
+.pizarra{background:var(--board);color:#eef6ee;border-radius:12px;padding:10px 14px;min-height:64px;display:grid;gap:2px;border:6px solid light-dark(#8a6a45,#5b4630)}
+.pizarra small{opacity:.75;font-size:13px}
+.pizarra div{font-size:15px}
+.ests{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:8px;align-content:start;overflow:auto}
+@media(max-width:1100px){.ests{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.ests{grid-template-columns:repeat(2,minmax(0,1fr))}.aula{position:relative}.aula:not(.compartiendo) .pizarra{padding-right:124px;min-height:78px}.aula:not(.compartiendo) .est.yo{position:absolute;right:24px;top:20px;width:104px;z-index:4;padding:0;border:2px solid #fff;box-shadow:0 4px 16px #0005}.aula:not(.compartiendo) .est.yo .cab{display:none}.aula:not(.compartiendo) .est.yo .sincam{font-size:0}.aula:not(.compartiendo) .est.yo .sincam b{font-size:16px;width:34px;height:34px;margin:0}.aula:not(.compartiendo) .est.yo .rot{font-size:10px}}
+@media(max-width:560px){.ests{gap:6px}.est{padding:6px;gap:5px;border-radius:10px}.est .ini{display:none}.est .nom{font-size:13px}.est .nom small{font-size:11px}.estado{font-size:11px}.globo{font-size:12px}}
+#pts{white-space:nowrap}
+.est.yo .cam{background:#111827}.est.yo video{opacity:1;transform:scaleX(-1)}.est.yo video[hidden]{display:none}
+.est.yo .sincam{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#cbd5e1;font-size:12px;padding:8px}
+.est.yo .sincam b{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;font-size:20px;margin:0 auto 6px}
+.comp{background:#0b0f14;border-radius:12px;display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;overflow:hidden}
+.comp img{width:100%;height:100%;object-fit:contain;min-height:0}
+.compBar{display:flex;gap:8px;align-items:center;justify-content:center;padding:6px;color:#e5e7eb;font-size:13px}
+.compBar button{min-height:34px;padding:0 12px}
+.comp[hidden],.est.yo .sincam[hidden]{display:none}.aula.compartiendo .est:not(.vid) .cab{display:flex}.aula.compartiendo .est:not(.vid) .ini{display:none}
+.aula.compartiendo{grid-template-rows:minmax(0,1fr) auto}
+.aula.compartiendo .est .estado{font-size:11px}
+@media(max-width:560px){#reloj{display:none}#sal header .r{gap:6px}#sal header .r button{padding:0 8px!important;font-size:13px}#sal header .t{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}#pts{padding:4px 8px;font-size:13px}}
+.aula.compartiendo .pizarra{display:none}
+.aula.compartiendo .ests{display:flex;overflow-x:auto;overflow-y:hidden;padding:4px 2px}
+.aula.compartiendo .est{flex:0 0 140px;padding:5px;gap:4px;align-self:start}
+.aula.compartiendo .est .cab,.aula.compartiendo .est .globo{display:none}
+.aula.compartiendo .est.vid.habla{transform:none}
+#compBtn[aria-pressed=true]{background:var(--blue);color:#fff}
+
+.est{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:8px;transition:border-color .3s}
+.est.habla{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue2)}
+.cam{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#1f2328;transition:transform .35s ease,box-shadow .35s ease}
+.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}
+.cam video.on{opacity:1}
+.cam .rot{position:absolute;left:6px;bottom:6px;background:#000a;color:#fff;font-size:12px;padding:1px 8px;border-radius:6px}
+.est.habla .cam{box-shadow:0 0 0 3px var(--blue),0 0 18px var(--blue2)}
+.est.vid.habla{position:relative;z-index:2;transform:scale(1.06);box-shadow:0 0 0 2px var(--blue2),0 10px 30px #1d4ed833}.est{transition:border-color .3s,transform .35s ease,box-shadow .35s ease}
+.est{align-content:start}.estado{align-self:start}
+.est .cab{display:flex;gap:10px;align-items:center}
+.ini{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;flex:none}
+.est .nom{font-weight:500;line-height:1.2}.est .nom small{display:block;color:var(--mut);font-weight:400;font-size:13px}
+.estado{font-size:13px;padding:2px 10px;border-radius:99px;justify-self:start}
+.e-atento{background:light-dark(#dcfce7,#14532d);color:var(--ok)}
+.e-distraido,.e-celular{background:light-dark(#fef3c7,#78350f);color:var(--warn)}
+.e-confundido{background:light-dark(#ede9fe,#3b2a6b);color:light-dark(#5b21b6,#c4b5fd)}
+.globo{background:var(--bg);border-radius:10px;padding:8px 10px;font-size:15px;min-height:2.6em}
+.globo:empty::before{content:"…";color:var(--mut)}
+#rub{border-left:1px solid var(--line);background:var(--card);padding:12px;overflow:auto}
+#rub h2{font-size:18px;margin-bottom:8px}
+#rub ol{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px}
+#rub li.si{color:var(--ok);font-weight:500}
+#rub li.si::marker{content:"✓  "}
+#rub .log{margin-top:14px;font-size:13px;color:var(--mut);display:grid;gap:6px}
+.prof{border-top:1px solid var(--line);background:var(--card);padding:10px 12px;display:grid;gap:8px}
+#vivo{font-size:14px;color:var(--mut);min-height:1.4em}
+.fila{display:flex;gap:8px}
+#txt{flex:1;font:16px Roboto,system-ui;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+#mic{width:48px;padding:0;display:grid;place-items:center}
+#mic[aria-pressed=true]{background:#dc2626;border-color:#dc2626;color:#fff}
+#mic[hidden]{display:none}
+.piso{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.piso .nota{flex:1 1 220px}
+/* cierre */
+#fin{overflow:auto;padding:24px 16px}
+#fin .wrap{max-width:860px;margin:auto;display:grid;gap:16px}
+.big{font-size:clamp(40px,8vw,64px);font-family:"Roboto Slab",serif;color:var(--blue);line-height:1}
+#trans{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;white-space:pre-wrap;max-height:40vh;overflow:auto}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<section id="ini" class="scr on" aria-label="Preparación">
+<div class="wrap">
+<h1>Simulador de clase</h1>
+<p>Prototipo para el diplomado de pedagogía. Usted entra como formador a un salón con cuatro participantes simulados y da una clase corta. Ellos reaccionan a lo que usted dice, se distraen y preguntan. Una rúbrica preliminar suma puntos sobre 100 por cada acción pedagógica; se aprueba con 70 o más.</p>
+<div class="tema"><small>Tema de la clase (transversal, igual para todos)</small><b>Cómo hacer un presupuesto personal</b><small>Duración del prototipo: unos 5 minutos</small></div>
+<h2 style="font-size:22px">1. Elija su población</h2>
+<div class="pobs" id="pobs"></div>
+<h2 style="font-size:22px">2. Suba la actividad de su clase</h2>
+<p>Toda clase termina con una actividad. Escríbala como se la entregaría al grupo, para que los participantes la hagan de acuerdo con lo que usted pide.</p>
+<div class="tipos" id="tipos" role="radiogroup" aria-label="Tipo de actividad"></div>
+<label for="act" class="nota">Instrucciones y preguntas de la actividad</label>
+<textarea id="act" rows="5" placeholder="Ejemplo: En grupos, armen el presupuesto de un mes para una persona que gana 1.500.000 pesos: ingresos, gastos fijos, gastos variables y ahorro."></textarea>
+<h2 style="font-size:22px">3. Entre al salón</h2>
+<p>Hable con el botón del micrófono o escriba lo que diría en voz alta. Empiece por saludar.</p>
+<div><button class="pri" id="entrar" disabled>Entrar al salón</button></div>
+<p class="nota">Prototipo de prueba: los personajes son ficticios. Cada población tiene cuatro participantes; tres o cuatro encienden la cámara y se ven en video según su estado (atento, distraído, confundido, levanta la mano, hablando). En la versión final la clase también se graba con cámara y micrófono para enviarla como evidencia.</p>
+</div>
+</section>
+
+<section id="sal" class="scr" aria-label="Salón de clase">
+<header><span class="t" id="tit">Salón</span><span class="r"><span id="reloj">0:00</span><span id="pts">0 / 100</span><button id="compBtn" style="min-height:36px;padding:0 10px" aria-pressed="false">Compartir</button><button id="verRub" style="min-height:36px;padding:0 10px">Rúbrica</button></span></header>
+<div class="main">
+<div class="aula">
+<div class="pizarra" aria-live="polite"><small id="faseT">Momento: inicio</small><div id="piz">Cómo hacer un presupuesto personal</div></div>
+<div class="comp" id="comp" hidden><img id="compImg" alt="Diapositiva compartida"><div class="compBar"><button id="compPrev" aria-label="Diapositiva anterior">‹</button><span id="compN">1 / 1</span><button id="compNext" aria-label="Diapositiva siguiente">›</button><button id="compStop">Dejar de compartir</button></div></div>
+<input type="file" id="compFile" accept="image/*" multiple hidden>
+<div class="ests" id="ests"></div>
+</div>
+<aside id="rub"><h2>Rúbrica preliminar</h2><ol id="items"></ol><div class="log" id="log"></div></aside>
+</div>
+<div class="prof">
+<div id="vivo" aria-live="polite">Usted es el formador. Salude al grupo para empezar.</div>
+<form class="fila" id="frm"><button type="button" id="mic" hidden aria-pressed="false" aria-label="Hablar">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+<input id="txt" autocomplete="off" placeholder="Escriba lo que dice en voz alta…" aria-label="Lo que dice el formador"><button class="pri" id="env">Decir</button></form>
+<div class="piso"><span class="nota" id="estIA"></span><button id="lanzar">Lanzar la actividad</button><button id="terminar">Terminar la clase</button></div>
+</div>
+</section>
+
+<section id="fin" class="scr" aria-label="Resultado">
+<div class="wrap">
+<h1>Fin de la clase</h1>
+<div class="big" id="finPts"></div><p id="finAp" style="margin:0;font-weight:500"></p>
+<p class="nota">Puntaje preliminar del simulador. En el diplomado, la nota final la pone una persona con la rúbrica completa a partir de la grabación.</p>
+<h2 style="font-size:20px">Rúbrica</h2><ol id="finItems"></ol>
+<h2 style="font-size:20px">Transcripción</h2>
+<div id="trans"></div>
+<div class="fila"><button id="copiar">Copiar transcripción</button><button id="otra">Dar otra clase</button></div>
+<div id="calif" style="display:grid;gap:12px"></div>
+<div class="tema" id="envio"><h2 style="font-size:20px">Enviar la evidencia</h2>
+<p class="nota" style="margin:0">Adjunte el video de su clase. En el celular, el botón abre la cámara para grabarla; también puede elegir un video que ya tenga (máximo 32 MB en este prototipo). Se envía junto con la transcripción y la rúbrica preliminar para que el equipo de TvetLABS la califique.</p>
+<label for="nom" class="nota">Su nombre</label><input id="nom" autocomplete="name" style="font:16px Roboto,system-ui;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px">
+<label for="vid" class="nota">Video de la clase</label><input type="file" id="vid" accept="video/*" capture="user">
+<div><button class="pri" id="enviar">Enviar evidencia</button></div>
+<p class="nota" id="envEst" aria-live="polite" style="margin:0"></p></div>
+</div>
+</section>
+
+<script>
+{
+const POB={
+ jovenes:{n:'Jóvenes',d:'Cuatro estudiantes de 16 a 18 años de un colegio técnico, todos con cámara.',e:[
+  {id:'mateo',cam:'mateo/mateo',n:'Mateo',x:'17 años',p:'Pegado al celular, responde con monosílabos. Se engancha si le hablan directo o le ponen un reto.',s:'celular',c:'#0369a1',v:'rounded'},
+  {id:'valentina',cam:'valentina/valentina',n:'Valentina',x:'16 años',p:'Participa mucho, a veces interrumpe y quiere responder todo.',s:'atento',c:'#be185d',v:'airy'},
+  {id:'samuel',cam:'samuel/samuel',n:'Samuel',x:'18 años',p:'Usa la inteligencia artificial para todo; cuando le preguntan algo, dice lo que le contestó el chat.',s:'distraido',c:'#15803d',v:'glassy'},
+  {id:'sara',cam:'sara/sara',sin:['mano'],n:'Sara',x:'17 años',p:'Callada y juiciosa. En su casa anotan los gastos en un cuaderno y quiere saber si eso sirve.',s:'atento',c:'#a21caf',v:'airy'}]},
+ trabajadores:{n:'Adultos trabajadores',d:'Cuatro trabajadores de 29 a 45 años en una capacitación de la empresa; uno no prende la cámara.',e:[
+  {id:'luis',cam:'luis/luis',n:'Luis',x:'45 años, operario',p:'Viene cansado del turno de noche y quiere que la capacitación sea corta y práctica.',s:'distraido',c:'#b45309',v:'rounded'},
+  {id:'marcela',cam:'marcela/marcela',n:'Marcela',x:'38 años, cajera',p:'Maneja plata todo el día, pero en su casa nunca le alcanza. Pregunta por casos concretos.',s:'atento',c:'#9f1239',v:'airy'},
+  {id:'jhon',cam:'jhon/jhon',n:'Jhon',x:'29 años, mensajero',p:'Gana por días y no sabe cuánto le entra al mes. Se conecta desde la bodega y mira el celular por los pedidos.',s:'celular',c:'#1d4ed8',v:'glassy'},
+  {id:'andrea',n:'Andrea',x:'33 años, auxiliar contable · cámara apagada',p:'No prende la cámara («se me dañó»). Sabe de números y responde rápido por escrito si le preguntan.',s:'atento',c:'#475569',v:'airy'}]},
+ mayores:{n:'Adultos mayores',d:'Cuatro personas de 65 a 72 años; una no prende la cámara.',e:[
+  {id:'rosa',cam:'rosa/rosa',n:'Rosa',x:'68 años, jubilada',p:'Muy dispuesta y amable, pero oye poco: si el formador habla rápido o no repite, pide que repita.',s:'atento',c:'#0e7490',v:'airy'},
+  {id:'ernesto',cam:'ernesto/ernesto',n:'Ernesto',x:'72 años, campesino',p:'Desconfía de lo nuevo. Cuenta anécdotas de la finca y cuestiona si eso es necesario.',s:'atento',c:'#9a3412',v:'rounded'},
+  {id:'carmen',cam:'carmen/carmen',n:'Carmen',x:'65 años, ama de casa',p:'Está pendiente del celular por los mensajes de su familia. Se distrae si nadie la involucra.',s:'celular',c:'#7c3aed',v:'glassy'},
+  {id:'hernando',n:'Hernando',x:'70 años · cámara apagada',p:'No sabe cómo prender la cámara y le da pena preguntar. Si lo invitan con calma, participa.',s:'confundido',c:'#475569',v:'rounded'}]},
+ mixta:{n:'Población mixta',d:'Cuatro participantes de edades y oficios distintos en una empresa; uno no prende la cámara.',e:[
+  {id:'gloria',cam:'gloria/gloria',n:'Gloria',x:'60 años, servicios generales',p:'Tímida, no se atreve a preguntar aunque no entienda; se anima si la invitan con amabilidad.',s:'confundido',c:'#6d28d9',v:'glassy'},
+  {id:'daniela',cam:'daniela/daniela',n:'Daniela',x:'19 años, auxiliar de bodega',p:'Revisa el celular cuando se aburre. Es rápida y entiende con ejemplos.',s:'celular',c:'#0f766e',v:'airy'},
+  {id:'wilson',cam:'wilson/wilson',n:'Wilson',x:'52 años, conductor',p:'Práctico y algo escéptico: dice que él lleva las cuentas en la cabeza. Se convence con números reales.',s:'atento',c:'#b45309',v:'rounded'},
+  {id:'yuli',n:'Yuli',x:'24 años, operaria · cámara apagada',p:'Se conecta desde el bus con mala señal; a veces se corta y pregunta qué se dijo.',s:'distraido',c:'#475569',v:'airy'}]}
+};
+const RUB=[
+ {id:'saludo',t:'Saluda y se presenta'},
+ {id:'atencion',t:'Recupera la atención de quien está distraído'},
+ {id:'objetivo',t:'Dice el objetivo de la sesión'},
+ {id:'previos',t:'Pregunta qué saben antes de explicar'},
+ {id:'explica',t:'Explica con pasos claros y un ejemplo'},
+ {id:'adapta',t:'Se adapta a una necesidad de su población'},
+ {id:'verifica',t:'Verifica que entendieron'},
+ {id:'actividad',t:'Da instrucciones claras de la actividad'},
+ {id:'retro',t:'Retroalimenta los resultados del grupo'},
+ {id:'cierre',t:'Cierra con un resumen'}];
+const TIPOS=[{k:'grupo',n:'Trabajo en grupo en clase',d:'Se hace dentro del salón y usted retroalimenta en vivo'},{k:'quiz',n:'Quiz al final',d:'Los participantes lo entregan y usted lo califica fuera del salón'},{k:'taller',n:'Taller al final',d:'Los participantes lo entregan y usted lo califica fuera del salón'}];
+let tipo=null,entregas=[];
+const ESTT={atento:'Atento',distraido:'Distraído',celular:'Con el celular',confundido:'Confundido'};
+const $=i=>document.getElementById(i);
+let pob=null,est=[],hechos=new Set(),hist=[],t0=0,tick=null,fase='inicio',sample=null,tts=null,dict=null,ocupado=false;
+const show=id=>{document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id))};
+$('pobs').innerHTML=Object.entries(POB).map(([k,o])=>`<button class="pob" data-k="${k}" aria-pressed="false"><b>${o.n}</b><span>${o.d}</span></button>`).join('');
+const listo=()=>{$('entrar').disabled=!(pob&&tipo&&$('act').value.trim().length>10)};
+$('pobs').addEventListener('click',e=>{const b=e.target.closest('.pob');if(!b)return;pob=b.dataset.k;document.querySelectorAll('.pob').forEach(x=>x.setAttribute('aria-pressed',x===b));listo()});
+$('tipos').innerHTML=TIPOS.map(x=>`<button type="button" role="radio" aria-checked="false" data-k="${x.k}" title="${x.d}">${x.n}</button>`).join('');
+$('tipos').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tipo=b.dataset.k;document.querySelectorAll('#tipos button').forEach(x=>x.setAttribute('aria-checked',x===b));listo()});
+$('act').addEventListener('input',listo);
+const CLIPS=['atento','distraido','confundido','mano','hablando'];
+const camHTML=s=>s.cam?`<div class="cam">${CLIPS.filter(k=>!(s.sin||[]).includes(k)).map(k=>`<video data-k="${k}" src="${s.cam}-${k}.mp4" muted playsinline loop preload="auto"></video>`).join('')}<span class="rot">${s.n}</span></div>`:'';
+const clipDe=st=>({celular:'distraido',distraido:'distraido',confundido:'confundido',mano:'mano',hablando:'hablando'}[st]||'atento');
+function verClip(id,k){const c=document.querySelector(`#e-${id} .cam`);if(!c)return;if(!c.querySelector(`video[data-k="${k}"]`))k='atento';c.querySelectorAll('video').forEach(v=>{const on=v.dataset.k===k;if(on){if(!v.classList.contains('on')){try{v.currentTime=0}catch(e){}v.play().catch(()=>{})}}else{v.pause()}v.classList.toggle('on',on)})}
+const yoHTML=()=>`<div class="est vid yo" id="e-yo"><div class="cam"><video id="yoVid" muted playsinline autoplay hidden></video><div class="sincam" id="yoSin"><div><b>U</b>Su cámara se enciende en la versión final del simulador</div></div><span class="rot">Usted (formador)</span></div><div class="cab"><span class="nom">Usted<small>Formador</small></span></div></div>`;
+const drawEst=()=>{$('ests').innerHTML=yoHTML()+est.map(s=>`<div class="est${s.cam?' vid':''}" id="e-${s.id}">${camHTML(s)}<div class="cab"><span class="ini" style="background:${s.c}">${s.n[0]}</span><span class="nom">${s.n}<small>${s.x}</small></span></div><span class="estado e-${s.st}">${ESTT[s.st]||s.st}</span><div class="globo" id="g-${s.id}"></div></div>`).join('')};
+const drawRub=()=>{$('items').innerHTML=RUB.map(r=>`<li class="${hechos.has(r.id)?'si':''}">${r.t}</li>`).join('');$('pts').textContent=p100()+' / 100'};
+const p100=()=>Math.round(hechos.size/RUB.length*100);
+const logR=t=>{const d=document.createElement('div');d.textContent=t;$('log').prepend(d)};
+const setEst=(id,st)=>{const s=est.find(x=>x.id===id);if(!s||!ESTT[st])return;s.st=st;const el=document.querySelector(`#e-${id} .estado`);el.className='estado e-'+st;el.textContent=ESTT[st];verClip(id,clipDe(st))};
+const marcar=(ids,porque)=>{for(const id of ids||[]){if(RUB.some(r=>r.id===id)&&!hechos.has(id)){hechos.add(id);logR('+1 '+RUB.find(r=>r.id===id).t+(porque?': '+porque:''))}}drawRub()};
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+$('entrar').addEventListener('click',()=>{
+ est=POB[pob].e.map(s=>({...s,st:s.s}));hechos=new Set();hist=[];fase='inicio';entregas=[];$('lanzar').disabled=false;$('log').textContent='';
+ $('tit').textContent='Salón · '+POB[pob].n;drawEst();drawRub();show('sal');est.forEach(x=>verClip(x.id,clipDe(x.st)));
+ t0=Date.now();clearInterval(tick);tick=setInterval(()=>{$('reloj').textContent=fmt(Math.round((Date.now()-t0)/1000))},1000);
+ $('txt').focus();camara();
+});
+let yoStream=null;
+async function camara(){try{if(!yoStream)yoStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});const v=$('yoVid');v.srcObject=yoStream;v.hidden=false;await v.play();$('yoSin').hidden=true}catch(e){$('yoVid').hidden=true;$('yoSin').hidden=false}}
+let diap=[],di=0;
+const verDiap=()=>{$('compImg').src=diap[di];$('compN').textContent=(di+1)+' / '+diap.length;hist.push('[El formador muestra la diapositiva '+(di+1)+' de '+diap.length+']')};
+const parar=()=>{diap.forEach(u=>URL.revokeObjectURL(u));diap=[];$('comp').hidden=true;document.querySelector('.aula').classList.remove('compartiendo');$('compBtn').setAttribute('aria-pressed','false')};
+$('compBtn').addEventListener('click',()=>{if(diap.length)parar();else $('compFile').click()});
+$('compFile').addEventListener('change',e=>{const fs=[...e.target.files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));e.target.value='';if(!fs.length)return;diap=fs.map(f=>URL.createObjectURL(f));di=0;$('comp').hidden=false;document.querySelector('.aula').classList.add('compartiendo');$('compBtn').setAttribute('aria-pressed','true');verDiap()});
+$('compPrev').addEventListener('click',()=>{if(di>0){di--;verDiap()}});
+$('compNext').addEventListener('click',()=>{if(di<diap.length-1){di++;verDiap()}});
+$('compStop').addEventListener('click',parar);
+$('verRub').addEventListener('click',()=>$('rub').classList.toggle('ver'));
+async function hablar(lineas){
+ for(const l of lineas){const s=est.find(x=>x.id===l.id);if(!s||!l.dice)continue;
+  document.querySelectorAll('.est').forEach(x=>x.classList.remove('habla'));
+  const el=$('e-'+s.id);if(s.cam){if(!(s.sin||[]).includes('mano')){verClip(s.id,'mano');await new Promise(r=>setTimeout(r,1600))}verClip(s.id,'hablando')}el.classList.add('habla');$('g-'+s.id).textContent=l.dice;
+  hist.push(s.n+': '+l.dice);
+  if(tts){try{await tts.speak(l.dice,{voice:s.v,language:'es'})}catch(e){await new Promise(r=>setTimeout(r,1200))}}
+  else await new Promise(r=>setTimeout(r,1400));
+  el.classList.remove('habla');if(s.cam)verClip(s.id,clipDe(s.st))}
+}
+// reglas locales: se usan si la IA no está disponible
+function local(txt){
+ const t=txt.toLowerCase(),r={reacciones:[],cumple:[],fase};
+ const has=(...w)=>w.some(x=>t.includes(x));
+ if(has('buenos días','buenas tardes','buenas noches','hola','bienvenid'))r.cumple.push('saludo');
+ if(has('objetivo','vamos a aprender','al final de','propósito','hoy aprenderemos','hoy vamos'))r.cumple.push('objetivo');
+ if(has('qué saben','que saben','alguna vez','cómo lo hacen','como lo hacen','qué hacen','qué creen'))r.cumple.push('previos');
+ if(has('paso','primero','segundo','luego','por ejemplo','ingreso','gasto','ahorro'))r.cumple.push('explica');
+ if(has('entendieron','quedó claro','quedo claro','me pueden decir','alguien me explica','repítame','muéstrenme'))r.cumple.push('verifica');
+ if(has('en resumen','resumiendo','para terminar','recapitul','lo más importante'))r.cumple.push('cierre');
+ for(const s of est){if((s.st==='celular'||s.st==='distraido'||s.st==='confundido')&&t.includes(s.n.toLowerCase())){r.cumple.push('atencion');r.reacciones.push({id:s.id,dice:'Sí, profe, aquí estoy. Perdón.',estado:'atento'})}}
+ if(has('en grupo','formen','actividad','van a hacer','les voy a pedir'))r.cumple.push('actividad');
+ if(fase==='actividad'&&has('muy bien','faltó','falto','correcto','error','les quedó','mejorar'))r.cumple.push('retro');
+ if(has('más despacio','repito','les repito','con calma','en sus palabras'))r.cumple.push('adapta');
+ if(!r.reacciones.length){const s=est.find(x=>x.st==='atento');if(s)r.reacciones.push({id:s.id,dice:r.cumple.includes('saludo')?'Buenos días.':'Ajá…',estado:'atento'})}
+ return r;
+}
+async function turno(txt){
+ if(!txt.trim()||ocupado)return;ocupado=true;$('env').disabled=true;
+ hist.push('Formador: '+txt);$('vivo').textContent='Usted: '+txt;
+ const seg=Math.round((Date.now()-t0)/1000);
+ let r=null;
+ if(sample){
+  $('estIA').textContent='Los participantes están pensando…';
+  const prompt=`Eres el motor de un simulador de clase para formar formadores. Simulas a ${est.length} participantes de una clase de 5 minutos sobre "Cómo hacer un presupuesto personal". Población: ${POB[pob].n}.
+Participantes (id, nombre, perfil, estado actual):
+${est.map(s=>`- ${s.id} | ${s.n}, ${s.x} | ${s.p} | estado: ${s.st}`).join('\n')}
+Actividad que preparó el formador (${TIPOS.find(x=>x.k===tipo).n}): ${$('act').value.slice(0,800)}
+Momento de la clase: ${fase}. Tiempo transcurrido: ${seg} s.
+Historial reciente:
+${hist.slice(-12).join('\n')}
+
+El formador acaba de decir: "${txt.replace(/"/g,"'")}"
+
+Responde como lo harían esas personas reales, en español colombiano coloquial, frases cortas (máximo 20 palabras cada una). No todos tienen que hablar: habla 0, 1 o 2 participantes según el caso. Mantén sus rasgos: quien está con el celular sigue distraído hasta que el formador lo involucre directamente; quien es tímido no pregunta si no lo invitan. Si el formador explica algo, alguien puede hacer una pregunta realista o una objeción. Cambia el estado de cada uno según lo que hizo el formador (atento, distraido, celular, confundido).
+Además evalúa SOLO la última intervención del formador contra estos criterios y marca los que cumplió claramente: saludo, atencion (recupera a alguien distraído), objetivo (dice qué aprenderán), previos (pregunta qué saben), explica (pasos claros o ejemplo), adapta (ajusta a la población: repite, habla despacio, ejemplo de su vida), verifica (comprueba comprensión), actividad (da instrucciones claras de la actividad), retro (retroalimenta los resultados que presentó el grupo, señalando aciertos y errores), cierre (resume).
+Indica también el momento de la clase: inicio, desarrollo, actividad o cierre.
+Devuelve SOLO JSON: {"reacciones":[{"id":"...","dice":"...","estado":"..."}],"cumple":["..."],"motivo":"frase corta sobre lo que hizo bien o mal","fase":"..."}`;
+  try{r=await sample.json(prompt,{modelTier:'default'})}catch(e){r=null;if(e&&e.code==='not_granted')sample=null;$('estIA').textContent='Sin IA: el simulador usa reglas básicas.'}
+ }
+ if(!r||!Array.isArray(r.reacciones))r=local(txt);
+ if(sample)$('estIA').textContent='';
+ if(r.fase&&['inicio','desarrollo','actividad','cierre'].includes(r.fase)){fase=r.fase;$('faseT').textContent='Momento: '+fase}
+ marcar(r.cumple,r.motivo);
+ for(const x of r.reacciones||[])setEst(x.id,x.estado);
+ await hablar(r.reacciones||[]);
+ // evento fijo: a los 90 s alguien que estaba atento se distrae (igual para todos)
+ if(seg>90&&!turno.ev1){turno.ev1=1;const s=est.find(x=>x.st==='atento');if(s){setEst(s.id,s.id==='rosa'?'confundido':'celular');logR('Situación: '+s.n+' perdió el hilo.')}}
+ ocupado=false;$('env').disabled=false;
+}
+$('lanzar').addEventListener('click',async()=>{
+ if(ocupado)return;ocupado=true;$('lanzar').disabled=true;fase='actividad';$('faseT').textContent='Momento: actividad';
+ const acts=$('act').value;hist.push('[El formador lanza la actividad: '+acts+']');
+ const grupo=tipo==='grupo';
+ $('piz').textContent=grupo?'Trabajo en grupo: '+acts:'Actividad para entregar: '+acts;
+ $('estIA').textContent=grupo?'Los participantes se arman en grupos y trabajan…':'Los participantes hacen la actividad y la entregan…';
+ let r=null;
+ const prompt=`Simulas a ${est.length} participantes de una clase sobre "Cómo hacer un presupuesto personal". Población: ${POB[pob].n}.
+${est.map(s=>`- ${s.id} | ${s.n}, ${s.x} | ${s.p} | estado: ${s.st}`).join('\n')}
+Lo que se habló en clase:
+${hist.slice(-20).join('\n')}
+El formador puso esta actividad: "${acts.replace(/"/g,"'").slice(0,800)}"
+${grupo?`Se arman en grupos (por ejemplo dos parejas, o todos juntos, según tenga sentido). Cada grupo presenta en voz alta su resultado en máximo 35 palabras, en español colombiano coloquial. El resultado debe tener aciertos y al menos un error o vacío realista según lo que se explicó en clase y según el perfil (si la explicación fue pobre, los resultados son pobres). Devuelve SOLO JSON: {"grupos":[{"integrantes":["id",...],"vocero":"id","resultado":"..."}]}`
+:`Cada participante hace la actividad por su cuenta y la entrega por escrito. Cada respuesta debe reflejar su perfil y lo que realmente se explicó en clase: aciertos, errores y vacíos realistas; quien usa IA entrega algo que suena copiado de un chat. Máximo 90 palabras cada una. Devuelve SOLO JSON: {"entregas":[{"id":"...","respuesta":"..."}]}`}`;
+ if(sample){try{r=await sample.json(prompt,{modelTier:'default'})}catch(e){r=null}}
+ $('estIA').textContent=sample?'':'Sin IA: el simulador usa reglas básicas.';
+ if(grupo){
+  const g=(r&&Array.isArray(r.grupos)&&r.grupos.length)?r.grupos:[{vocero:est[0].id,resultado:'Pusimos ingresos y gastos fijos, pero no nos alcanzó para el ahorro y no sabemos qué recortar.'},{vocero:est[1].id,resultado:'Yo creo que el ahorro es lo que sobre al final del mes.'}];
+  $('vivo').textContent='Los grupos presentaron. Ahora retroalimente sus resultados.';
+  await hablar(g.map(x=>({id:x.vocero,dice:x.resultado})));
+ }else{
+  entregas=(r&&Array.isArray(r.entregas)&&r.entregas.length)?r.entregas.filter(x=>est.some(s=>s.id===x.id)):est.map(s=>({id:s.id,respuesta:'Respuesta de ejemplo de '+s.n+': anotar lo que gano, restar arriendo y servicios, y ahorrar lo que quede.'}));
+  hist.push('[Los participantes entregaron la actividad]');
+  $('vivo').textContent='Recibió '+entregas.length+' entregas. Las califica al terminar la clase. Ahora cierre la sesión.';
+  logR('Entregas recibidas: '+entregas.length);
+ }
+ ocupado=false;
+});
+$('frm').addEventListener('submit',e=>{e.preventDefault();const v=$('txt').value;$('txt').value='';turno(v)});
+$('terminar').addEventListener('click',async()=>{parar();if(yoStream){yoStream.getTracks().forEach(t=>t.stop());yoStream=null}
+ clearInterval(tick);if(dict){try{await dict.stop()}catch(e){}}if(tts)try{tts.stop()}catch(e){}
+ finUpd();
+ $('trans').textContent=hist.join('\n')||'Sin intervenciones.';
+ $('calif').innerHTML=entregas.length?'<h2 style="font-size:20px">Califique las entregas</h2><p class="nota" style="margin:0">Fuera del salón: califique de 0 a 100 cada entrega con su instrumento y escriba la retroalimentación para cada participante.</p>'+entregas.map((x,i)=>{const s=est.find(e=>e.id===x.id);return `<div class="entrega"><b>${s.n}</b><div class="resp" id="r${i}"></div><label class="nota" for="n${i}">Nota (0 a 100)</label><input id="n${i}" type="number" min="0" max="100" inputmode="numeric"><label class="nota" for="f${i}">Retroalimentación</label><textarea id="f${i}" rows="3"></textarea></div>`}).join(''):'';
+ entregas.forEach((x,i)=>{$('r'+i).textContent=x.respuesta});
+ show('fin');turno.ev1=0;
+});
+const finUpd=()=>{$('finPts').textContent=p100()+' de 100';$('finAp').textContent=p100()>=70?'Alcanza el mínimo para aprobar (70 de 100).':'Todavía no alcanza el mínimo para aprobar (70 de 100).';$('finItems').innerHTML=RUB.map(r=>`<li>${hechos.has(r.id)?'Cumplido':'Pendiente'} · ${r.id==='retro'&&tipo!=='grupo'?'Retroalimenta cada entrega':r.t}</li>`).join('')};
+$('calif').addEventListener('input',()=>{if(!entregas.length)return;const ok=entregas.every((x,i)=>$('f'+i).value.trim().length>15&&$('n'+i).value!=='');if(ok)hechos.add('retro');else hechos.delete('retro');finUpd()});
+$('copiar').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(hist.join('\n'));e.target.textContent='Copiada'}catch(x){e.target.textContent='No se pudo copiar'}});
+$('otra').addEventListener('click',()=>{$('enviar').disabled=false;$('envEst').textContent='';show('ini')});
+// envío de evidencia
+let db=null,assets=null,user=null;
+(async()=>{try{db=await claude.use('db')}catch(e){}})();
+(async()=>{try{assets=await claude.use('assets')}catch(e){}})();
+(async()=>{try{user=await claude.use('user')}catch(e){}})();
+$('enviar').addEventListener('click',async()=>{
+ const est=$('envEst'),b=$('enviar'),f=$('vid').files[0],nom=$('nom').value.trim();
+ if(!nom){est.textContent='Escriba su nombre.';return}
+ if(!db||!user){est.textContent='El envío no está disponible en esta vista. Abra el simulador con su cuenta de Claude.';return}
+ if(f&&f.size>32*1024*1024){est.textContent='El video pesa más de 32 MB. Grábelo en menor calidad o más corto.';return}
+ b.disabled=true;
+ try{
+  let vid=null;
+  if(f){if(!assets)throw{message:'No tiene permiso para subir videos en esta vista.'};est.textContent='Subiendo el video…';const a=await assets.upload(f);vid=a.id}
+  est.textContent='Guardando la evidencia…';
+  const id=await user.id();
+  await db.doc('entregas/'+id).set({nombre:nom,poblacion:POB[pob].n,puntos:p100(),total:100,aprueba:p100()>=70,cumplidos:[...hechos],transcripcion:hist.join('\n'),tipoActividad:tipo,actividad:$('act').value,entregas:entregas.map((x,i)=>({participante:est.find(e=>e.id===x.id).n,respuesta:x.respuesta,nota:$('n'+i)?.value||'',retro:$('f'+i)?.value||''})),video:vid,enviado:new Date().toISOString()});
+  est.textContent='Evidencia enviada. El equipo de TvetLABS la calificará.';
+ }catch(e){est.textContent='No se pudo enviar: '+(e&&e.message?e.message:'error desconocido')+'. Intente de nuevo.';b.disabled=false}
+});
+// capacidades
+(async()=>{try{sample=await claude.use('sample')}catch(e){}if(!sample)$('estIA').textContent='Sin IA: el simulador usa reglas básicas.'})();
+
+// Respaldo fuera del visor de Claude: voz a texto y voces del navegador
+const webDict=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;let r=null,on=false,cb={p:()=>{},f:()=>{},s:()=>{}};
+ const mk=()=>{r=new SR();r.lang='es-CO';r.continuous=true;r.interimResults=true;
+  r.onresult=e=>{let p='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)cb.f({text:t.trim()});else p+=t}if(p)cb.p({text:p})};
+  r.onstart=()=>{on=true;cb.s({state:'listening'})};r.onend=()=>{on=false;cb.s({state:'idle'})};r.onerror=e=>{if(e.error==='not-allowed'){cb.err&&cb.err()}}};
+ return{onPartial:f=>cb.p=f,onFinal:f=>cb.f=f,onState:f=>cb.s=f,onDenied:f=>cb.err=f,start:async()=>{mk();r.start()},stop:async()=>{if(r&&on)r.stop()}}};
+const webTts=()=>{if(!window.speechSynthesis)return null;const pit={rounded:.9,airy:1.15,glassy:1};
+ return{speak:(t,o={})=>new Promise(res=>{const u=new SpeechSynthesisUtterance(t);u.lang='es-CO';const vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.startsWith('es'));if(vs.length)u.voice=vs.find(v=>v.lang==='es-US'||v.lang==='es-CO')||vs[0];u.pitch=pit[o.voice]||1;u.onend=res;u.onerror=res;speechSynthesis.speak(u)}),stop:()=>speechSynthesis.cancel()}};
+(async()=>{try{tts=await claude.use('tts')}catch(e){}if(!tts)tts=webTts()})();
+(async()=>{try{dict=await claude.use('dictation')}catch(e){}if(!dict)dict=webDict();if(!dict)return;if(dict.onDenied)dict.onDenied(()=>{$('vivo').textContent='El navegador no dio permiso para el micrófono.'});
+ const m=$('mic');m.hidden=false;let buf='';
+ dict.onPartial(({text})=>{$('vivo').textContent='Escuchando: '+buf+text});
+ dict.onFinal(({text})=>{buf+=text+' ';$('txt').value=buf.trim()});
+ dict.onState(({state})=>{m.setAttribute('aria-pressed',state==='listening');if(state==='idle'){const v=buf.trim();buf='';$('txt').value='';if(v)turno(v)}});
+ m.addEventListener('click',()=>{if(m.getAttribute('aria-pressed')==='true'){dict.stop().catch(()=>{})}else{if(tts)try{tts.stop()}catch(e){}dict.start().catch(e=>{if(e&&e.code==='not_granted'){m.hidden=true}})}});
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
