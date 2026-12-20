@@ -48,7 +48,7 @@ header .r{display:flex;gap:8px;align-items:center}
 .aula{display:grid;grid-template-rows:auto 1fr;min-height:0;padding:10px;gap:10px}
 .pizarra{background:var(--board);color:#eef6ee;border-radius:12px;padding:10px 14px;min-height:64px;display:grid;gap:2px;border:6px solid light-dark(#8a6a45,#5b4630)}
 .pizarra small{opacity:.75;font-size:13px}
-.pizarra div{font-size:15px}
+.pizarra div{font-size:15px}.pizarra .pizAct{font-size:13px;opacity:.85}
 .ests{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:8px;align-content:start;overflow:auto}
 @media(max-width:1100px){.ests{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.ests{grid-template-columns:repeat(2,minmax(0,1fr))}.aula{position:relative}.aula:not(.compartiendo) .pizarra{padding-right:124px;min-height:78px}.aula:not(.compartiendo) .est.yo{position:absolute;right:24px;top:20px;width:104px;z-index:4;padding:0;border:2px solid #fff;box-shadow:0 4px 16px #0005}.aula:not(.compartiendo) .est.yo .cab{display:none}.aula:not(.compartiendo) .est.yo .sincam{font-size:0}.aula:not(.compartiendo) .est.yo .sincam b{font-size:16px;width:34px;height:34px;margin:0}.aula:not(.compartiendo) .est.yo .rot{font-size:10px}}
@@ -126,7 +126,7 @@ header .r{display:flex;gap:8px;align-items:center}
 <p>Toda clase termina con una actividad. Escríbala como se la entregaría al grupo, para que los participantes la hagan de acuerdo con lo que usted pide.</p>
 <div class="tipos" id="tipos" role="radiogroup" aria-label="Tipo de actividad"></div>
 <label for="act" class="nota">Instrucciones y preguntas de la actividad</label>
-<textarea id="act" rows="5" placeholder="Ejemplo: En grupos, armen el presupuesto de un mes para una persona que gana 1.500.000 pesos: ingresos, gastos fijos, gastos variables y ahorro."></textarea>
+<textarea id="act" rows="5" placeholder="Ejemplo: En grupos, armen el presupuesto de un mes para una persona que gana 1.500.000 pesos: ingresos, gastos fijos, gastos variables y ahorro.">Debate en grupos sobre estrategias para la gestión de las finanzas personales: cada grupo propone dos estrategias para que el dinero alcance todo el mes (por ejemplo, anotar los gastos o separar el ahorro apenas llega el pago) y explica por qué le sirve a una persona como ellos.</textarea>
 <h2 style="font-size:22px">3. Entre al salón</h2>
 <p>Hable con el botón del micrófono o escriba lo que diría en voz alta. Empiece por saludar.</p>
 <div><button class="pri" id="entrar" disabled>Entrar al salón</button></div>
@@ -138,7 +138,7 @@ header .r{display:flex;gap:8px;align-items:center}
 <header><span class="t" id="tit">Salón</span><span class="r"><span id="reloj">0:00</span><span id="pts">0 / 100</span><button id="compBtn" style="min-height:36px;padding:0 10px" aria-pressed="false">Compartir</button><button id="verRub" style="min-height:36px;padding:0 10px">Rúbrica</button></span></header>
 <div class="main">
 <div class="aula">
-<div class="pizarra" aria-live="polite"><small id="faseT">Momento: inicio</small><div id="piz">Cómo hacer un presupuesto personal</div></div>
+<div class="pizarra" aria-live="polite"><small id="faseT">Momento: inicio</small><div id="piz">Cómo hacer un presupuesto personal</div><div id="pizAct" class="pizAct"></div></div>
 <div class="comp" id="comp" hidden><img id="compImg" alt="Diapositiva compartida"><div class="compBar"><button id="compPrev" aria-label="Diapositiva anterior">‹</button><span id="compN">1 / 1</span><button id="compNext" aria-label="Diapositiva siguiente">›</button><button id="compStop">Dejar de compartir</button></div></div>
 <input type="file" id="compFile" accept="image/*" multiple hidden>
 <div class="ests" id="ests"></div>
@@ -220,6 +220,7 @@ $('pobs').addEventListener('click',e=>{const b=e.target.closest('.pob');if(!b)re
 $('tipos').innerHTML=TIPOS.map(x=>`<button type="button" role="radio" aria-checked="false" data-k="${x.k}" title="${x.d}">${x.n}</button>`).join('');
 $('tipos').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tipo=b.dataset.k;document.querySelectorAll('#tipos button').forEach(x=>x.setAttribute('aria-checked',x===b));listo()});
 $('act').addEventListener('input',listo);
+tipo='grupo';document.querySelector('#tipos button[data-k=grupo]').setAttribute('aria-checked','true');listo();
 const CLIPS=['atento','distraido','confundido','mano','hablando'];
 const camHTML=s=>s.cam?`<div class="cam">${CLIPS.filter(k=>!(s.sin||[]).includes(k)).map(k=>`<video data-k="${k}" src="${s.cam}-${k}.mp4" muted playsinline loop preload="auto"></video>`).join('')}<span class="rot">${s.n}</span></div>`:'';
 const clipDe=st=>({celular:'distraido',distraido:'distraido',confundido:'confundido',mano:'mano',hablando:'hablando'}[st]||'atento');
@@ -234,7 +235,7 @@ const marcar=(ids,porque)=>{for(const id of ids||[]){if(RUB.some(r=>r.id===id)&&
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 $('entrar').addEventListener('click',()=>{
  est=POB[pob].e.map(s=>({...s,st:s.s}));hechos=new Set();hist=[];fase='inicio';entregas=[];$('lanzar').disabled=false;$('log').textContent='';
- $('tit').textContent='Salón · '+POB[pob].n;drawEst();drawRub();show('sal');est.forEach(x=>verClip(x.id,clipDe(x.st)));
+ $('tit').textContent='Salón · '+POB[pob].n;$('pizAct').textContent='Actividad: '+$('act').value.trim().split(/[.:]/)[0];drawEst();drawRub();show('sal');est.forEach(x=>verClip(x.id,clipDe(x.st)));
  t0=Date.now();clearInterval(tick);tick=setInterval(()=>{$('reloj').textContent=fmt(Math.round((Date.now()-t0)/1000))},1000);
  $('txt').focus();camara();
 });
