@@ -58,7 +58,7 @@ header .r{display:flex;gap:8px;align-items:center}
 .est.yo .sincam{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#cbd5e1;font-size:12px;padding:8px}
 .est.yo .sincam b{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;font-size:20px;margin:0 auto 6px}
 .comp{background:#0b0f14;border-radius:12px;display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;overflow:hidden}
-.comp img{width:100%;height:100%;object-fit:contain;min-height:0}
+.comp img,.comp video{width:100%;height:100%;object-fit:contain;min-height:0}.comp img[hidden],.comp video[hidden]{display:none}
 .compBar{display:flex;gap:8px;align-items:center;justify-content:center;padding:6px;color:#e5e7eb;font-size:13px}
 .compBar button{min-height:34px;padding:0 12px}
 .comp[hidden],.est.yo .sincam[hidden]{display:none}.aula.compartiendo .est:not(.vid) .cab{display:flex}.aula.compartiendo .est:not(.vid) .ini{display:none}
@@ -100,7 +100,7 @@ header .r{display:flex;gap:8px;align-items:center}
 #vivo{font-size:14px;color:var(--mut);min-height:1.4em}
 .fila{display:flex;gap:8px}
 #txt{flex:1;font:16px Roboto,system-ui;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
-#mic{width:48px;padding:0;display:grid;place-items:center}
+
 #mic[aria-pressed=true]{background:#dc2626;border-color:#dc2626;color:#fff}
 #mic[hidden]{display:none}
 .piso{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
@@ -111,6 +111,35 @@ header .r{display:flex;gap:8px;align-items:center}
 .big{font-size:clamp(40px,8vw,64px);font-family:"Roboto Slab",serif;color:var(--blue);line-height:1}
 #trans{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;white-space:pre-wrap;max-height:40vh;overflow:auto}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.barra{display:flex;gap:6px;justify-content:center;flex-wrap:nowrap;overflow-x:auto}
+.bb{display:grid;justify-items:center;gap:2px;min-width:64px;padding:6px 8px;min-height:56px;font-size:12px;border-radius:12px}
+.bb[aria-pressed=true]{background:var(--blue2);border-color:var(--blue)}
+#mic[aria-pressed=true]{background:#dc2626;border-color:#dc2626;color:#fff}
+#camBtn[aria-pressed=false]{background:#7f1d1d;border-color:#7f1d1d;color:#fff}
+.bb.salir{background:#b91c1c;border-color:#b91c1c;color:#fff}
+.bb:disabled{opacity:.45}
+.menu{position:fixed;bottom:120px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:6px;z-index:9;box-shadow:0 10px 40px #0007;min-width:240px}
+.menu[hidden]{display:none}
+.menu button{text-align:left}.menu button[aria-pressed=true]{background:#7f1d1d;color:#fff;border-color:#7f1d1d}
+.tabs{display:flex;gap:6px;margin-bottom:8px}.tabs button{flex:1;min-height:36px}.tabs button[aria-selected=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+#rub{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.panel{min-height:0;overflow:auto}.panel[hidden]{display:none}
+#pChat{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px}#pChat[hidden]{display:none}
+#chatLog{overflow:auto;display:flex;flex-direction:column;gap:6px;font-size:14px}
+#chatLog .m{background:var(--bg);border-radius:10px;padding:6px 10px}#chatLog .m b{font-weight:500;display:block;font-size:12px;color:var(--mut)}
+#chatLog .m.yo{background:var(--blue2);align-self:flex-end}
+#txt{flex:1;font:16px Roboto,system-ui;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.est .ico{position:absolute;right:6px;top:6px;background:#000a;color:#fff;border-radius:6px;font-size:11px;padding:1px 6px}
+.est.mute .cam::after{content:"Silenciado";position:absolute;right:6px;top:6px;background:#b91c1c;color:#fff;border-radius:6px;font-size:11px;padding:1px 6px}
+.est.ruido .cam{box-shadow:0 0 0 3px #f59e0b}
+.est.ruido .cam::before{content:"Ruido de fondo";position:absolute;left:6px;top:6px;background:#f59e0b;color:#111;border-radius:6px;font-size:11px;padding:1px 6px;z-index:2}
+.est.camoff .cam video{opacity:0!important}
+.est.camoff .cam .off{display:grid}
+.cam .off{display:none;position:absolute;inset:0;place-items:center;color:#cbd5e1;font-size:12px;text-align:center}
+.est.yo.camoff #yoVid{display:none}
+@media(max-width:480px){.bb span{display:none}.bb{min-width:44px;min-height:46px;padding:0 6px}.barra{gap:4px}}
+@media(max-width:820px){#rub.ver{display:grid}.bb{min-width:52px;padding:4px 4px;font-size:11px}.menu{bottom:110px}}
 </style>
 </head>
 <body>
@@ -135,22 +164,33 @@ header .r{display:flex;gap:8px;align-items:center}
 </section>
 
 <section id="sal" class="scr" aria-label="Salón de clase">
-<header><span class="t" id="tit">Salón</span><span class="r"><span id="reloj">0:00</span><span id="pts">0 / 100</span><button id="compBtn" style="min-height:36px;padding:0 10px" aria-pressed="false">Compartir</button><button id="verRub" style="min-height:36px;padding:0 10px">Rúbrica</button></span></header>
+<header><span class="t" id="tit">Salón</span><span class="r"><span id="reloj">0:00</span><span id="pts">0 / 100</span><button id="verRub" style="min-height:36px;padding:0 10px">Rúbrica</button></span></header>
 <div class="main">
 <div class="aula">
 <div class="pizarra" aria-live="polite"><small id="faseT">Momento: inicio</small><div id="piz">Cómo hacer un presupuesto personal</div><div id="pizAct" class="pizAct"></div></div>
-<div class="comp" id="comp" hidden><img id="compImg" alt="Diapositiva compartida"><div class="compBar"><button id="compPrev" aria-label="Diapositiva anterior">‹</button><span id="compN">1 / 1</span><button id="compNext" aria-label="Diapositiva siguiente">›</button><button id="compStop">Dejar de compartir</button></div></div>
+<div class="comp" id="comp" hidden><img id="compImg" alt="Diapositiva compartida"><video id="compVid" muted playsinline autoplay hidden></video><div class="compBar"><button id="compPrev" aria-label="Diapositiva anterior">‹</button><span id="compN">1 / 1</span><button id="compNext" aria-label="Diapositiva siguiente">›</button><button id="compStop">Dejar de compartir</button></div></div>
 <input type="file" id="compFile" accept="image/*" multiple hidden>
 <div class="ests" id="ests"></div>
 </div>
-<aside id="rub"><h2>Rúbrica preliminar</h2><ol id="items"></ol><div class="log" id="log"></div></aside>
+<aside id="rub"><div class="tabs" role="tablist"><button role="tab" id="tabChat" aria-selected="true">Chat</button><button role="tab" id="tabRub" aria-selected="false">Rúbrica</button></div>
+<div id="pChat" class="panel"><div id="chatLog" aria-live="polite"></div><form class="fila" id="frm"><input id="txt" autocomplete="off" placeholder="Escriba en el chat…" aria-label="Mensaje en el chat"><button class="pri" id="env">Enviar</button></form></div>
+<div id="pRub" class="panel" hidden><h2>Rúbrica preliminar</h2><ol id="items"></ol><div class="log" id="log"></div></div></aside>
 </div>
 <div class="prof">
 <div id="vivo" aria-live="polite">Usted es el formador. Salude al grupo para empezar.</div>
-<form class="fila" id="frm"><button type="button" id="mic" hidden aria-pressed="false" aria-label="Hablar">
-<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
-<input id="txt" autocomplete="off" placeholder="Escriba lo que dice en voz alta…" aria-label="Lo que dice el formador"><button class="pri" id="env">Decir</button></form>
-<div class="piso"><span class="nota" id="estIA"></span><button id="lanzar">Lanzar la actividad</button><button id="terminar">Terminar la clase</button></div>
+
+<div class="barra" role="toolbar" aria-label="Controles de la clase">
+<button id="mic" class="bb" aria-pressed="false" disabled title="El micrófono no está disponible en esta vista; use el chat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Micrófono</span></button>
+<button id="camBtn" class="bb" aria-pressed="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Cámara</span></button>
+<button id="compBtn" class="bb" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 14V8M9 11l3-3 3 3M8 21h8"/></svg><span>Compartir</span></button>
+<button id="mutBtn" class="bb" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg><span>Silenciar</span></button>
+<button id="chatBtn" class="bb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z"/></svg><span>Chat</span></button>
+<button id="lanzar" class="bb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15l3 3-3 3"/></svg><span>Actividad</span></button>
+<button id="terminar" class="bb salir"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/></svg><span>Terminar</span></button>
+</div>
+<div class="menu" id="mutMenu" hidden></div>
+<div class="menu" id="compMenu" hidden><button id="compPant">Compartir toda la pantalla</button><button id="compImgs">Subir diapositivas (imágenes)</button></div>
+<span class="nota" id="estIA"></span>
 </div>
 </section>
 
@@ -222,7 +262,7 @@ $('tipos').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('act').addEventListener('input',listo);
 tipo='grupo';document.querySelector('#tipos button[data-k=grupo]').setAttribute('aria-checked','true');listo();
 const CLIPS=['atento','distraido','confundido','mano','hablando'];
-const camHTML=s=>s.cam?`<div class="cam">${CLIPS.filter(k=>!(s.sin||[]).includes(k)).map(k=>`<video data-k="${k}" src="${s.cam}-${k}.mp4" muted playsinline loop preload="auto"></video>`).join('')}<span class="rot">${s.n}</span></div>`:'';
+const camHTML=s=>s.cam?`<div class="cam">${CLIPS.filter(k=>!(s.sin||[]).includes(k)).map(k=>`<video data-k="${k}" src="${s.cam}-${k}.mp4" muted playsinline loop preload="auto"></video>`).join('')}<div class="off">Cámara apagada</div><span class="rot">${s.n}</span></div>`:'';
 const clipDe=st=>({celular:'distraido',distraido:'distraido',confundido:'confundido',mano:'mano',hablando:'hablando'}[st]||'atento');
 function verClip(id,k){const c=document.querySelector(`#e-${id} .cam`);if(!c)return;if(!c.querySelector(`video[data-k="${k}"]`))k='atento';c.querySelectorAll('video').forEach(v=>{const on=v.dataset.k===k;if(on){if(!v.classList.contains('on')){try{v.currentTime=0}catch(e){}v.play().catch(()=>{})}}else{v.pause()}v.classList.toggle('on',on)})}
 const yoHTML=()=>`<div class="est vid yo" id="e-yo"><div class="cam"><video id="yoVid" muted playsinline autoplay hidden></video><div class="sincam" id="yoSin"><div><b>U</b>Su cámara se enciende en la versión final del simulador</div></div><span class="rot">Usted (formador)</span></div><div class="cab"><span class="nom">Usted<small>Formador</small></span></div></div>`;
@@ -237,26 +277,66 @@ $('entrar').addEventListener('click',()=>{
  est=POB[pob].e.map(s=>({...s,st:s.s}));hechos=new Set();hist=[];fase='inicio';entregas=[];$('lanzar').disabled=false;$('log').textContent='';
  $('tit').textContent='Salón · '+POB[pob].n;$('pizAct').textContent='Actividad: '+$('act').value.trim().split(/[.:]/)[0];drawEst();drawRub();show('sal');est.forEach(x=>verClip(x.id,clipDe(x.st)));
  t0=Date.now();clearInterval(tick);tick=setInterval(()=>{$('reloj').textContent=fmt(Math.round((Date.now()-t0)/1000))},1000);
- $('txt').focus();camara();
+ camara();iniciarVida();chat('Sistema','La clase empezó. Puede hablar con el micrófono o escribir aquí.');
 });
 let yoStream=null;
 async function camara(){try{if(!yoStream)yoStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});const v=$('yoVid');v.srcObject=yoStream;v.hidden=false;await v.play();$('yoSin').hidden=true}catch(e){$('yoVid').hidden=true;$('yoSin').hidden=false}}
 let diap=[],di=0;
 const verDiap=()=>{$('compImg').src=diap[di];$('compN').textContent=(di+1)+' / '+diap.length;hist.push('[El formador muestra la diapositiva '+(di+1)+' de '+diap.length+']')};
-const parar=()=>{diap.forEach(u=>URL.revokeObjectURL(u));diap=[];$('comp').hidden=true;document.querySelector('.aula').classList.remove('compartiendo');$('compBtn').setAttribute('aria-pressed','false')};
-$('compBtn').addEventListener('click',()=>{if(diap.length)parar();else $('compFile').click()});
-$('compFile').addEventListener('change',e=>{const fs=[...e.target.files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));e.target.value='';if(!fs.length)return;diap=fs.map(f=>URL.createObjectURL(f));di=0;$('comp').hidden=false;document.querySelector('.aula').classList.add('compartiendo');$('compBtn').setAttribute('aria-pressed','true');verDiap()});
+let pant=null;
+const compOn=()=>{$('comp').hidden=false;document.querySelector('.aula').classList.add('compartiendo');$('compBtn').setAttribute('aria-pressed','true')};
+const parar=()=>{diap.forEach(u=>URL.revokeObjectURL(u));diap=[];if(pant){pant.getTracks().forEach(t=>t.stop());pant=null;hist.push('[El formador deja de compartir la pantalla]')}$('compVid').hidden=true;$('compImg').hidden=false;$('comp').hidden=true;document.querySelector('.aula').classList.remove('compartiendo');$('compBtn').setAttribute('aria-pressed','false')};
+const cerrarMenus=()=>{['mutMenu','compMenu'].forEach(i=>$(i).hidden=true);$('mutBtn').setAttribute('aria-expanded','false')};
+if(!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia))$('compPant').hidden=true;
+$('compBtn').addEventListener('click',()=>{if(diap.length||pant){parar();return}const h=$('compMenu').hidden;cerrarMenus();$('compMenu').hidden=!h});
+$('compImgs').addEventListener('click',()=>{cerrarMenus();$('compFile').click()});
+$('compPant').addEventListener('click',async()=>{cerrarMenus();try{pant=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false});const v=$('compVid');v.srcObject=pant;v.hidden=false;$('compImg').hidden=true;$('compN').textContent='Pantalla';compOn();hist.push('[El formador comparte su pantalla]');pant.getVideoTracks()[0].addEventListener('ended',parar)}catch(e){chat('Sistema','No se pudo compartir la pantalla.')}});
+$('compFile').addEventListener('change',e=>{const fs=[...e.target.files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));e.target.value='';if(!fs.length)return;diap=fs.map(f=>URL.createObjectURL(f));di=0;$('compVid').hidden=true;$('compImg').hidden=false;compOn();verDiap()});
 $('compPrev').addEventListener('click',()=>{if(di>0){di--;verDiap()}});
 $('compNext').addEventListener('click',()=>{if(di<diap.length-1){di++;verDiap()}});
 $('compStop').addEventListener('click',parar);
-$('verRub').addEventListener('click',()=>$('rub').classList.toggle('ver'));
+// cámara del formador
+$('camBtn').addEventListener('click',async()=>{const on=$('camBtn').getAttribute('aria-pressed')==='true';if(on){if(yoStream){yoStream.getTracks().forEach(t=>t.stop());yoStream=null}$('yoVid').hidden=true;$('yoSin').hidden=false;$('camBtn').setAttribute('aria-pressed','false');hist.push('[El formador apaga su cámara]')}else{$('camBtn').setAttribute('aria-pressed','true');await camara();hist.push('[El formador enciende su cámara]')}});
+// silenciar participantes
+const drawMut=()=>{$('mutMenu').innerHTML='<b style="font-size:13px">Silenciar a un participante</b>'+est.map(x=>`<button data-id="${x.id}" aria-pressed="${!!x.mute}">${x.mute?'Activar micrófono de ':'Silenciar a '}${x.n}</button>`).join('')};
+$('mutBtn').addEventListener('click',()=>{const h=$('mutMenu').hidden;cerrarMenus();if(h){drawMut();$('mutMenu').hidden=false;$('mutBtn').setAttribute('aria-expanded','true')}});
+$('mutMenu').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;const x=est.find(y=>y.id===b.dataset.id);x.mute=!x.mute;$('e-'+x.id).classList.toggle('mute',x.mute);if(x.mute&&x.ruido)quitarRuido(x);hist.push('[El formador '+(x.mute?'silencia':'activa el micrófono de')+' '+x.n+']');logR((x.mute?'Silenció a ':'Activó el micrófono de ')+x.n);drawMut()});
+// chat
+function chat(quien,txt,yo){const d=document.createElement('div');d.className='m'+(yo?' yo':'');const b=document.createElement('b');b.textContent=quien;d.append(b,document.createTextNode(txt));$('chatLog').append(d);$('chatLog').scrollTop=1e6}
+const verPanel=p=>{const c=p==='chat';$('pChat').hidden=!c;$('pRub').hidden=c;$('tabChat').setAttribute('aria-selected',c);$('tabRub').setAttribute('aria-selected',!c)};
+$('tabChat').addEventListener('click',()=>verPanel('chat'));$('tabRub').addEventListener('click',()=>verPanel('rub'));
+$('chatBtn').addEventListener('click',()=>{verPanel('chat');if(matchMedia('(max-width:820px)').matches)$('rub').classList.toggle('ver');else $('txt').focus()});
+document.addEventListener('click',e=>{if(!e.target.closest('.menu,#mutBtn,#compBtn'))cerrarMenus()});
+// vida del salón: comportamientos al azar, cámaras que se apagan, ruido de fondo
+let vida=null,ruidoAC=null;
+function quitarRuido(x){x.ruido=false;$('e-'+x.id)?.classList.remove('ruido');if(ruidoAC){try{ruidoAC.close()}catch(e){}ruidoAC=null}}
+function ponerRuido(x){x.ruido=true;$('e-'+x.id).classList.add('ruido');logR('Situación: se oye ruido en el micrófono de '+x.n+'.');hist.push('[Se oye ruido de fondo en el micrófono de '+x.n+']');
+ try{ruidoAC=new (window.AudioContext||window.webkitAudioContext)();const n=ruidoAC.createBufferSource(),buf=ruidoAC.createBuffer(1,ruidoAC.sampleRate*2,ruidoAC.sampleRate),d=buf.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3.5}n.buffer=buf;n.loop=true;const g=ruidoAC.createGain();g.gain.value=.12;n.connect(g).connect(ruidoAC.destination);n.start()}catch(e){}
+ setTimeout(()=>{if(x.ruido&&!x.mute&&!ocupado){const o=est.find(y=>y.id!==x.id&&y.st==='atento');if(o)hablar([{id:o.id,dice:'Profe, se escucha mucho ruido, no le entiendo.'}])}},20000)}
+function iniciarVida(){clearTimeout(vida);let t=0;const ruidoEn=45+Math.random()*40;
+ const paso=()=>{t=(Date.now()-t0)/1000;
+  const libres=est.filter(x=>!$('e-'+x.id)?.classList.contains('habla'));const x=libres[Math.floor(Math.random()*libres.length)];
+  if(x&&!ocupado){const el=$('e-'+x.id);const r=Math.random();
+   if(x.cam&&r<.12&&!el.classList.contains('camoff')){el.classList.add('camoff');hist.push('['+x.n+' apaga la cámara]');setTimeout(()=>{el.classList.remove('camoff');hist.push('['+x.n+' vuelve a encender la cámara]')},8000+Math.random()*10000)}
+   else if(r<.45&&x.st==='atento'&&x.s!=='atento'){setEst(x.id,x.s==='celular'?'celular':x.s)}
+   else if(r<.6&&x.st!=='atento'&&x.s==='atento'){setEst(x.id,'atento')}
+   else if(x.cam){verClip(x.id,clipDe(x.st))}}
+  if(t>ruidoEn&&!est.some(y=>y.ruido||y.ruidoHecho)){const c=est.filter(y=>y.cam&&!y.mute);const y=c[Math.floor(Math.random()*c.length)];if(y){y.ruidoHecho=true;ponerRuido(y)}}
+  vida=setTimeout(paso,9000+Math.random()*8000)};
+ vida=setTimeout(paso,12000)}
+$('verRub').addEventListener('click',()=>{verPanel('rub');if(matchMedia('(max-width:820px)').matches)$('rub').classList.toggle('ver')});
 async function hablar(lineas){
  for(const l of lineas){const s=est.find(x=>x.id===l.id);if(!s||!l.dice)continue;
-  document.querySelectorAll('.est').forEach(x=>x.classList.remove('habla'));
-  const el=$('e-'+s.id);if(s.cam){if(!(s.sin||[]).includes('mano')){verClip(s.id,'mano');await new Promise(r=>setTimeout(r,1600))}verClip(s.id,'hablando')}el.classList.add('habla');$('g-'+s.id).textContent=l.dice;
   hist.push(s.n+': '+l.dice);
-  if(tts){try{await tts.speak(l.dice,{voice:s.v,language:'es'})}catch(e){await new Promise(r=>setTimeout(r,1200))}}
-  else await new Promise(r=>setTimeout(r,1400));
+  if(!s.cam&&Math.random()<.6){chat(s.n,l.dice);$('g-'+s.id).textContent='(escribió en el chat)';await new Promise(r=>setTimeout(r,900));continue}
+  document.querySelectorAll('.est').forEach(x=>x.classList.remove('habla'));
+  const el=$('e-'+s.id);el.classList.remove('camoff');
+  if(s.cam){if(!(s.sin||[]).includes('mano')){verClip(s.id,'mano');await new Promise(r=>setTimeout(r,1600))}verClip(s.id,'hablando')}
+  el.classList.add('habla');
+  if(s.mute){$('g-'+s.id).textContent='Está hablando, pero tiene el micrófono silenciado.';await new Promise(r=>setTimeout(r,2200))}
+  else{$('g-'+s.id).textContent=l.dice;$('vivo').textContent=s.n+': '+l.dice;
+   if(tts){try{await tts.speak(l.dice,{voice:s.v,language:'es',quien:s.id})}catch(e){await new Promise(r=>setTimeout(r,1200))}}
+   else await new Promise(r=>setTimeout(r,1400))}
   el.classList.remove('habla');if(s.cam)verClip(s.id,clipDe(s.st))}
 }
 // reglas locales: se usan si la IA no está disponible
@@ -283,7 +363,7 @@ function local(txt){
  return r;
 }
 async function turno(txt){
- if(!txt.trim()||ocupado)return;ocupado=true;$('env').disabled=true;
+ if(!txt.trim())return;if(ocupado){turno.cola=(turno.cola||[]).concat(txt);return}ocupado=true;
  hist.push('Formador: '+txt);$('vivo').textContent='Usted: '+txt;
  const seg=Math.round((Date.now()-t0)/1000);
  let r=null;
@@ -313,7 +393,7 @@ Devuelve SOLO JSON: {"reacciones":[{"id":"...","dice":"...","estado":"..."}],"cu
  await hablar(r.reacciones||[]);
  // evento fijo: a los 90 s alguien que estaba atento se distrae (igual para todos)
  if(seg>90&&!turno.ev1){turno.ev1=1;const s=est.find(x=>x.st==='atento');if(s){setEst(s.id,s.id==='rosa'?'confundido':'celular');logR('Situación: '+s.n+' perdió el hilo.')}}
- ocupado=false;$('env').disabled=false;
+ ocupado=false;if(turno.cola&&turno.cola.length){const n=turno.cola.shift();setTimeout(()=>turno(n),300)}
 }
 $('lanzar').addEventListener('click',async()=>{
  if(ocupado)return;ocupado=true;$('lanzar').disabled=true;fase='actividad';$('faseT').textContent='Momento: actividad';
@@ -343,8 +423,8 @@ ${grupo?`Se arman en grupos (por ejemplo dos parejas, o todos juntos, según ten
  }
  ocupado=false;
 });
-$('frm').addEventListener('submit',e=>{e.preventDefault();const v=$('txt').value;$('txt').value='';turno(v)});
-$('terminar').addEventListener('click',async()=>{parar();if(yoStream){yoStream.getTracks().forEach(t=>t.stop());yoStream=null}
+$('frm').addEventListener('submit',e=>{e.preventDefault();const v=$('txt').value.trim();$('txt').value='';if(!v)return;chat('Usted',v,true);turno('(por el chat) '+v)});
+$('terminar').addEventListener('click',async()=>{parar();clearTimeout(vida);est.forEach(x=>x.ruido&&quitarRuido(x));cerrarMenus();if(yoStream){yoStream.getTracks().forEach(t=>t.stop());yoStream=null}
  clearInterval(tick);if(dict&&dict.stop){try{await dict.stop()}catch(e){}}if(window.__pausaMic)window.__pausaMic();if(tts)try{tts.stop()}catch(e){}
  finUpd();
  $('trans').textContent=hist.join('\n')||'Sin intervenciones.';
@@ -381,11 +461,18 @@ $('enviar').addEventListener('click',async()=>{
 
 // Respaldo fuera del visor de Claude: voz a texto y voces del navegador
 const webDict=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;return {web:true,SR}};
-const webTts=()=>{if(!window.speechSynthesis)return null;const pit={rounded:.9,airy:1.15,glassy:1};
- return{speak:(t,o={})=>new Promise(res=>{const u=new SpeechSynthesisUtterance(t);u.lang='es-CO';const vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.startsWith('es'));if(vs.length)u.voice=vs.find(v=>v.lang==='es-US'||v.lang==='es-CO')||vs[0];u.pitch=pit[o.voice]||1;u.onend=res;u.onerror=res;speechSynthesis.speak(u)}),stop:()=>speechSynthesis.cancel()}};
+const webTts=()=>{if(!window.speechSynthesis)return null;
+ const F=['valentina','sara','marcela','andrea','rosa','carmen','gloria','daniela','yuli'],VIEJ=['rosa','ernesto','carmen','hernando','gloria','wilson'];
+ const voces=()=>speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().startsWith('es'));
+ return{speak:(t,o={})=>new Promise(res=>{const u=new SpeechSynthesisUtterance(t),q=o.quien||'',f=F.includes(q),i=[...q].reduce((a,c)=>a+c.charCodeAt(0),0);
+  const vs=voces();const pref=vs.filter(v=>/co|us|mx|419/i.test(v.lang)),pool=pref.length?pref:vs;
+  const gen=pool.filter(v=>f?/female|mujer|paulina|monica|sabina|helena|laura|elvira|dalia|camila/i.test(v.name):/male|hombre|jorge|diego|pablo|raul|alvaro|gonzalo|jorge/i.test(v.name)&&!/female/i.test(v.name));
+  const lista=gen.length?gen:pool;if(lista.length)u.voice=lista[i%lista.length];u.lang=u.voice?u.voice.lang:'es-CO';
+  const viejo=VIEJ.includes(q);u.pitch=(f?1.15:.85)+((i%5)-2)*.05-(viejo?.08:0);u.rate=viejo?.9:1+((i%3)-1)*.06;
+  u.onend=res;u.onerror=res;speechSynthesis.speak(u)}),stop:()=>speechSynthesis.cancel()}};
 (async()=>{try{tts=await claude.use('tts')}catch(e){}if(!tts)tts=webTts()})();
 (async()=>{try{dict=await claude.use('dictation')}catch(e){}if(!dict)dict=webDict();if(!dict)return;
- const m=$('mic');m.hidden=false;
+ const m=$('mic');m.disabled=false;m.title='';
  if(dict.web){
   let abierto=false,rec=null,vivoRec=false,cola=[];
   const prender=()=>{if(!abierto||vivoRec||hablando)return;rec=new dict.SR();rec.lang='es-CO';rec.continuous=false;rec.interimResults=true;
