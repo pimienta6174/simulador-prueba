@@ -143,6 +143,7 @@ header .r{display:flex;gap:8px;align-items:center}
 @media(max-width:820px){#rub.ver{display:grid}.bb{min-width:52px;padding:4px 4px;font-size:11px}.menu{bottom:110px}}
 #grabBtn[aria-pressed=true]{background:#dc2626;border-color:#dc2626;color:#fff}#recInd{color:#dc2626;font-size:13px;font-weight:500;white-space:nowrap}#recInd[hidden]{display:none}.descargas{display:flex;gap:8px;flex-wrap:wrap}.descargas a{display:inline-grid;place-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--blue);color:#fff;text-decoration:none;font-weight:500}
 @media(max-width:480px){.barra .bb{min-width:0!important;flex:1 1 0;padding:0!important}.barra{gap:3px;justify-content:space-between}}
+.guia{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--mut);max-width:70ch}.guia b{color:var(--ink);font-weight:500}
 </style>
 </head>
 <body>
@@ -150,19 +151,32 @@ header .r{display:flex;gap:8px;align-items:center}
 <section id="ini" class="scr on" aria-label="Preparación">
 <div class="wrap">
 <h1>Simulador de clase</h1>
-<p>Prototipo para el diplomado de pedagogía. Usted entra como formador a un salón con cuatro participantes simulados y da una clase corta. Ellos reaccionan a lo que usted dice, se distraen y preguntan. Una rúbrica preliminar suma puntos sobre 100 por cada acción pedagógica; se aprueba con 70 o más.</p>
-<div class="tema"><small>Tema de la clase (transversal, igual para todos)</small><b>Cómo hacer un presupuesto personal</b><small>Duración del prototipo: unos 5 minutos</small></div>
-<h2 style="font-size:22px">1. Elija su población</h2>
+<p>Aquí va a dar una clase corta, de verdad, ante un grupo de personas simuladas. Nadie lo está juzgando mientras practica: es un lugar seguro para ensayar todo lo que ha aprendido en el diplomado, equivocarse, volver a intentarlo y ver cómo reacciona un grupo real cuando usted saluda, explica, pregunta o pone una actividad.</p>
+<p>Los participantes no son actores que esperan su turno. Se distraen con el celular, se confunden, levantan la mano, se ríen, le contestan el saludo y a veces lo interrumpen, igual que en una clase virtual cualquiera. Su tarea es lograr que aprendan, y para eso tendrá que leer al grupo y ajustar lo que hace.</p>
+<div class="tema"><small>Tema de la clase (el mismo para todas las personas del diplomado)</small><b>Cómo hacer un presupuesto personal</b><small>Duración sugerida en este prototipo: unos 5 minutos. En la práctica final la clase dura entre 15 y 30 minutos.</small></div>
+<h2 style="font-size:22px">1. Elija con quién va a trabajar</h2>
+<p>Cada grupo tiene su manera de aprender. Un grupo de jóvenes no se comporta igual que uno de adultos mayores, y lo que funciona con unos puede aburrir a otros. Toque el grupo con el que quiere practicar. Le recomendamos elegir el mismo que escogió para su Cuaderno del formador, porque así ensaya con las personas para las que ha venido preparando su clase.</p>
 <div class="pobs" id="pobs"></div>
-<h2 style="font-size:22px">2. Suba la actividad de su clase</h2>
-<p>Toda clase termina con una actividad. Escríbala como se la entregaría al grupo, para que los participantes la hagan de acuerdo con lo que usted pide.</p>
+<h2 style="font-size:22px">2. Revise la actividad con la que cerrará la clase</h2>
+<p>Toda buena clase termina con algo que los participantes hacen por su cuenta, porque es ahí donde usted descubre si de verdad aprendieron. Ya dejamos escrita una actividad de ejemplo para que pueda empezar de inmediato. Si quiere usar la suya, borre el texto y escríbala tal como se la diría al grupo: qué tienen que hacer, con quién, en cuánto tiempo y qué deben entregar o contar al final. Mientras más clara sea su instrucción, mejor la harán los participantes; si es confusa, también lo notará en lo que entreguen.</p>
 <div class="tipos" id="tipos" role="radiogroup" aria-label="Tipo de actividad"></div>
-<label for="act" class="nota">Instrucciones y preguntas de la actividad</label>
+<label for="act" class="nota">Instrucciones de la actividad, tal como se las daría al grupo</label>
 <textarea id="act" rows="5" placeholder="Ejemplo: En grupos, armen el presupuesto de un mes para una persona que gana 1.500.000 pesos: ingresos, gastos fijos, gastos variables y ahorro.">Debate en grupos sobre estrategias para la gestión de las finanzas personales: cada grupo propone dos estrategias para que el dinero alcance todo el mes (por ejemplo, anotar los gastos o separar el ahorro apenas llega el pago) y explica por qué le sirve a una persona como ellos.</textarea>
-<h2 style="font-size:22px">3. Entre al salón</h2>
-<p>Hable con el botón del micrófono o escriba lo que diría en voz alta. Empiece por saludar.</p>
+<h2 style="font-size:22px">3. Entre al salón y dé su clase</h2>
+<p>Al entrar verá a los participantes en sus cuadros, como en una videollamada, y abajo una barra con sus herramientas. Esto es lo que hace cada una:</p>
+<ul class="guia">
+<li><b>Micrófono.</b> Tóquelo una vez y hable con naturalidad, como lo haría frente a su grupo. Cada vez que hace una pausa, lo que dijo les llega a los participantes y ellos reaccionan. Mientras alguien le contesta, el micrófono espera; luego sigue escuchándolo. Tóquelo de nuevo para apagarlo.</li>
+<li><b>Chat.</b> Sirve para escribir cuando no puede o no quiere hablar, o mientras otra persona está hablando. Algunos participantes con la cámara apagada le contestarán por ahí.</li>
+<li><b>Cámara.</b> Enciende o apaga su imagen. El navegador le pedirá permiso la primera vez; acéptelo para verse en su cuadro.</li>
+<li><b>Compartir.</b> En un computador puede mostrar toda su pantalla, por ejemplo una presentación abierta. En el celular o la tablet puede subir sus diapositivas como imágenes y pasarlas una por una.</li>
+<li><b>Silenciar.</b> Si a alguien se le cuela ruido en el micrófono, elija su nombre y silénciolo, como haría en una clase real.</li>
+<li><b>Grabar.</b> Graba su clase para que la pueda guardar y enviar como evidencia.</li>
+<li><b>Actividad.</b> Cuando sienta que el grupo está listo, tóquelo: los participantes harán la actividad que usted revisó en el paso 2.</li>
+<li><b>Terminar.</b> Cierra la clase y le muestra su resultado.</li>
+</ul>
+<p>Empiece como empezaría cualquier clase: salude, preséntese y cuénteles qué van a aprender hoy. Arriba a la derecha verá cómo avanza su puntaje. Cada cosa bien hecha suma: saludar, recuperar a quien se distrae, preguntar qué saben, explicar con ejemplos, verificar que entendieron, dar instrucciones claras, retroalimentar y cerrar con un resumen. Con 70 de 100 aprueba, pero lo más valioso es lo que aprende de cada intento.</p>
 <div><button class="pri" id="entrar" disabled>Entrar al salón</button> <span class="nota" id="falta"></span></div>
-<p class="nota">Prototipo de prueba: los personajes son ficticios. Cada población tiene cuatro participantes; tres o cuatro encienden la cámara y se ven en video según su estado (atento, distraído, confundido, levanta la mano, hablando). En la versión final la clase también se graba con cámara y micrófono para enviarla como evidencia.</p>
+<p class="nota">Prototipo de prueba: los personajes son ficticios. Cada grupo tiene cuatro participantes; casi todos encienden la cámara y se mueven según lo que les pasa durante la clase.</p>
 </div>
 </section>
 
@@ -282,7 +296,7 @@ $('entrar').addEventListener('click',()=>{
  est=POB[pob].e.map(s=>({...s,st:s.s}));hechos=new Set();hist=[];fase='inicio';entregas=[];$('lanzar').disabled=false;$('log').textContent='';
  $('tit').textContent='Salón · '+POB[pob].n;$('pizAct').textContent='Actividad: '+$('act').value.trim().split(/[.:]/)[0];drawEst();drawRub();show('sal');est.forEach(x=>verClip(x.id,clipDe(x.st)));
  t0=Date.now();clearInterval(tick);tick=setInterval(()=>{$('reloj').textContent=fmt(Math.round((Date.now()-t0)/1000))},1000);
- camara();iniciarVida();chat('Sistema','La clase empezó. Puede hablar con el micrófono o escribir aquí.');
+ camara();iniciarVida();chat('Sistema','Le damos la bienvenida al salón. Sus participantes ya están conectados y lo esperan. Toque el micrófono para hablarles o escríbales aquí. Un buen comienzo es saludar y contarles qué van a aprender hoy.');
 });
 let yoStream=null;
 async function camara(){try{if(!yoStream)yoStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});const v=$('yoVid');v.srcObject=yoStream;v.hidden=false;await v.play();$('yoSin').hidden=true}catch(e){$('yoVid').hidden=true;$('yoSin').hidden=false}}
