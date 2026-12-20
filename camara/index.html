@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1F2649">
+<title>Pruebe su cámara · TvetLABS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1F2649;--teal:#159F84;--coral:#EA5E58;--amar:#FACC15;--mist:#EBF0F1;--gris:#5E6163}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:16px/1.5 Roboto,system-ui,sans-serif;color:var(--navy);background:var(--navy)}
+button{font:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:26px;border:2px solid var(--navy);background:#fff;color:var(--navy);font-weight:700}
+.btn.prim{background:var(--teal);border-color:var(--teal);color:#fff}
+.mano{width:56px;height:56px;border-radius:50%;background:#fff;border:2px solid var(--navy);display:grid;place-items:center;color:var(--navy)}
+.mano svg{width:32px;height:32px;animation:toca 1.8s ease-in-out infinite;transform-origin:50% 30%}
+@keyframes toca{0%,55%,100%{transform:none}30%{transform:translateY(4px) scale(.88)}}
+@media (prefers-reduced-motion:reduce){.mano svg,.pulso{animation:none!important}}
+/* Inicio */
+#inicio{min-height:100%;background:#fff;padding:28px 20px 40px;max-width:560px;margin:0 auto}
+#inicio h1{font-size:28px;line-height:1.2;margin:8px 0 12px}
+.kick{font:700 13px ui-monospace,monospace;color:var(--gris);margin:0}
+#inicio ol{padding-left:22px}
+#inicio li{margin:6px 0}
+.nota{font-size:14px;color:var(--gris);background:var(--mist);border-radius:12px;padding:12px 14px;margin:18px 0}
+.err{background:#fde8e7;color:#7a1d19;border-radius:12px;padding:12px 14px;margin-top:16px}
+/* Cámara */
+#cam{position:fixed;inset:0;background:#000;display:none}
+#cam.on{display:block}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.guia{position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));background:rgba(255,255,255,.96);border-radius:18px;padding:12px 14px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.paso{font:700 12px ui-monospace,monospace;color:var(--gris);margin:0}
+.guia h2{font-size:19px;line-height:1.25;margin:2px 0 4px}
+.guia p{margin:0;font-size:15px;line-height:1.4}
+.puntos{display:flex;gap:6px;margin-top:8px}
+.puntos i{flex:1;height:4px;border-radius:2px;background:#d5dbe1}
+.puntos i.on{background:var(--teal)}
+.marco{position:absolute;left:12%;right:12%;top:30%;bottom:26%;border:2px dashed rgba(255,255,255,.75);border-radius:14px;pointer-events:none;display:none}
+.marco.on{display:block}
+.marco span{position:absolute;top:-30px;left:50%;transform:translateX(-50%);white-space:nowrap;font:700 13px Roboto,sans-serif;color:#fff;background:rgba(31,38,73,.8);padding:3px 10px;border-radius:10px}
+.pulso{position:absolute;left:50%;top:52%;width:84px;height:84px;margin:-42px 0 0 -42px;border:3px solid var(--amar);border-radius:10px;pointer-events:none;display:none;animation:pul 1.6s ease-in-out infinite}
+.pulso.on{display:block}
+@keyframes pul{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.8);opacity:.6}}
+.mano-cam{position:absolute;left:50%;top:52%;margin:10px 0 0 6px;pointer-events:none;display:none}
+.mano-cam.on{display:grid}
+.foco{position:absolute;width:76px;height:76px;margin:-38px 0 0 -38px;border:2px solid var(--amar);border-radius:8px;pointer-events:none;display:none;animation:fz .45s ease-out}
+@keyframes fz{from{transform:scale(1.5);opacity:.3}to{transform:none;opacity:1}}
+.abajo{position:absolute;left:0;right:0;bottom:0;padding:14px 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:10px;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.zoom{display:none;align-items:center;gap:10px;color:#fff;font-size:14px;width:min(100%,360px)}
+.zoom.on{display:flex}
+.zoom input{flex:1}
+.acciones{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.flash.on{animation:fl .5s}
+@keyframes fl{0%{opacity:.85}100%{opacity:0}}
+/* Resultado */
+.res{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-height:78%;overflow:auto;background:#fff;border-radius:18px;padding:16px;display:none;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+.res.on{display:block}
+.res h2{margin:0 0 8px;font-size:21px;line-height:1.25}
+.res img{width:100%;max-height:200px;object-fit:contain;background:#000;border-radius:10px;display:block;margin-bottom:10px}
+.chk{list-style:none;padding:0;margin:0 0 12px}
+.chk li{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:8px 0;border-top:1px solid #e3e7eb}
+.chk .ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px}
+.chk .ok .ic{background:var(--teal)}
+.chk .mal .ic{background:var(--coral)}
+.chk b{display:block}
+.chk span.t{font-size:15px;line-height:1.4}
+.pie-res{font-size:13px;color:var(--gris);margin:8px 0 12px}
+</style>
+</head>
+<body>
+<main id="inicio">
+  <p class="kick">TvetLABS · Excelencia · Eje 2 · Módulo 1</p>
+  <h1>Pruebe con su propia cámara</h1>
+  <p>En el módulo practicó en un celular de mentira. Ahora va a practicar con el suyo, de verdad. Busque un tablero, un tomacorriente o cualquier objeto de su trabajo, y siga las indicaciones que van a aparecer encima de la cámara.</p>
+  <p>Son cuatro pasos:</p>
+  <ol>
+    <li>Limpiar el lente.</li>
+    <li>Apuntar de frente, con el objeto completo.</li>
+    <li>Tocar la pantalla sobre el objeto para enfocar.</li>
+    <li>Quedarse quieto y oprimir «Listo, ya enfoqué».</li>
+  </ol>
+  <p>Al final, la página revisa su foto y le dice si quedó nítida, si tiene buena luz y si se movió. Si algo falló, le explica cómo arreglarlo.</p>
+  <button class="btn prim" id="abrir" type="button">Abrir la cámara</button>
+  <p class="nota" id="nota-sis"></p>
+  <p class="nota">La foto no se guarda ni se envía a ninguna parte: se revisa aquí mismo, en su celular, y se borra al salir. El celular le va a preguntar si deja usar la cámara: toque «Permitir».</p>
+  <div class="err" id="err" hidden></div>
+</main>
+
+<section id="cam" aria-label="Cámara con indicaciones">
+  <video id="v" playsinline muted autoplay></video>
+  <div class="marco" id="marco"><span>Que el objeto quepa aquí</span></div>
+  <div class="pulso" id="pulso"></div>
+  <div class="mano mano-cam" id="manoCam" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.010 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z" fill="currentColor"/></svg></div>
+  <div class="foco" id="foco"></div>
+  <div class="flash" id="flash"></div>
+  <div class="guia" role="status" aria-live="polite">
+    <p class="paso" id="gPaso">Paso 1 de 4</p>
+    <h2 id="gTit"></h2>
+    <p id="gTxt"></p>
+    <div class="puntos"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="abajo">
+    <label class="zoom" id="zoom">Acercar <input type="range" id="zr" aria-label="Acercar o alejar"></label>
+    <div class="acciones" id="acc"></div>
+  </div>
+  <div class="res" id="res" role="dialog" aria-label="Revisión de su foto"></div>
+</section>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1), android=/Android/.test(ua);
+  var modelo='';
+  function sistema(){return ios?'iPhone':android?'Android':'otro'}
+  function txtSol(){return ios?'En la cámara del iPhone, al tocar la pantalla aparece un cuadro amarillo con un solecito al lado: deslice el dedo hacia arriba para aclarar o hacia abajo para oscurecer.':
+    'En la cámara de su Android, al tocar la pantalla aparece un círculo y, muchas veces, un solecito o una barrita: deslícela para aclarar u oscurecer.'}
+  function txtZoom(){return 'Para acercar en la cámara de su celular, ponga dos dedos sobre la pantalla y sepárelos; para alejar, júntelos.'}
+  (function(){var n=$('nota-sis');var t='Su celular: '+(ios?'iPhone':android?'Android':'no lo pudimos reconocer');
+    n.textContent=t+'. Las indicaciones se ajustan a su celular.';
+    if(navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues){navigator.userAgentData.getHighEntropyValues(['model']).then(function(d){if(d.model){modelo=d.model;n.textContent='Su celular: Android, modelo '+d.model+'. Las indicaciones se ajustan a su celular.'}}).catch(function(){})}})();
+
+  var v=$('v'),stream=null,track=null,paso=0,toco=false;
+  var PASOS=[
+    {t:'Limpie el lente',x:function(){return 'El lente es el vidrio pequeño y redondo de la cámara, atrás del celular. Límpielo con la camiseta o con un trapo seco, sin agua. Cuando termine, toque «Ya lo limpié».'},b:[['Ya lo limpié',function(){ir(1)}]]},
+    {t:'Apunte de frente',x:function(){return 'Párese de frente al objeto, no de lado. Aléjese o acérquese hasta que el objeto completo quepa dentro del recuadro punteado. '+txtZoom()},b:[['Ya cabe completo',function(){ir(2)}]]},
+    {t:'Toque para enfocar',x:function(){return 'Toque la pantalla con un dedo, justo encima del objeto, donde está la manito. Así le dice al celular «enfoque aquí». Espere medio segundo, hasta que se vea nítido.'},b:[]},
+    {t:'Quieto y listo',x:function(){return 'Pegue los codos al cuerpo y quédese quieto. Si la imagen se ve muy oscura, prenda la luz o acérquese a una ventana. Cuando la imagen se vea nítida, oprima «Listo, ya enfoqué».'},b:[['Listo, ya enfoqué',revisar,'prim']]}
+  ];
+  function ir(n){paso=n;var P=PASOS[n];$('gPaso').textContent='Paso '+(n+1)+' de 4';$('gTit').textContent=P.t;$('gTxt').textContent=P.x();
+    [].forEach.call(document.querySelectorAll('.puntos i'),function(i,k){i.classList.toggle('on',k<=n)});
+    $('marco').classList.toggle('on',n>=1);$('pulso').classList.toggle('on',n===2);$('manoCam').classList.toggle('on',n===2);
+    var a=$('acc');a.innerHTML='';P.b.forEach(function(b){var e=document.createElement('button');e.type='button';e.className='btn'+(b[2]?' prim':'');e.textContent=b[0];e.addEventListener('click',b[1]);a.appendChild(e)});
+    if(n===2&&toco){}}
+  $('abrir').addEventListener('click',function(){
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){return error('Este navegador no deja usar la cámara. Abra este enlace en Chrome (Android) o Safari (iPhone).')}
+    navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false}).then(function(s){
+      stream=s;track=s.getVideoTracks()[0];v.srcObject=s;$('inicio').style.display='none';$('cam').classList.add('on');
+      try{var c=track.getCapabilities?track.getCapabilities():{};
+        if(c.focusMode&&c.focusMode.indexOf('continuous')>=0)track.applyConstraints({advanced:[{focusMode:'continuous'}]}).catch(function(){});
+        if(c.zoom){var z=$('zr');z.min=c.zoom.min;z.max=c.zoom.max;z.step=c.zoom.step||0.1;z.value=(track.getSettings().zoom||c.zoom.min);$('zoom').classList.add('on');
+          z.addEventListener('input',function(){track.applyConstraints({advanced:[{zoom:+z.value}]}).catch(function(){})})}}catch(e){}
+      ir(0)}).catch(function(e){error(e&&e.name==='NotAllowedError'?'No dio permiso para usar la cámara. Toque el candado de la barra de direcciones, permita la cámara y vuelva a intentar.':'No se pudo abrir la cámara ('+(e&&e.name||'error')+'). Cierre otras aplicaciones que la estén usando y vuelva a intentar.')})});
+  function error(t){var e=$('err');e.textContent=t;e.hidden=false}
+  // Toque para enfocar
+  $('cam').addEventListener('pointerdown',function(e){if(e.target.closest('.guia,.abajo,.res'))return;
+    var f=$('foco');f.style.left=e.clientX+'px';f.style.top=e.clientY+'px';f.style.display='none';void f.offsetWidth;f.style.display='block';
+    try{var c=track.getCapabilities?track.getCapabilities():{},r=v.getBoundingClientRect();
+      var adv={};if(c.focusMode&&c.focusMode.indexOf('single-shot')>=0)adv.focusMode='single-shot';
+      if('pointsOfInterest' in (track.getSettings()||{})||c.pointsOfInterest)adv.pointsOfInterest=[{x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height}];
+      if(Object.keys(adv).length)track.applyConstraints({advanced:[adv]}).catch(function(){})}catch(_){}
+    if(paso===2){toco=true;setTimeout(function(){ir(3)},700)}});
+  // Revisión local
+  function cuadro(w){var c=document.createElement('canvas'),vw=v.videoWidth,vh=v.videoHeight,s=w/Math.max(vw,vh);c.width=Math.round(vw*s);c.height=Math.round(vh*s);
+    c.getContext('2d').drawImage(v,0,0,c.width,c.height);return c}
+  function gris(c){var d=c.getContext('2d').getImageData(0,0,c.width,c.height).data,g=new Float32Array(c.width*c.height);
+    for(var i=0,j=0;i<d.length;i+=4,j++)g[j]=.299*d[i]+.587*d[i+1]+.114*d[i+2];return g}
+  function medir(c){var w=c.width,h=c.height,g=gris(c),x0=Math.round(w*.15),x1=Math.round(w*.85),y0=Math.round(h*.15),y1=Math.round(h*.85),
+      n=0,s=0,s2=0,b=0,alto=0,bajo=0;
+    for(var y=y0;y<y1;y++)for(var x=x0;x<x1;x++){var i=y*w+x,l=4*g[i]-g[i-1]-g[i+1]-g[i-w]-g[i+w];s+=l;s2+=l*l;n++;b+=g[i];if(g[i]>245)alto++;if(g[i]<20)bajo++}
+    var m=s/n;return {nit:s2/n-m*m,luz:b/n,quem:alto/n,negro:bajo/n,g:g}}
+  function revisar(){if(!v.videoWidth)return;
+    var c1=cuadro(480),m1=medir(c1);
+    setTimeout(function(){var c2=cuadro(480),m2=medir(c2),dif=0,n=m1.g.length;for(var i=0;i<n;i+=3)dif+=Math.abs(m1.g[i]-m2.g[i]);dif/=n/3;
+      var foto=cuadro(1000).toDataURL('image/jpeg',.82);var fl=$('flash');fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on');
+      mostrar(foto,{nit:Math.max(m1.nit,m2.nit),luz:m2.luz,quem:m2.quem,negro:m2.negro,mov:dif})},180)}
+  function mostrar(foto,m){
+    var it=[];
+    var nitOk=m.nit>=150, nitCasi=m.nit>=60&&m.nit<150;
+    it.push(nitOk?['ok','Nítida','Los bordes se ven claros. El enfoque quedó bien.']:
+      ['mal',nitCasi?'Casi nítida':'Borrosa',(nitCasi?'Le falta poco. ':'')+'Toque la pantalla justo encima del objeto y espere medio segundo antes de oprimir «Listo». Si sigue borrosa, limpie otra vez el lente o aléjese un paso: de muy cerca, la cámara no logra enfocar.']);
+    if(m.luz<70||m.negro>.35)it.push(['mal','Muy oscura','Prenda la luz del cuarto, abra la cortina o pídale a alguien que alumbre de lado con la linterna de otro celular. '+txtSol()]);
+    else if(m.luz>205||m.quem>.30)it.push(['mal','Demasiada luz','Hay una luz muy fuerte de frente o un reflejo. Cámbiese de lado para que la luz no le dé de frente a la cámara. '+txtSol()]);
+    else it.push(['ok','Buena luz','Se ve bien iluminada.']);
+    it.push(m.mov>9?['mal','Se movió','La cámara se movió al oprimir. Pegue los codos al cuerpo, o apóyelos en algo firme, y quédese quieto un segundo más.']:['ok','Quieta','La cámara estaba firme.']);
+    var mal=it.filter(function(x){return x[0]==='mal'}).length;
+    var r=$('res');
+    r.innerHTML='<h2>'+(mal?'Casi: corrija '+(mal>1?'estas '+mal+' cosas':'esto'):'¡Bien hecho! Su foto quedó clara')+'</h2>'+
+      '<img alt="La foto que acaba de tomar." src="'+foto+'">'+
+      '<ul class="chk">'+it.map(function(x){return '<li class="'+x[0]+'"><span class="ic" aria-hidden="true">'+(x[0]==='ok'?'✓':'!')+'</span><span class="t"><b>'+x[1]+'</b>'+x[2]+'</span></li>'}).join('')+'</ul>'+
+      '<p class="pie-res">Esta revisión mira la nitidez, la luz y el movimiento. Que el objeto se vea completo y de frente lo revisa usted mismo: mire la foto y pregúntese si su cliente la entendería.</p>'+
+      '<div class="acciones"><button type="button" class="btn prim" id="otra">'+(mal?'Intentar otra vez':'Tomar otra')+'</button></div>';
+    r.classList.add('on');$('otra').addEventListener('click',function(){r.classList.remove('on');ir(mal?2:0)});}
+})();
+</script>
+</body>
+</html>
