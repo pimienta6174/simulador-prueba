@@ -29,7 +29,7 @@ textarea{font:16px/1.4 Roboto,system-ui;padding:10px 12px;border-radius:10px;bor
 .entrega{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:8px}
 .entrega .resp{background:var(--bg);border-radius:10px;padding:10px;white-space:pre-wrap;font-size:15px}
 .entrega input,.entrega textarea{font:16px Roboto,system-ui;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.pobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.pob .quien{display:block;margin-top:6px;font-size:13px;opacity:.85}.pobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .pob{text-align:left;padding:16px;height:auto;display:grid;gap:6px}
 .pob[aria-pressed=true]{border:2px solid var(--blue);background:var(--blue2)}
 .pob b{font-size:18px}.pob span{color:var(--mut);font-size:14px}
@@ -172,8 +172,8 @@ button.sec{background:#fff;color:#1d4ed8;border:2px solid #1d4ed8;border-radius:
 <p>Aquí va a dar una clase corta, de verdad, ante un grupo de personas simuladas. Nadie lo está juzgando mientras practica: es un lugar seguro para ensayar todo lo que ha aprendido en el diplomado, equivocarse, volver a intentarlo y ver cómo reacciona un grupo real cuando usted saluda, explica, pregunta o pone una actividad.</p>
 <p>Los participantes no son actores que esperan su turno. Se distraen con el celular, se confunden, levantan la mano, se ríen, le contestan el saludo y a veces lo interrumpen, igual que en una clase virtual cualquiera. Su tarea es lograr que aprendan, y para eso tendrá que leer al grupo y ajustar lo que hace.</p>
 <div class="tema"><small>Tema de la clase (el mismo para todas las personas del diplomado)</small><b>Cómo hacer un presupuesto personal</b><small>Duración sugerida en este prototipo: unos 5 minutos. En la práctica final la clase dura entre 15 y 30 minutos.</small></div>
-<h2 style="font-size:22px">1. Elija con quién va a trabajar</h2>
-<p>Cada grupo tiene su manera de aprender. Un grupo de jóvenes no se comporta igual que uno de adultos mayores, y lo que funciona con unos puede aburrir a otros. Toque el grupo con el que quiere practicar. Le recomendamos elegir el mismo que escogió para su Cuaderno del formador, porque así ensaya con las personas para las que ha venido preparando su clase.</p>
+<h2 style="font-size:22px">1. Conozca a su grupo</h2>
+<p>Todas las personas del diplomado practican con el mismo grupo: diez participantes de distintas edades y oficios, como los que encontrará en casi cualquier formación de adultos. Hay una joven de colegio, un mensajero que se conecta entre pedidos, una cajera que anota todo, un campesino que desconfía de lo nuevo y una señora que pide que le repitan. Cada uno tiene su manera de reírse, de distraerse y de participar, y reacciona a lo que usted hace. Lo que funciona con unos puede no funcionar con otros, y ahí está el reto.</p>
 <div class="pobs" id="pobs"></div>
 <h2 style="font-size:22px">2. Revise la actividad con la que cerrará la clase</h2>
 <p>Toda buena clase termina con algo que los participantes hacen por su cuenta, porque es ahí donde usted descubre si de verdad aprendieron. Ya dejamos escrita una actividad de ejemplo para que pueda empezar de inmediato. Si quiere usar la suya, borre el texto y escríbala tal como se la diría al grupo: qué tienen que hacer, con quién, en cuánto tiempo y qué deben entregar o contar al final. Mientras más clara sea su instrucción, mejor la harán los participantes; si es confusa, también lo notará en lo que entreguen.</p>
@@ -194,15 +194,16 @@ button.sec{background:#fff;color:#1d4ed8;border:2px solid #1d4ed8;border-radius:
 </ul>
 <p>Empiece como empezaría cualquier clase: salude, preséntese y cuénteles qué van a aprender hoy. Arriba a la derecha verá cómo avanza su puntaje. Cada cosa bien hecha suma: saludar, recuperar a quien se distrae, preguntar qué saben, explicar con ejemplos, verificar que entendieron, dar instrucciones claras, retroalimentar y cerrar con un resumen. Con 70 de 100 aprueba, pero lo más valioso es lo que aprende de cada intento.</p>
 <div><button class="pri" id="entrar" disabled>Entrar al salón</button> <span class="nota" id="falta"></span></div>
-<p><button class="sec" id="verRev" type="button">Ver a Mateo: sus 15 movimientos, uno por uno</button></p>
+<p><button class="sec" id="verRev" type="button">Ver los gestos de cada participante, uno por uno</button></p>
 <div id="rev" hidden role="dialog" aria-modal="true" aria-labelledby="revT"><div class="caja">
-<h2 id="revT">Los movimientos de Mateo, uno por uno</h2>
-<p>Al abrir esta ventana, Mateo hace sus diez gestos seguidos, uno tras otro, y el botón del gesto que está haciendo se marca en azul. También puede tocar cualquier botón para ver un solo movimiento: los estados se repiten sin parar y cada gesto ocurre una vez. La risa, el estornudo y la llamada tienen sonido.</p>
+<h2 id="revT">Los gestos de cada participante</h2>
+<p>Elija a una persona y verá todos sus gestos seguidos, uno tras otro; el botón del gesto que está haciendo se marca en azul. También puede tocar cualquier botón para ver un solo movimiento. Algunos gestos, como la risa o el estornudo, tienen sonido.</p>
+<div class="bots" id="revP"></div>
 <video id="revV" playsinline preload="auto"></video>
 <div class="bots" id="revB"></div>
 <button class="pri cerrar" id="revX" type="button">Cerrar</button>
 </div></div>
-<p class="nota">Prototipo de prueba: los personajes son ficticios. Cada grupo tiene cuatro participantes; casi todos encienden la cámara y se mueven según lo que les pasa durante la clase.</p>
+<p class="nota">Prototipo de prueba: los personajes son ficticios. Los diez encienden la cámara y se mueven según lo que les pasa durante la clase.</p>
 </div>
 </section>
 
@@ -261,26 +262,17 @@ button.sec{background:#fff;color:#1d4ed8;border:2px solid #1d4ed8;border-radius:
 <script>
 {
 const POB={
- jovenes:{n:'Jóvenes',d:'Cuatro estudiantes de 16 a 18 años de un colegio técnico, todos con cámara.',e:[
-  {id:'mateo',cam:'mateo/mateo',n:'Mateo',x:'17 años',p:'Pegado al celular, responde con monosílabos. Se engancha si le hablan directo o le ponen un reto.',s:'celular',c:'#0369a1',v:'rounded',beh:['reir','asentir','notas','rascar','estornudar','mirar','levantarse','llamada','taza','bostezar']},
-  {id:'valentina',cam:'valentina/valentina',n:'Valentina',x:'16 años',p:'Participa mucho, a veces interrumpe y quiere responder todo.',s:'atento',c:'#be185d',v:'airy'},
-  {id:'samuel',cam:'samuel/samuel',n:'Samuel',x:'18 años',p:'Usa la inteligencia artificial para todo; cuando le preguntan algo, dice lo que le contestó el chat.',s:'distraido',c:'#15803d',v:'glassy'},
-  {id:'sara',cam:'sara/sara',sin:['mano'],n:'Sara',x:'17 años',p:'Callada y juiciosa. En su casa anotan los gastos en un cuaderno y quiere saber si eso sirve.',s:'atento',c:'#a21caf',v:'airy'}]},
- trabajadores:{n:'Adultos trabajadores',d:'Cuatro trabajadores de 29 a 45 años en una capacitación de la empresa; uno no prende la cámara.',e:[
-  {id:'luis',cam:'luis/luis',n:'Luis',x:'45 años, operario',p:'Viene cansado del turno de noche y quiere que la capacitación sea corta y práctica.',s:'distraido',c:'#b45309',v:'rounded'},
-  {id:'marcela',cam:'marcela/marcela',n:'Marcela',x:'38 años, cajera',p:'Maneja plata todo el día, pero en su casa nunca le alcanza. Pregunta por casos concretos.',s:'atento',c:'#9f1239',v:'airy'},
-  {id:'jhon',cam:'jhon/jhon',n:'Jhon',x:'29 años, mensajero',p:'Gana por días y no sabe cuánto le entra al mes. Se conecta desde la bodega y mira el celular por los pedidos.',s:'celular',c:'#1d4ed8',v:'glassy'},
-  {id:'andrea',n:'Andrea',x:'33 años, auxiliar contable · cámara apagada',p:'No prende la cámara («se me dañó»). Sabe de números y responde rápido por escrito si le preguntan.',s:'atento',c:'#475569',v:'airy'}]},
- mayores:{n:'Adultos mayores',d:'Cuatro personas de 65 a 72 años; una no prende la cámara.',e:[
-  {id:'rosa',cam:'rosa/rosa',n:'Rosa',x:'68 años, jubilada',p:'Muy dispuesta y amable, pero oye poco: si el formador habla rápido o no repite, pide que repita.',s:'atento',c:'#0e7490',v:'airy'},
-  {id:'ernesto',cam:'ernesto/ernesto',n:'Ernesto',x:'72 años, campesino',p:'Desconfía de lo nuevo. Cuenta anécdotas de la finca y cuestiona si eso es necesario.',s:'atento',c:'#9a3412',v:'rounded'},
-  {id:'carmen',cam:'carmen/carmen',n:'Carmen',x:'65 años, ama de casa',p:'Está pendiente del celular por los mensajes de su familia. Se distrae si nadie la involucra.',s:'celular',c:'#7c3aed',v:'glassy'},
-  {id:'hernando',n:'Hernando',x:'70 años · cámara apagada',p:'No sabe cómo prender la cámara y le da pena preguntar. Si lo invitan con calma, participa.',s:'confundido',c:'#475569',v:'rounded'}]},
- mixta:{n:'Población mixta',d:'Cuatro participantes de edades y oficios distintos en una empresa; uno no prende la cámara.',e:[
-  {id:'gloria',cam:'gloria/gloria',n:'Gloria',x:'60 años, servicios generales',p:'Tímida, no se atreve a preguntar aunque no entienda; se anima si la invitan con amabilidad.',s:'confundido',c:'#6d28d9',v:'glassy'},
-  {id:'daniela',cam:'daniela/daniela',n:'Daniela',x:'19 años, auxiliar de bodega',p:'Revisa el celular cuando se aburre. Es rápida y entiende con ejemplos.',s:'celular',c:'#0f766e',v:'airy'},
-  {id:'wilson',cam:'wilson/wilson',n:'Wilson',x:'52 años, conductor',p:'Práctico y algo escéptico: dice que él lleva las cuentas en la cabeza. Se convence con números reales.',s:'atento',c:'#b45309',v:'rounded'},
-  {id:'yuli',n:'Yuli',x:'24 años, operaria · cámara apagada',p:'Se conecta desde el bus con mala señal; a veces se corta y pregunta qué se dijo.',s:'distraido',c:'#475569',v:'airy'}]}
+ mixta:{n:'Población mixta',d:'Diez participantes de 16 a 72 años, con edades, oficios y maneras de aprender distintas; todos con la cámara encendida.',e:[
+  {id:'valentina',cam:'valentina/valentina',n:'Valentina',x:'16 años',p:'Participa mucho, a veces interrumpe y quiere responder todo.',s:'atento',c:'#be185d',v:'airy',beh:["chat", "menton", "nariz", "notas", "oido", "pena", "propio", "risa", "ruido", "taza", "ventana", "volteacel"],pr:"se acomoda la cola de caballo"},
+  {id:'mateo',cam:'mateo/mateo',n:'Mateo',x:'17 años',p:'Pegado al celular, responde con monosílabos. Se engancha si le hablan directo o le ponen un reto.',s:'celular',c:'#0369a1',v:'rounded',beh:["reir", "asentir", "notas", "rascar", "estornudar", "mirar", "levantarse", "llamada", "taza", "bostezar", "propio", "senala"],pr:"se pasa la mano por el pelo"},
+  {id:'daniela',cam:'daniela/daniela',n:'Daniela',x:'19 años, auxiliar de bodega',p:'Revisa el celular cuando se aburre. Es rápida y entiende con ejemplos.',s:'celular',c:'#0f766e',v:'airy',beh:["alejacel", "celesc", "chasquea", "cuello", "despide", "labiosdedo", "propio", "suspira"],pr:"se muerde la uña pensando"},
+  {id:'jhon',cam:'jhon/jhon',n:'Jhon',x:'29 años, mensajero',p:'Gana por días y no sabe cuánto le entra al mes. Se conecta desde la bodega y mira el celular por los pedidos.',s:'celular',c:'#1d4ed8',v:'glassy',pr:"tamborilea en la mesa"},
+  {id:'marcela',cam:'marcela/marcela',n:'Marcela',x:'38 años, cajera',p:'Maneja plata todo el día, pero en su casa nunca le alcanza. Pregunta por casos concretos.',s:'atento',c:'#9f1239',v:'airy',pr:"golpea el lápiz contra el cuaderno"},
+  {id:'luis',cam:'luis/luis',n:'Luis',x:'45 años, operario',p:'Viene cansado del turno de noche y quiere que la capacitación sea corta y práctica.',s:'distraido',c:'#b45309',v:'rounded',pr:"se frota la cara"},
+  {id:'wilson',cam:'wilson/wilson',n:'Wilson',x:'52 años, conductor',p:'Práctico y algo escéptico: dice que él lleva las cuentas en la cabeza. Se convence con números reales.',s:'atento',c:'#b45309',v:'rounded',pr:"se frota la nuca"},
+  {id:'gloria',cam:'gloria/gloria',n:'Gloria',x:'60 años, servicios generales',p:'Tímida, no se atreve a preguntar aunque no entienda; se anima si la invitan con amabilidad.',s:'confundido',c:'#6d28d9',v:'glassy',pr:"se frota las manos"},
+  {id:'rosa',cam:'rosa/rosa',n:'Rosa',x:'68 años, jubilada',p:'Muy dispuesta y amable, pero oye poco: si el formador habla rápido o no repite, pide que repita.',s:'atento',c:'#0e7490',v:'airy',beh:["hombros", "menton", "propio", "pulgar", "risa"],pr:"se acomoda las gafas"},
+  {id:'ernesto',cam:'ernesto/ernesto',n:'Ernesto',x:'72 años, campesino',p:'Desconfía de lo nuevo. Cuenta anécdotas de la finca y cuestiona si eso es necesario.',s:'atento',c:'#9a3412',v:'rounded',pr:"se acomoda el sombrero"}]}
 };
 const RUB=[
  {id:'saludo',t:'Saluda y se presenta'},
@@ -297,9 +289,9 @@ const TIPOS=[{k:'grupo',n:'Trabajo en grupo en clase',d:'Se hace dentro del sal�
 let tipo=null,entregas=[];
 const ESTT={atento:'Atento',distraido:'Distraído',celular:'Con el celular',confundido:'Confundido'};
 const $=i=>document.getElementById(i);
-let hablando=false,pob=null,est=[],hechos=new Set(),hist=[],t0=0,tick=null,fase='inicio',sample=null,tts=null,dict=null,ocupado=false;
+let hablando=false,pob='mixta',est=[],hechos=new Set(),hist=[],t0=0,tick=null,fase='inicio',sample=null,tts=null,dict=null,ocupado=false;
 const show=id=>{document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id))};
-$('pobs').innerHTML=Object.entries(POB).map(([k,o])=>`<button class="pob" data-k="${k}" aria-pressed="false"><b>${o.n}</b><span>${o.d}</span></button>`).join('');
+$('pobs').innerHTML=Object.entries(POB).map(([k,o])=>`<button class="pob" data-k="${k}" aria-pressed="true"><b>${o.n}</b><span>${o.d}</span><span class="quien">${o.e.map(x=>x.n+' ('+x.x.split(',')[0]+')').join(' · ')}</span></button>`).join('');
 const listo=()=>{const f=!pob?'Primero elija una población (paso 1).':!tipo?'Elija el tipo de actividad.':$('act').value.trim().length<=10?'Escriba la actividad.':'';$('entrar').disabled=!!f;const x=$('falta');if(x)x.textContent=f};
 $('pobs').addEventListener('click',e=>{const b=e.target.closest('.pob');if(!b)return;pob=b.dataset.k;document.querySelectorAll('.pob').forEach(x=>x.setAttribute('aria-pressed',x===b));listo()});
 $('tipos').innerHTML=TIPOS.map(x=>`<button type="button" role="radio" aria-checked="false" data-k="${x.k}" title="${x.d}">${x.n}</button>`).join('');
@@ -309,10 +301,10 @@ tipo='grupo';document.querySelector('#tipos button[data-k=grupo]').setAttribute(
 const CLIPS=['atento','distraido','confundido','mano','hablando'];
 const camHTML=s=>s.cam?`<div class="cam">${CLIPS.filter(k=>!(s.sin||[]).includes(k)).map(k=>`<video data-k="${k}" src="${s.cam}-${k}.mp4" muted playsinline loop preload="auto"></video>`).join('')}${(s.beh||[]).map(k=>`<video data-k="${k}" data-b="1" src="${s.cam}-${k}.mp4" muted playsinline preload="metadata"></video>`).join('')}<div class="off">Cámara apagada</div><span class="rot">${s.n}</span></div>`:'';
 const clipDe=st=>({celular:'distraido',distraido:'distraido',confundido:'confundido',mano:'mano',hablando:'hablando'}[st]||'atento');
-const BEHT={reir:'se ríe',asentir:'sonríe y asiente',notas:'toma apuntes',rascar:'se rasca la cabeza',estornudar:'estornuda',mirar:'mira hacia atrás',levantarse:'se levanta y sale un momento',llamada:'contesta una llamada en voz baja',taza:'toma algo de una taza',bostezar:'bosteza y se estira'};
-const CONSON=['reir','estornudar','llamada'];
+const BEHT={"mascota": "acaricia a una mascota fuera del cuadro", "oido": "acerca el oído a la pantalla", "casa": "alguien le habla y responde en voz baja", "menton": "apoya el mentón en la mano", "asiente2": "asiente rápido varias veces", "pena": "baja la mirada con pena", "chasquea": "chasquea los dedos al recordar algo", "alejacel": "deja el celular lejos, a un lado", "siconmano": "dice que sí con la cabeza y la mano", "lampara": "enciende la lámpara de la mesa", "entrecierra": "entrecierra los ojos para leer la pantalla", "textea": "escribe en el celular sonriendo", "chat": "escribe en el chat del portátil", "cuello": "estira el cuello de lado a lado", "estornuda": "estornuda en el codo", "explica": "explica algo moviendo las manos", "ceno": "frunce el ceño", "espere": "hace señas a alguien fuera del cuadro para que espere", "mueca": "hace una mueca de disgusto", "ladea": "ladea la cabeza", "muestracel": "le muestra el celular a alguien fuera del cuadro", "pasa": "le pasa algo a alguien fuera del cuadro", "leebajo": "lee en voz baja moviendo los labios", "manourgente": "levanta la mano con urgencia, agitándola", "cejas": "levanta las cejas con sorpresa", "celebra": "levanta los puños, celebrando", "celesc": "mira el celular a escondidas", "congelo": "mira el portátil extrañado", "piensa": "mira hacia arriba, pensando", "ventana": "mira por la ventana", "hoja": "muestra una hoja a la cámara", "senal": "mueve el portátil buscando señal", "papeles": "ordena los papeles de la mesa", "paginas": "pasa páginas del cuaderno", "meescuchan": "pregunta con gestos «¿me escuchan?»", "pulgar": "pulgar arriba", "saluda": "saluda con la mano", "acerca": "se acerca mucho a la cámara y se aleja", "acomoda": "se acomoda para quedar bien en el cuadro", "despide": "se despide con la mano", "hombros": "se encoge de hombros", "ojos": "se frota los ojos", "inclina": "se inclina hacia la pantalla", "silencio": "se lleva el dedo a los labios pidiendo silencio a alguien de la casa", "masajea": "se masajea el cuello", "labio": "se muerde el labio", "estira": "se pone de pie para estirarse y se vuelve a sentar", "brazo": "se rasca el brazo", "rasca": "se rasca la cabeza", "recuesta": "se recuesta hacia atrás en la silla", "nariz": "se suena la nariz con un pañuelo", "ruido": "se tapa los oídos por un ruido", "sien": "se toca la sien", "labiosdedo": "se toca los labios con un dedo, pensando", "senala": "señala a la cámara", "sigue": "sigue con la mirada algo que se mueve en la pantalla", "sonrie": "sonríe y asiente", "suspira": "suspira aliviado", "tambor": "tamborilea los dedos en la mesa", "notas": "toma apuntes", "taza": "toma algo de una taza", "foto": "toma una foto de la pantalla con el celular", "volteacel": "voltea el celular boca abajo", "risa": "se ríe", "propio": "hace su gesto de siempre", "reir": "se ríe", "asentir": "sonríe y asiente", "rascar": "se rasca la cabeza", "estornudar": "estornuda", "mirar": "mira hacia atrás", "levantarse": "se levanta y sale un momento", "llamada": "contesta una llamada en voz baja", "bostezar": "bosteza y se estira"};
+window.__D=()=>({POB,BEHT,CONSON});const CONSON=['reir','estornudar','llamada','risa','nariz','ruido','senala','suspira','despide'];
 window.__sim={est:()=>est,gesto:(id,k)=>{const x=est.find(e=>e.id===id);if(x)gesto(x,k)}};
-function gesto(x,k){const c=document.querySelector(`#e-${x.id} .cam`);const v=c&&c.querySelector(`video[data-k="${k}"]`);if(!v)return;const b=c.querySelector('video.on');if(b&&b.loop&&!b.paused&&b.currentTime>.4&&!c.dataset.espera){c.dataset.espera='1';let u=b.currentTime;const f=()=>{if(b.currentTime<u||!b.classList.contains('on')||b.paused){b.removeEventListener('timeupdate',f);delete c.dataset.espera;if(b.classList.contains('on'))gesto(x,k)}else u=b.currentTime};b.addEventListener('timeupdate',f);return}if(c.dataset.espera)return;verClip(x.id,k);v.muted=!(CONSON.includes(k)&&!x.mute&&!hablando);v.volume=.5;hist.push('['+x.n+' '+BEHT[k]+']');const pe=document.querySelector(`#e-${x.id} .estado`);if(pe){pe.dataset.txt=pe.textContent;pe.textContent=BEHT[k][0].toUpperCase()+BEHT[k].slice(1);pe.classList.add('gesto')}v.onended=()=>{v.muted=true;if(pe&&pe.classList.contains('gesto')){pe.textContent=ESTT[x.st]||pe.dataset.txt;pe.classList.remove('gesto')}if(v.classList.contains('on'))verClip(x.id,clipDe(x.st))}}
+function gesto(x,k){const c=document.querySelector(`#e-${x.id} .cam`);const v=c&&c.querySelector(`video[data-k="${k}"]`);if(!v)return;const b=c.querySelector('video.on');if(b&&b.loop&&!b.paused&&b.currentTime>.4&&!c.dataset.espera){c.dataset.espera='1';let u=b.currentTime;const f=()=>{if(b.currentTime<u||!b.classList.contains('on')||b.paused){b.removeEventListener('timeupdate',f);delete c.dataset.espera;if(b.classList.contains('on'))gesto(x,k)}else u=b.currentTime};b.addEventListener('timeupdate',f);return}if(c.dataset.espera)return;verClip(x.id,k);v.muted=!(CONSON.includes(k)&&!x.mute&&!hablando);v.volume=.5;const bt=k==='propio'&&x.pr?x.pr:BEHT[k];hist.push('['+x.n+' '+bt+']');const pe=document.querySelector(`#e-${x.id} .estado`);if(pe){pe.dataset.txt=pe.textContent;pe.textContent=bt[0].toUpperCase()+bt.slice(1);pe.classList.add('gesto')}v.onended=()=>{v.muted=true;if(pe&&pe.classList.contains('gesto')){pe.textContent=ESTT[x.st]||pe.dataset.txt;pe.classList.remove('gesto')}if(v.classList.contains('on'))verClip(x.id,clipDe(x.st))}}
 function verClip(id,k){const c=document.querySelector(`#e-${id} .cam`);if(!c)return;if(!c.querySelector(`video[data-k="${k}"]`))k='atento';c.querySelectorAll('video').forEach(v=>{const on=v.dataset.k===k;if(on){if(!v.classList.contains('on')){try{v.currentTime=0}catch(e){}v.play().catch(()=>{})}}else{v.pause()}v.classList.toggle('on',on)})}
 const yoHTML=()=>`<div class="est vid yo" id="e-yo"><div class="cam"><video id="yoVid" muted playsinline autoplay hidden></video><div class="sincam" id="yoSin"><div><b>U</b>Su cámara se enciende en la versión final del simulador</div></div><span class="rot">Usted (formador)</span></div><div class="cab"><span class="nom">Usted<small>Formador</small></span></div></div>`;
 const drawEst=()=>{$('ests').innerHTML=yoHTML()+est.map(s=>`<div class="est${s.cam?' vid':''}" id="e-${s.id}">${camHTML(s)}<div class="cab"><span class="ini" style="background:${s.c}">${s.n[0]}</span><span class="nom">${s.n}<small>${s.x}</small></span></div><span class="estado e-${s.st}">${ESTT[s.st]||s.st}</span><div class="globo" id="g-${s.id}"></div></div>`).join('')};
@@ -571,16 +563,21 @@ const webTts=()=>{if(!window.speechSynthesis)return null;
 })();
 }
 
-(()=>{const ES={atento:'Atento',distraido:'Distraído con el celular',confundido:'Confundido',mano:'Levanta la mano',hablando:'Hablando'};
-const GE={reir:'Se ríe',asentir:'Sonríe y asiente',notas:'Toma apuntes',rascar:'Se rasca la cabeza',estornudar:'Estornuda en el codo',mirar:'Mira hacia atrás',levantarse:'Se levanta, sale y vuelve',llamada:'Contesta una llamada',taza:'Toma de una taza',bostezar:'Bosteza y se estira'};
-const v=document.getElementById('revV'),B=document.getElementById('revB'),R=document.getElementById('rev');
-B.innerHTML='<button data-seq="1" class="seq">▶ Ver los 10 gestos seguidos</button><b>Estados (se repiten)</b>'+Object.entries(ES).map(([k,t])=>`<button data-k="${k}" data-l="1">${t}</button>`).join('')+'<b>Gestos (una sola vez)</b>'+Object.entries(GE).map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('');
-let seq=null;const GK=Object.keys(GE);const ver=(b,enSeq)=>{if(!enSeq)seq=null;B.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b||(seq!==null&&x.dataset.seq)));v.loop=!!b.dataset.l;v.muted=!['reir','estornudar','llamada','hablando'].includes(b.dataset.k);v.src='mateo/mateo-'+b.dataset.k+'.mp4';v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})};
-const verSeq=()=>{seq=0;ver(B.querySelector(`button[data-k=${GK[0]}]`),true)};
+(()=>{const {POB,BEHT,CONSON}=window.__D();const ES={atento:'Atento',distraido:'Distraído',confundido:'Confundido',mano:'Levanta la mano',hablando:'Hablando'};
+const v=document.getElementById('revV'),B=document.getElementById('revB'),P=document.getElementById('revP'),R=document.getElementById('rev');
+const gente=POB.mixta.e.filter(x=>x.cam);let per=null,GK=[],seq=null;
+P.innerHTML=gente.map(x=>`<button data-p="${x.id}">${x.n}</button>`).join('');
+const cap=t=>t[0].toUpperCase()+t.slice(1);
+const pinta=x=>{per=x;GK=x.beh||[];P.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===x.id));
+B.innerHTML=(GK.length?`<button data-seq="1" class="seq">▶ Ver los ${GK.length} gestos de ${x.n} seguidos</button>`:'')+'<b>Estados (se repiten)</b>'+Object.entries(ES).filter(([k])=>!(x.sin||[]).includes(k)).map(([k,t])=>`<button data-k="${k}" data-l="1">${t}</button>`).join('')+(GK.length?'<b>Gestos (una sola vez)</b>'+GK.map(k=>`<button data-k="${k}">${cap(k==='propio'&&x.pr?x.pr:BEHT[k]||k)}</button>`).join(''):'<b>Sus gestos llegan en la próxima entrega</b>')};
+const ver=(b,enSeq)=>{if(!enSeq)seq=null;B.querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',z===b||(seq!==null&&!!z.dataset.seq)));v.loop=!!b.dataset.l;v.muted=!CONSON.concat(['hablando']).includes(b.dataset.k);v.src=per.cam+'-'+b.dataset.k+'.mp4';v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})};
+const verSeq=()=>{if(!GK.length){ver(B.querySelector('button[data-k=atento]'));return}seq=0;ver(B.querySelector(`button[data-k="${GK[0]}"]`),true)};
+P.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pinta(gente.find(x=>x.id===b.dataset.p));verSeq()});
 B.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.seq)verSeq();else ver(b)});
-v.addEventListener('ended',()=>{if(v.loop)return;if(seq!==null&&seq<GK.length-1){seq++;ver(B.querySelector(`button[data-k=${GK[seq]}]`),true)}else ver(B.querySelector('button[data-k=atento]'))});
-document.getElementById('verRev').addEventListener('click',()=>{R.hidden=false;verSeq()});
-if(/[?&]revisar/.test(location.search))setTimeout(()=>document.getElementById('verRev').click(),300);
+v.addEventListener('ended',()=>{if(v.loop)return;if(seq!==null&&seq<GK.length-1){seq++;ver(B.querySelector(`button[data-k="${GK[seq]}"]`),true)}else{seq=null;ver(B.querySelector('button[data-k=atento]'))}});
+const abrir=id=>{R.hidden=false;pinta(gente.find(x=>x.id===id)||gente[0]);verSeq()};
+document.getElementById('verRev').addEventListener('click',()=>abrir(null));
+const m=location.search.match(/[?&]revisar(?:=([a-z]+))?/);if(m)setTimeout(()=>abrir(m[1]),300);
 document.getElementById('revX').addEventListener('click',()=>{v.pause();R.hidden=true});
 })();
 </script>
