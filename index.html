@@ -236,7 +236,7 @@ header .r{display:flex;gap:8px;align-items:center}
 {
 const POB={
  jovenes:{n:'Jóvenes',d:'Cuatro estudiantes de 16 a 18 años de un colegio técnico, todos con cámara.',e:[
-  {id:'mateo',cam:'mateo/mateo',n:'Mateo',x:'17 años',p:'Pegado al celular, responde con monosílabos. Se engancha si le hablan directo o le ponen un reto.',s:'celular',c:'#0369a1',v:'rounded'},
+  {id:'mateo',cam:'mateo/mateo',n:'Mateo',x:'17 años',p:'Pegado al celular, responde con monosílabos. Se engancha si le hablan directo o le ponen un reto.',s:'celular',c:'#0369a1',v:'rounded',beh:['reir','asentir','notas','rascar','estornudar','mirar','levantarse','llamada','taza','bostezar']},
   {id:'valentina',cam:'valentina/valentina',n:'Valentina',x:'16 años',p:'Participa mucho, a veces interrumpe y quiere responder todo.',s:'atento',c:'#be185d',v:'airy'},
   {id:'samuel',cam:'samuel/samuel',n:'Samuel',x:'18 años',p:'Usa la inteligencia artificial para todo; cuando le preguntan algo, dice lo que le contestó el chat.',s:'distraido',c:'#15803d',v:'glassy'},
   {id:'sara',cam:'sara/sara',sin:['mano'],n:'Sara',x:'17 años',p:'Callada y juiciosa. En su casa anotan los gastos en un cuaderno y quiere saber si eso sirve.',s:'atento',c:'#a21caf',v:'airy'}]},
@@ -281,8 +281,12 @@ $('tipos').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('act').addEventListener('input',listo);
 tipo='grupo';document.querySelector('#tipos button[data-k=grupo]').setAttribute('aria-checked','true');listo();
 const CLIPS=['atento','distraido','confundido','mano','hablando'];
-const camHTML=s=>s.cam?`<div class="cam">${CLIPS.filter(k=>!(s.sin||[]).includes(k)).map(k=>`<video data-k="${k}" src="${s.cam}-${k}.mp4" muted playsinline loop preload="auto"></video>`).join('')}<div class="off">Cámara apagada</div><span class="rot">${s.n}</span></div>`:'';
+const camHTML=s=>s.cam?`<div class="cam">${CLIPS.filter(k=>!(s.sin||[]).includes(k)).map(k=>`<video data-k="${k}" src="${s.cam}-${k}.mp4" muted playsinline loop preload="auto"></video>`).join('')}${(s.beh||[]).map(k=>`<video data-k="${k}" data-b="1" src="${s.cam}-${k}.mp4" muted playsinline preload="metadata"></video>`).join('')}<div class="off">Cámara apagada</div><span class="rot">${s.n}</span></div>`:'';
 const clipDe=st=>({celular:'distraido',distraido:'distraido',confundido:'confundido',mano:'mano',hablando:'hablando'}[st]||'atento');
+const BEHT={reir:'se ríe',asentir:'sonríe y asiente',notas:'toma apuntes',rascar:'se rasca la cabeza',estornudar:'estornuda',mirar:'mira hacia atrás',levantarse:'se levanta y sale un momento',llamada:'contesta una llamada en voz baja',taza:'toma algo de una taza',bostezar:'bosteza y se estira'};
+const CONSON=['reir','estornudar','llamada'];
+window.__sim={est:()=>est,gesto:(id,k)=>{const x=est.find(e=>e.id===id);if(x)gesto(x,k)}};
+function gesto(x,k){const c=document.querySelector(`#e-${x.id} .cam`);const v=c&&c.querySelector(`video[data-k="${k}"]`);if(!v)return;verClip(x.id,k);v.muted=!(CONSON.includes(k)&&!x.mute&&!hablando);v.volume=.5;hist.push('['+x.n+' '+BEHT[k]+']');v.onended=()=>{v.muted=true;if(v.classList.contains('on'))verClip(x.id,clipDe(x.st))}}
 function verClip(id,k){const c=document.querySelector(`#e-${id} .cam`);if(!c)return;if(!c.querySelector(`video[data-k="${k}"]`))k='atento';c.querySelectorAll('video').forEach(v=>{const on=v.dataset.k===k;if(on){if(!v.classList.contains('on')){try{v.currentTime=0}catch(e){}v.play().catch(()=>{})}}else{v.pause()}v.classList.toggle('on',on)})}
 const yoHTML=()=>`<div class="est vid yo" id="e-yo"><div class="cam"><video id="yoVid" muted playsinline autoplay hidden></video><div class="sincam" id="yoSin"><div><b>U</b>Su cámara se enciende en la versión final del simulador</div></div><span class="rot">Usted (formador)</span></div><div class="cab"><span class="nom">Usted<small>Formador</small></span></div></div>`;
 const drawEst=()=>{$('ests').innerHTML=yoHTML()+est.map(s=>`<div class="est${s.cam?' vid':''}" id="e-${s.id}">${camHTML(s)}<div class="cab"><span class="ini" style="background:${s.c}">${s.n[0]}</span><span class="nom">${s.n}<small>${s.x}</small></span></div><span class="estado e-${s.st}">${ESTT[s.st]||s.st}</span><div class="globo" id="g-${s.id}"></div></div>`).join('')};
@@ -339,6 +343,7 @@ function iniciarVida(){clearTimeout(vida);let t=0;const ruidoEn=45+Math.random()
    if(x.cam&&r<.12&&!el.classList.contains('camoff')){el.classList.add('camoff');hist.push('['+x.n+' apaga la cámara]');setTimeout(()=>{el.classList.remove('camoff');hist.push('['+x.n+' vuelve a encender la cámara]')},8000+Math.random()*10000)}
    else if(r<.45&&x.st==='atento'&&x.s!=='atento'){setEst(x.id,x.s==='celular'?'celular':x.s)}
    else if(r<.6&&x.st!=='atento'&&x.s==='atento'){setEst(x.id,'atento')}
+   else if(x.cam&&x.beh&&r<.9&&!el.classList.contains('camoff')&&x.st!=='hablando'){gesto(x,x.beh[Math.floor(Math.random()*x.beh.length)])}
    else if(x.cam){verClip(x.id,clipDe(x.st))}}
   if(t>ruidoEn&&!est.some(y=>y.ruido||y.ruidoHecho)){const c=est.filter(y=>y.cam&&!y.mute);const y=c[Math.floor(Math.random()*c.length)];if(y){y.ruidoHecho=true;ponerRuido(y)}}
   vida=setTimeout(paso,9000+Math.random()*8000)};
