@@ -144,6 +144,22 @@ header .r{display:flex;gap:8px;align-items:center}
 #grabBtn[aria-pressed=true]{background:#dc2626;border-color:#dc2626;color:#fff}#recInd{color:#dc2626;font-size:13px;font-weight:500;white-space:nowrap}#recInd[hidden]{display:none}.descargas{display:flex;gap:8px;flex-wrap:wrap}.descargas a{display:inline-grid;place-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--blue);color:#fff;text-decoration:none;font-weight:500}
 @media(max-width:480px){.barra .bb{min-width:0!important;flex:1 1 0;padding:0!important}.barra{gap:3px;justify-content:space-between}}
 .guia{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--mut);max-width:70ch}.guia b{color:var(--ink);font-weight:500}
+.estado.gesto{background:#fef3c7;color:#92400e;border-color:#f59e0b}
+button.sec{background:#fff;color:#1d4ed8;border:2px solid #1d4ed8;border-radius:10px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer}
+#rev{position:fixed;inset:0;background:rgba(15,23,42,.88);z-index:80;display:flex;align-items:center;justify-content:center;padding:12px}
+#rev[hidden]{display:none}
+#rev .caja{background:#fff;border-radius:16px;max-width:980px;width:100%;max-height:100%;overflow:auto;padding:16px;display:grid;gap:12px}
+#rev h2{margin:0;font-size:20px}
+#rev p{margin:0;color:#475569;font-size:15px;line-height:1.45}
+#rev video{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px}
+#rev .bots{display:flex;flex-wrap:wrap;gap:8px}
+#rev .bots button{border:1px solid #cbd5e1;background:#f8fafc;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+#rev .bots button[aria-pressed=true]{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+#rev .bots b{width:100%;font-size:13px;color:#64748b;font-weight:600;margin-top:4px}
+#rev .cerrar{justify-self:end}
+#rev video{max-height:52vh;object-fit:contain}
+@media(min-width:900px){#rev .caja{grid-template-columns:1.7fr 1fr;align-items:start}#rev h2,#rev p{grid-column:1/-1}#rev video{max-height:62vh}#rev .cerrar{grid-column:1/-1}}
+@media(max-width:560px){#rev .caja{padding:12px;gap:8px}#rev h2{font-size:17px}#rev p{font-size:13px}#rev .bots{gap:6px}#rev .bots button{padding:6px 10px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -176,6 +192,14 @@ header .r{display:flex;gap:8px;align-items:center}
 </ul>
 <p>Empiece como empezaría cualquier clase: salude, preséntese y cuénteles qué van a aprender hoy. Arriba a la derecha verá cómo avanza su puntaje. Cada cosa bien hecha suma: saludar, recuperar a quien se distrae, preguntar qué saben, explicar con ejemplos, verificar que entendieron, dar instrucciones claras, retroalimentar y cerrar con un resumen. Con 70 de 100 aprueba, pero lo más valioso es lo que aprende de cada intento.</p>
 <div><button class="pri" id="entrar" disabled>Entrar al salón</button> <span class="nota" id="falta"></span></div>
+<p><button class="sec" id="verRev" type="button">Ver a Mateo: sus 15 movimientos, uno por uno</button></p>
+<div id="rev" hidden role="dialog" aria-modal="true" aria-labelledby="revT"><div class="caja">
+<h2 id="revT">Los movimientos de Mateo, uno por uno</h2>
+<p>Toque un botón y Mateo hará ese movimiento en grande. Los cinco estados de arriba se repiten sin parar, como en la clase. Los diez gestos de abajo ocurren una sola vez, como cuando pasan de verdad, y al terminar Mateo vuelve a quedar atento. La risa, el estornudo y la llamada tienen sonido.</p>
+<video id="revV" playsinline preload="auto"></video>
+<div class="bots" id="revB"></div>
+<button class="pri cerrar" id="revX" type="button">Cerrar</button>
+</div></div>
 <p class="nota">Prototipo de prueba: los personajes son ficticios. Cada grupo tiene cuatro participantes; casi todos encienden la cámara y se mueven según lo que les pasa durante la clase.</p>
 </div>
 </section>
@@ -286,7 +310,7 @@ const clipDe=st=>({celular:'distraido',distraido:'distraido',confundido:'confund
 const BEHT={reir:'se ríe',asentir:'sonríe y asiente',notas:'toma apuntes',rascar:'se rasca la cabeza',estornudar:'estornuda',mirar:'mira hacia atrás',levantarse:'se levanta y sale un momento',llamada:'contesta una llamada en voz baja',taza:'toma algo de una taza',bostezar:'bosteza y se estira'};
 const CONSON=['reir','estornudar','llamada'];
 window.__sim={est:()=>est,gesto:(id,k)=>{const x=est.find(e=>e.id===id);if(x)gesto(x,k)}};
-function gesto(x,k){const c=document.querySelector(`#e-${x.id} .cam`);const v=c&&c.querySelector(`video[data-k="${k}"]`);if(!v)return;verClip(x.id,k);v.muted=!(CONSON.includes(k)&&!x.mute&&!hablando);v.volume=.5;hist.push('['+x.n+' '+BEHT[k]+']');v.onended=()=>{v.muted=true;if(v.classList.contains('on'))verClip(x.id,clipDe(x.st))}}
+function gesto(x,k){const c=document.querySelector(`#e-${x.id} .cam`);const v=c&&c.querySelector(`video[data-k="${k}"]`);if(!v)return;verClip(x.id,k);v.muted=!(CONSON.includes(k)&&!x.mute&&!hablando);v.volume=.5;hist.push('['+x.n+' '+BEHT[k]+']');const pe=document.querySelector(`#e-${x.id} .estado`);if(pe){pe.dataset.txt=pe.textContent;pe.textContent=BEHT[k][0].toUpperCase()+BEHT[k].slice(1);pe.classList.add('gesto')}v.onended=()=>{v.muted=true;if(pe&&pe.classList.contains('gesto')){pe.textContent=ESTT[x.st]||pe.dataset.txt;pe.classList.remove('gesto')}if(v.classList.contains('on'))verClip(x.id,clipDe(x.st))}}
 function verClip(id,k){const c=document.querySelector(`#e-${id} .cam`);if(!c)return;if(!c.querySelector(`video[data-k="${k}"]`))k='atento';c.querySelectorAll('video').forEach(v=>{const on=v.dataset.k===k;if(on){if(!v.classList.contains('on')){try{v.currentTime=0}catch(e){}v.play().catch(()=>{})}}else{v.pause()}v.classList.toggle('on',on)})}
 const yoHTML=()=>`<div class="est vid yo" id="e-yo"><div class="cam"><video id="yoVid" muted playsinline autoplay hidden></video><div class="sincam" id="yoSin"><div><b>U</b>Su cámara se enciende en la versión final del simulador</div></div><span class="rot">Usted (formador)</span></div><div class="cab"><span class="nom">Usted<small>Formador</small></span></div></div>`;
 const drawEst=()=>{$('ests').innerHTML=yoHTML()+est.map(s=>`<div class="est${s.cam?' vid':''}" id="e-${s.id}">${camHTML(s)}<div class="cab"><span class="ini" style="background:${s.c}">${s.n[0]}</span><span class="nom">${s.n}<small>${s.x}</small></span></div><span class="estado e-${s.st}">${ESTT[s.st]||s.st}</span><div class="globo" id="g-${s.id}"></div></div>`).join('')};
@@ -300,7 +324,7 @@ $('entrar').addEventListener('click',()=>{
  est=POB[pob].e.map(s=>({...s,st:s.s}));hechos=new Set();hist=[];fase='inicio';entregas=[];$('lanzar').disabled=false;$('log').textContent='';
  $('tit').textContent='Salón · '+POB[pob].n;$('pizAct').textContent='Actividad: '+$('act').value.trim().split(/[.:]/)[0];drawEst();drawRub();show('sal');est.forEach(x=>verClip(x.id,clipDe(x.st)));
  t0=Date.now();clearInterval(tick);tick=setInterval(()=>{$('reloj').textContent=fmt(Math.round((Date.now()-t0)/1000))},1000);
- camara();iniciarVida();chat('Sistema','Le damos la bienvenida al salón. Sus participantes ya están conectados y lo esperan. Toque el micrófono para hablarles o escríbales aquí. Un buen comienzo es saludar y contarles qué van a aprender hoy.');
+ camara();iniciarVida();iniciarGestos();chat('Sistema','Le damos la bienvenida al salón. Sus participantes ya están conectados y lo esperan. Toque el micrófono para hablarles o escríbales aquí. Un buen comienzo es saludar y contarles qué van a aprender hoy.');
 });
 let yoStream=null;
 async function camara(){try{if(!yoStream)yoStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});const v=$('yoVid');v.srcObject=yoStream;v.hidden=false;await v.play();$('yoSin').hidden=true}catch(e){$('yoVid').hidden=true;$('yoSin').hidden=false}}
@@ -336,6 +360,12 @@ function quitarRuido(x){x.ruido=false;$('e-'+x.id)?.classList.remove('ruido');if
 function ponerRuido(x){x.ruido=true;$('e-'+x.id).classList.add('ruido');logR('Situación: se oye ruido en el micrófono de '+x.n+'.');hist.push('[Se oye ruido de fondo en el micrófono de '+x.n+']');
  try{ruidoAC=new (window.AudioContext||window.webkitAudioContext)();const n=ruidoAC.createBufferSource(),buf=ruidoAC.createBuffer(1,ruidoAC.sampleRate*2,ruidoAC.sampleRate),d=buf.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3.5}n.buffer=buf;n.loop=true;const g=ruidoAC.createGain();g.gain.value=.12;n.connect(g).connect(ruidoAC.destination);n.start()}catch(e){}
  setTimeout(()=>{if(x.ruido&&!x.mute&&!ocupado){const o=est.find(y=>y.id!==x.id&&y.st==='atento');if(o)hablar([{id:o.id,dice:'Profe, se escucha mucho ruido, no le entiendo.'}])}},20000)}
+let gestoT=null;
+function iniciarGestos(){clearTimeout(gestoT);const colas={};
+ const sig=()=>{const c=est.filter(x=>x.cam&&x.beh&&!$('e-'+x.id)?.classList.contains('camoff')&&!$('e-'+x.id)?.classList.contains('habla')&&x.st!=='hablando');
+  if(c.length&&!ocupado){const x=c[Math.floor(Math.random()*c.length)];if(!colas[x.id]||!colas[x.id].length)colas[x.id]=[...x.beh].sort(()=>Math.random()-.5);gesto(x,colas[x.id].shift())}
+  gestoT=setTimeout(sig,20000+Math.random()*15000)};
+ gestoT=setTimeout(sig,15000)}
 function iniciarVida(){clearTimeout(vida);let t=0;const ruidoEn=45+Math.random()*40;
  const paso=()=>{t=(Date.now()-t0)/1000;
   const libres=est.filter(x=>!$('e-'+x.id)?.classList.contains('habla'));const x=libres[Math.floor(Math.random()*libres.length)];
@@ -343,7 +373,6 @@ function iniciarVida(){clearTimeout(vida);let t=0;const ruidoEn=45+Math.random()
    if(x.cam&&r<.12&&!el.classList.contains('camoff')){el.classList.add('camoff');hist.push('['+x.n+' apaga la cámara]');setTimeout(()=>{el.classList.remove('camoff');hist.push('['+x.n+' vuelve a encender la cámara]')},8000+Math.random()*10000)}
    else if(r<.45&&x.st==='atento'&&x.s!=='atento'){setEst(x.id,x.s==='celular'?'celular':x.s)}
    else if(r<.6&&x.st!=='atento'&&x.s==='atento'){setEst(x.id,'atento')}
-   else if(x.cam&&x.beh&&r<.9&&!el.classList.contains('camoff')&&x.st!=='hablando'){gesto(x,x.beh[Math.floor(Math.random()*x.beh.length)])}
    else if(x.cam){verClip(x.id,clipDe(x.st))}}
   if(t>ruidoEn&&!est.some(y=>y.ruido||y.ruidoHecho)){const c=est.filter(y=>y.cam&&!y.mute);const y=c[Math.floor(Math.random()*c.length)];if(y){y.ruidoHecho=true;ponerRuido(y)}}
   vida=setTimeout(paso,9000+Math.random()*8000)};
@@ -471,7 +500,7 @@ ${grupo?`Se arman en grupos (por ejemplo dos parejas, o todos juntos, según ten
  ocupado=false;
 });
 $('frm').addEventListener('submit',e=>{e.preventDefault();const v=$('txt').value.trim();$('txt').value='';if(!v)return;chat('Usted',v,true);turno('(por el chat) '+v)});
-$('terminar').addEventListener('click',async()=>{if(grab)grab.stop();parar();clearTimeout(vida);est.forEach(x=>x.ruido&&quitarRuido(x));cerrarMenus();if(yoStream){yoStream.getTracks().forEach(t=>t.stop());yoStream=null}
+$('terminar').addEventListener('click',async()=>{if(grab)grab.stop();parar();clearTimeout(vida);clearTimeout(gestoT);est.forEach(x=>x.ruido&&quitarRuido(x));cerrarMenus();if(yoStream){yoStream.getTracks().forEach(t=>t.stop());yoStream=null}
  clearInterval(tick);if(dict&&dict.stop){try{await dict.stop()}catch(e){}}if(window.__pausaMic)window.__pausaMic();if(tts)try{tts.stop()}catch(e){}
  finUpd();finDescargas();
  $('trans').textContent=hist.join('\n')||'Sin intervenciones.';
@@ -539,6 +568,17 @@ const webTts=()=>{if(!window.speechSynthesis)return null;
  m.addEventListener('click',()=>{if(m.getAttribute('aria-pressed')==='true'){dict.stop().catch(()=>{})}else{if(tts)try{tts.stop()}catch(e){}dict.start().catch(e=>{if(e&&e.code==='not_granted'){m.hidden=true}})}});
 })();
 }
+
+(()=>{const ES={atento:'Atento',distraido:'Distraído con el celular',confundido:'Confundido',mano:'Levanta la mano',hablando:'Hablando'};
+const GE={reir:'Se ríe',asentir:'Sonríe y asiente',notas:'Toma apuntes',rascar:'Se rasca la cabeza',estornudar:'Estornuda en el codo',mirar:'Mira hacia atrás',levantarse:'Se levanta, sale y vuelve',llamada:'Contesta una llamada',taza:'Toma de una taza',bostezar:'Bosteza y se estira'};
+const v=document.getElementById('revV'),B=document.getElementById('revB'),R=document.getElementById('rev');
+B.innerHTML='<b>Estados (se repiten)</b>'+Object.entries(ES).map(([k,t])=>`<button data-k="${k}" data-l="1">${t}</button>`).join('')+'<b>Gestos (una sola vez)</b>'+Object.entries(GE).map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('');
+const ver=b=>{B.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));v.loop=!!b.dataset.l;v.muted=!['reir','estornudar','llamada','hablando'].includes(b.dataset.k);v.src='mateo/mateo-'+b.dataset.k+'.mp4';v.play().catch(()=>{})};
+B.addEventListener('click',e=>{const b=e.target.closest('button');if(b)ver(b)});
+v.addEventListener('ended',()=>{if(!v.loop)ver(B.querySelector('button[data-k=atento]'))});
+document.getElementById('verRev').addEventListener('click',()=>{R.hidden=false;ver(B.querySelector('button[data-k=notas]'))});
+document.getElementById('revX').addEventListener('click',()=>{v.pause();R.hidden=true});
+})();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
