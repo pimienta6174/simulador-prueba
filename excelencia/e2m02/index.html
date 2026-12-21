@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-<meta name="robots" content="noindex,nofollow">
+<head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eje 2 · Módulo 2 · WhatsApp profesional · TvetLABS</title>
@@ -774,6 +773,9 @@ table.tabla{border-collapse:separate;border-spacing:0;outline:1px solid var(--ha
 @media (min-width:700px){.st.con-img .st-p:not([hidden]){grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:calc(var(--s3) * 1.618);align-items:center}
  .st.con-img .st-img{grid-column:1;grid-row:1/6;max-width:none}
  .st.con-img .st-p>*:not(.st-img){grid-column:2}}
+
+/* Con una ventana de ejercicio abierta no se ve el botón flotante de T-bit (no tapa la franja) */
+body:has(.real-ov:not([hidden])) .nav-fab,body:has(.v-overlay:not([hidden])) .nav-fab{display:none!important}
 
 /* ===== Coherencia gráfica de Excelencia (22-dic) ===== */
 /* Marcas de bien y mal: una sola forma en todo el curso */
