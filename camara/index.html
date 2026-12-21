@@ -144,7 +144,7 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
         if(c.zoom){var z=$('zr');z.min=c.zoom.min;z.max=c.zoom.max;z.step=c.zoom.step||0.1;z.value=(track.getSettings().zoom||c.zoom.min);$('zoom').classList.add('on');
           z.addEventListener('input',function(){track.applyConstraints({advanced:[{zoom:+z.value}]}).catch(function(){})})}}catch(e){}
       ir(0)}).catch(function(e){error(e&&e.name==='NotAllowedError'?'No dio permiso para usar la cámara. Toque el candado de la barra de direcciones, permita la cámara y vuelva a intentar.':'No se pudo abrir la cámara ('+(e&&e.name||'error')+'). Cierre otras aplicaciones que la estén usando y vuelva a intentar.')})});
-  function error(t){var e=$('err');e.textContent=t;e.hidden=false}
+  function error(t){var e=$('err');e.textContent=t;e.hidden=false;if(window.parent!==window)try{window.parent.postMessage({tvet:'sin-permiso',tipo:'camara'},'*')}catch(_){}}
   // Toque para enfocar
   $('cam').addEventListener('pointerdown',function(e){if(e.target.closest('.guia,.abajo,.res'))return;
     var f=$('foco');f.style.left=e.clientX+'px';f.style.top=e.clientY+'px';f.style.display='none';void f.offsetWidth;f.style.display='block';
