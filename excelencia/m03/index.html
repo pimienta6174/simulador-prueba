@@ -972,7 +972,7 @@ table.tabla{border-collapse:separate;border-spacing:0;outline:1px solid var(--ha
           <div aria-live="polite"><div class="resultado mal" id="pp30" hidden><span class="k">No es la mejor salida</span><p>La memoria falla cuando hay afán. Así se quedan herramientas en las obras.</p></div><div class="resultado mal" id="pp31" hidden><span class="k">No es la mejor salida</span><p>Para entonces la herramienta ya se quedó en la casa del cliente.</p></div><div class="resultado bien" id="pp32" hidden><span class="k">Funciona y cuesta poco</span><p>Un espacio vacío se ve de inmediato: antes de cerrar la caja sabe qué falta.</p></div></div>
         </div>
         <button type="button" class="btn-s paso-sig" hidden>Siguiente</button>
-        <div class="paso-fin" hidden><p class="fb-t">Resolvió los tres problemas. Acertó <span class="pf-n">0</span> de 3 a la primera.</p></div>
+        <div class="paso-fin" hidden><p class="fb-t">Resolvió los tres problemas. Todas quedaron bien.<span class="pf-n" hidden></span></p></div>
       </div>
       <p class="puente">En la evidencia va a mostrar su propia caja: cómo está hoy y cómo queda después de clasificarla y organizarla.</p>
     </div>
@@ -1453,7 +1453,7 @@ Don Jairo: Pero lo que ella vio primero fue mi caja.
       bots.forEach(function(x){x.disabled=true});b.classList.add('elegido');
       fb2.textContent=(ok?'Así es. ':'No. Va en «'+NOM[it[2]]+'». ')+it[3];fb2.classList.toggle('mal',!ok);fb2.hidden=false;
       av2.textContent=(i+1)+' de 8';
-      if(i<L.length-1){sig.hidden=false;sig.focus()}else{fb2.textContent+=' Terminó: acertó '+bien+' de 8 a la primera.'}});});
+      if(i<L.length-1){sig.hidden=false;sig.focus()}else{fb2.textContent+=' Terminó: las 8 quedaron bien.'}});});
     sig.addEventListener('click',function(){i++;mostrar();bots[0].focus()});
     mostrar();
   }
