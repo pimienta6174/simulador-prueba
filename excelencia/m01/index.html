@@ -196,7 +196,7 @@ table.tabla{border-collapse:collapse;width:100%;font-size:17px}
 .video-caja[hidden],.v-sonido[hidden],.v-subs span[hidden]{display:none}
 .v-overlay{position:fixed;inset:0;z-index:100;background:#141a36;overflow:hidden;opacity:0;transform:scale(.97);transition:opacity .3s ease,transform .3s ease;touch-action:none;overscroll-behavior:contain}
 .v-overlay.abierto{opacity:1;transform:none}
-.v-overlay[hidden]{display:none}
+.v-overlay[hidden]{display:none}body:has(.real-ov:not([hidden])) .nav-fab,body:has(.v-overlay:not([hidden])) .nav-fab{display:none!important}
 .v-fondo{position:absolute;inset:0;overflow:hidden}
 .v-fondo canvas{display:none;position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;filter:blur(28px) brightness(.62) saturate(1.1)}
 .v-overlay[data-fondo="desenfoque"] .v-fondo canvas{display:block}

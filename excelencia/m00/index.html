@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-<meta name="robots" content="noindex,nofollow">
+<head><meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Módulo introductorio · Antes de empezar · TvetLABS</title>
@@ -775,6 +774,9 @@ table.tabla{border-collapse:separate;border-spacing:0;outline:1px solid var(--ha
  .st.con-img .st-img{grid-column:1;grid-row:1/6;max-width:none}
  .st.con-img .st-p>*:not(.st-img){grid-column:2}}
 
+/* Con una ventana de ejercicio abierta no se ve el botón flotante de T-bit (no tapa la franja) */
+body:has(.real-ov:not([hidden])) .nav-fab,body:has(.v-overlay:not([hidden])) .nav-fab{display:none!important}
+
 /* ===== Coherencia gráfica de Excelencia (22-dic) ===== */
 /* Marcas de bien y mal: una sola forma en todo el curso */
 .cmp-ic,.vs-ic{float:none!important;display:inline-grid!important;place-items:center;flex:0 0 36px;width:36px!important;height:36px!important;margin:0!important;border-radius:50%!important;border:2px solid #1F2649!important;box-sizing:border-box;color:#fff!important;box-shadow:2px 2px 0 #1F2649}
@@ -853,6 +855,13 @@ table.tabla{border-collapse:separate;border-spacing:0;outline:1px solid var(--ha
 .ch-k{margin:0 0 6px;font:700 13px/1 var(--t-mono);color:#0A7E70;letter-spacing:.04em;text-transform:uppercase}
 .ch-m{margin:0;line-height:1.55}
 .ch-h{margin:4px 0 0;text-align:right;font-size:12px;color:#5A6078}
+
+.par-fig{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:calc(var(--s3) * 1.2);align-items:center;max-width:860px;margin:var(--s2) 0 calc(var(--s3) * 1.2)}
+.par-fig img{display:block;width:100%;height:auto;border:2.5px solid #1F2649;border-radius:16px;box-shadow:6px 6px 0 #1F2649}
+.par-fig p{margin:0}
+@media (max-width:640px){.par-fig{grid-template-columns:1fr;gap:var(--s3)}.par-fig img{max-width:100%}}
+@media (max-aspect-ratio:1/1){.cap-cel{width:min(14vh,24vw)!important}.cap-esc[data-e="0"]{gap:12px!important}.cap-tarj{padding:12px 18px!important}}
+@media (max-aspect-ratio:1/1){.cap-esc[data-e="0"]{flex-direction:row!important;align-items:center!important;gap:14px!important}.cap-tarj{min-width:0!important;flex:1 1 0;padding:12px!important}.cap-tk{font-size:14px!important;margin-bottom:8px!important}.cap-mk{gap:5px!important}.cap-mk i{width:calc((100% - 10px)/3)!important;height:40px!important}.cap-hora{font-size:22px!important}.cap-cels{flex:0 0 auto}.cap-op{min-height:40px!important;padding:0 12px!important;font-size:14px!important}.cap-cel{width:min(20vh,28vw)!important}}
 </style>
 <style>#st-senal .st-img{aspect-ratio:480/255}@media (min-width:900px){
  #s1 .cuerpo-hist{grid-column:2;margin-top:calc(var(--s3) * 1.618)}

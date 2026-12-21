@@ -774,6 +774,9 @@ table.tabla{border-collapse:separate;border-spacing:0;outline:1px solid var(--ha
  .st.con-img .st-img{grid-column:1;grid-row:1/6;max-width:none}
  .st.con-img .st-p>*:not(.st-img){grid-column:2}}
 
+/* Con una ventana de ejercicio abierta no se ve el botón flotante de T-bit (no tapa la franja) */
+body:has(.real-ov:not([hidden])) .nav-fab,body:has(.v-overlay:not([hidden])) .nav-fab{display:none!important}
+
 /* ===== Coherencia gráfica de Excelencia (22-dic) ===== */
 /* Marcas de bien y mal: una sola forma en todo el curso */
 .cmp-ic,.vs-ic{float:none!important;display:inline-grid!important;place-items:center;flex:0 0 36px;width:36px!important;height:36px!important;margin:0!important;border-radius:50%!important;border:2px solid #1F2649!important;box-sizing:border-box;color:#fff!important;box-shadow:2px 2px 0 #1F2649}
