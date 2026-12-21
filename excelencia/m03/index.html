@@ -751,7 +751,17 @@ table.tabla{border-collapse:separate;border-spacing:0;outline:1px solid var(--ha
 .dur-fila.dur-ej .dur-v{font-size:15px}
 .dur-fila.dur-ej::after{display:none}
 @media (max-width:420px){.ej-cab{gap:6px 8px}.ej-cab .pract-k{font-size:12px;padding-left:8px;padding-right:10px}.dur-fila.dur-ej{gap:6px}.dur-fila.dur-ej .dur-ic{flex-basis:26px;width:26px;height:26px}.dur-fila.dur-ej .dur-ic svg{width:16px;height:16px}.dur-fila.dur-ej .dur-k{font-size:9.5px;letter-spacing:.03em}.dur-fila.dur-ej .dur-v{font-size:14px}.dur-fila{gap:8px}.dur-fila .dur-k{font-size:11px}.dur-fila .dur-v{font-size:15px}}
-</style></head>
+</style><style id="salida-css">
+.real-bar{padding-top:calc(8px + env(safe-area-inset-top,0px))!important;position:relative;z-index:5}
+.real-x{width:auto!important;min-width:48px;height:44px!important;padding:0 14px 0 10px!important;border-radius:999px!important;border:2.5px solid #fff!important;background:#fff!important;color:#1F2649!important;display:inline-flex!important;align-items:center;gap:6px;font:700 14px var(--t-mono,monospace);box-shadow:3px 3px 0 #159F84;flex:none}
+.real-x svg{width:20px!important;height:20px!important}
+.real-x::after{content:"Cerrar"}
+.real-x:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #159F84}
+.real-volver{flex:none;display:flex;justify-content:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:#1F2649}
+.real-volver button{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border:2.5px solid #fff;border-radius:999px;background:#fff;color:#1F2649;font:700 15px var(--t-mono,monospace);box-shadow:3px 3px 0 #159F84;cursor:pointer}
+.real-volver svg{width:20px;height:20px}
+</style>
+</head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <div class="proto" role="note">Prototipo de plantilla para revisión interna. Por aprobar, no publicar.</div>
@@ -1610,6 +1620,7 @@ var p=document.querySelector('.pie'),f=document.querySelector('.nav-fab');if(p&&
   <div class="real-bar"><span id="real-tit">Práctica</span><button type="button" class="real-x" id="real-x" aria-label="Cerrar y volver al módulo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
   <p class="real-aviso" id="real-aviso" hidden></p>
   <iframe id="real-fr" title="Práctica" allow="camera; microphone; autoplay"></iframe>
+  <div class="real-volver"><button type="button" id="real-volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Volver al módulo</button></div>
 </div>
 <script>
 (function(){
@@ -1626,7 +1637,7 @@ var p=document.querySelector('.pie'),f=document.querySelector('.nav-fab');if(p&&
     var g=window.__guion?('&guion='+encodeURIComponent(JSON.stringify(window.__guion()))):'';
     fr.src=u+(u.indexOf('?')<0?'?':'&')+'embed=1'+g;ov.hidden=false;document.documentElement.classList.add('real-abierta');x.focus()}
   function cerrar(){fr.src='about:blank';ov.hidden=true;document.documentElement.classList.remove('real-abierta');if(vuelta&&vuelta.focus)vuelta.focus({preventScroll:true})}
-  x.addEventListener('click',cerrar);
+  x.addEventListener('click',cerrar);document.getElementById('real-volver').addEventListener('click',cerrar);
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden)cerrar()});
   window.addEventListener('message',function(e){var d=e.data||{};if(!d||d.tvet!=='sin-permiso'||ov.hidden)return;
     av.textContent='Esta vista no deja usar '+(d.tipo==='voz'?'el micrófono':'la cámara')+'. Abra el módulo desde el enlace del curso en Chrome (Android) o Safari (iPhone) y la práctica va a funcionar aquí mismo, sin salir del módulo.';av.hidden=false});

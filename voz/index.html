@@ -295,5 +295,18 @@ audio{width:100%;margin:8px 0 6px}
   }
 })();
 </script>
+<style id="volver-css">
+.solo-volver{position:fixed;left:12px;top:calc(10px + env(safe-area-inset-top,0px));z-index:9999;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border:2.5px solid #1F2649;border-radius:999px;background:#fff;color:#1F2649;font:700 14px Roboto,system-ui,sans-serif;box-shadow:3px 3px 0 #1F2649;cursor:pointer}
+.solo-volver svg{width:20px;height:20px}
+body.con-volver{padding-top:calc(64px + env(safe-area-inset-top,0px))}
+</style>
+<script id="volver-js">
+(function(){var dentro=false;try{dentro=window.self!==window.top}catch(e){dentro=true}
+ if(dentro||/[?&]embed=1/.test(location.search))return;
+ var b=document.createElement('button');b.type='button';b.className='solo-volver';
+ b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Volver al módulo';
+ b.addEventListener('click',function(){var antes=location.href;if(history.length>1)history.back();setTimeout(function(){if(location.href===antes){try{window.close()}catch(e){}}},400)});
+ document.body.appendChild(b);document.body.classList.add('con-volver');})();
+</script>
 </body>
 </html>
