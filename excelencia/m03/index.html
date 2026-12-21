@@ -662,6 +662,24 @@ table.tabla{border-collapse:separate;border-spacing:0;outline:1px solid var(--ha
 .lleva li .ll-ic{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff}
 .lleva li .ll-ic svg{width:22px;height:22px}
 @media (max-width:799px){.lleva-in{grid-template-columns:1fr;gap:20px}.lleva-izq{grid-template-columns:84px 1fr}.lleva-izq svg{width:84px;height:116px}.lleva li{padding:12px 14px;font-size:15px;box-shadow:4px 4px 0 rgba(0,0,0,.18)}}
+
+/* m03 v6: historieta 2x2 en la columna de contenido, aire áureo */
+.tab-p+p,.tab-p~p{margin-top:calc(var(--s3) * 1.618)}
+.tipos-tj .tipo{display:flex;flex-direction:column}
+.tipos-tj .tipo-txt{display:flex;flex-direction:column;flex:1}
+.tipos-tj .tipo-txt button{margin-top:auto}
+.tipos-tj .tipo-txt p{margin-bottom:var(--s2)}
+@media (min-width:900px){.tipos-tj .tipo-t{font-size:clamp(14px,1.25vw,17px)}}
+@media (min-width:900px){
+ #s1 .cuerpo-hist{grid-column:2;margin-top:calc(var(--s3) * 1.618)}
+ #s1 .resumen-caso{max-width:none;margin-top:0}
+ #s1 .presenta-caso{grid-template-columns:repeat(2,minmax(0,200px));margin-bottom:calc(var(--s3) * 1.618)}
+ #s1 .tira{max-width:none;grid-template-columns:1fr 1fr;gap:calc(var(--s3) * 1.618) calc(var(--s3) * 1.618);align-items:stretch}
+ #s1 .tira>svg{display:none}
+ #s1 .tira .vin.escena{display:flex;flex-direction:column}
+ #s1 .tira .vin.escena .esc-fig{margin-top:auto}
+ #s1 .leccion-caso{align-self:start;margin-top:calc(var(--s3) * 1.618)}
+}
 </style>
 </head>
 <body>
