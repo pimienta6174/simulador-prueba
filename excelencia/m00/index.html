@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
-<head><meta name="robots" content="noindex,nofollow">
+<head>
+<meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Módulo introductorio · Antes de empezar · TvetLABS</title>
@@ -898,6 +899,8 @@ button.real-btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;
 #cp-img[hidden]{display:none}#cp-img{display:block;max-height:260px;max-width:100%;margin:14px auto;border:2px solid #1F2649;border-radius:10px}
 .cp-res .as-tb{margin-top:6px}
 
+.ct-hoja{position:relative}@media (orientation:portrait){.ct-hoja{align-self:stretch!important;overflow-y:auto!important;scrollbar-width:none}.ct-hoja::-webkit-scrollbar{display:none}}
+.ct-ayuda{margin:6px 0 0;font:400 13px/1.4 var(--t-txt,Roboto,sans-serif);color:#5A6180}
 .cot-ov .ct-lienzo{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:14px;padding:14px 16px;background:radial-gradient(120% 90% at 50% 0%,#EEF1F8 0%,#DDE2EE 70%);overflow:hidden;align-content:start}
 @media (min-width:760px){.cot-ov .ct-lienzo{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);grid-template-rows:1fr;gap:clamp(20px,4vw,48px);padding:20px max(20px,calc(50% - 520px));align-items:center}}
 .ct-ctl{min-width:0}.ct-p[hidden]{display:none}.ct-p .cal-fila:first-child{margin-top:0}
@@ -907,7 +910,7 @@ button.real-btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;
 .ct-hc{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 14px;background:var(--navy);color:#fff}.ct-hc b{font:700 18px var(--t-tit)}.ct-hc span{font-size:13px;opacity:.85}
 .ct-ht{margin:8px 14px 0;font-size:13.5px;line-height:1.4;color:#1F2649}
 .ct-hoja .cot-tabla{margin:8px 14px 10px;border:0;border-radius:0}.ct-hoja .cot-tabla p{padding:5px 0;font-size:13.5px}.ct-hoja .cot-tabla p.tot{padding:8px 10px;margin-top:4px;border-radius:8px;font-size:16px}
-.ct-hoja .cot-tabla p.nuevo{background:#E6F6F4}
+.ct-hoja .cot-tabla p.nuevo{background:#E6F6F4}.ct-hoja .cot-tabla p{flex-wrap:wrap}.cot-ov #ct-uti,.cot-ov #ct-imp{flex-wrap:nowrap;gap:6px}.cot-ov #ct-uti button,.cot-ov #ct-imp button{min-width:0;flex:0 1 auto;padding-left:clamp(8px,2.6vw,16px);padding-right:clamp(8px,2.6vw,16px)}.ct-hoja .cot-tabla p.ct-rsub{display:none}.cot-ov.ct-comp .ct-hoja .cot-tabla p.ct-rsub{display:flex}.cot-ov.ct-comp .ct-hoja .cot-tabla p.ct-r4{display:none}@media (min-width:760px){.cot-ov.ct-comp .ct-hoja .cot-tabla p.ct-r4{display:flex}}.ct-hoja{max-height:100%;overflow-y:auto;scrollbar-width:none}.ct-hoja .cot-tabla p:has(.ct-op){padding-bottom:3px}.ct-op{flex:0 0 100%;display:block;margin-top:-1px;font:600 11.5px/1.35 var(--t-mono,'JetBrains Mono',monospace);color:#0E7F78}.ct-hoja .cot-tabla p.tot .ct-op{color:#7FE0D6}
 .ct-hp{margin:0 14px 10px;font-size:12.5px;color:#4A5070}
 .ct-img[hidden]{display:none}.ct-img{display:block;max-width:100%;max-height:100%;margin:auto;border-radius:10px;box-shadow:6px 6px 0 rgba(31,38,73,.14);object-fit:contain;min-height:0}
 .cot-ov.listo .ct-hoja{display:none}
@@ -918,7 +921,7 @@ button.real-btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;
 .ct-con{flex:0 0 auto;padding:12px max(18px,calc(50% - 330px)) 14px;background:#1F2649;color:#fff;border-top:3px solid #13A89E}
 .ct-con .cap-d.mal{color:#FFB4AB}
 #ct-sig{background:#13A89E;border-color:#13A89E}
-@media (max-width:759px){.ct-trab{gap:6px}.ct-trab button{min-height:42px;padding:6px 12px;font-size:14px}.ct-hoja .cot-tabla p{padding:2px 0;font-size:12.5px}.ct-hoja .cot-tabla{margin:4px 12px 6px}.ct-ht{margin:6px 12px 0;font-size:12.5px}.ct-hc{padding:7px 12px}.ct-hc b{font-size:16px}.ct-hp{display:none}.ct-hoja .cot-tabla p.tot{padding:6px 10px;font-size:15px}.cot-ov .ct-lienzo{gap:10px;padding:10px 14px}.cot-ov .cal-fila{margin-top:8px}.cot-ov .cal-ay{font-size:13px}}
+@media (max-width:759px){.cot-ov .ct-ayuda{margin-top:2px;font-size:12px}.ct-trab{gap:6px}.ct-trab button{min-height:42px;padding:6px 12px;font-size:14px}.ct-hoja .cot-tabla p{padding:2px 0;font-size:12.5px}.ct-hoja .cot-tabla{margin:4px 12px 6px}.ct-ht{margin:6px 12px 0;font-size:12.5px}.ct-hc{padding:7px 12px}.ct-hc b{font-size:16px}.ct-hp{display:none}.ct-hoja .cot-tabla p.tot{padding:6px 10px;font-size:15px}.cot-ov .ct-lienzo{gap:10px;padding:10px 14px}.cot-ov .cal-fila{margin-top:8px}.cot-ov .cal-ay{font-size:13px}}
 
 .cal-caja{position:relative;margin:calc(var(--s3) * 1.618) 0;padding:20px 20px 18px;border:2px solid var(--navy);border-radius:16px;background:#fff;box-shadow:6px 6px 0 rgba(31,38,73,.14)}
 .cal-k{font:700 12px/1 var(--t-tit);letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin:0 0 6px}
@@ -1031,6 +1034,18 @@ button.real-btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;
 .cmp.no-sirve .cmp-ej{color:#912018}.cmp.sirve .cmp-ej{color:#0B6B63}
 .lleva-izq{grid-template-columns:1fr!important}
 .lleva-sub{margin:calc(var(--s3) * .618) 0 10px;font:700 16px var(--t-tit,inherit);color:#7FD8CF}
+</style><style id="col-unica">
+@media (min-width:768px){
+ .contenedor{padding-right:max(var(--s3,24px),calc(104px - max(0px,(100vw - var(--colw,1120px)) / 2)))!important}
+ .nav-fab{right:max(18px,calc((100vw - var(--colw,1120px)) / 2 - 86px))!important;bottom:calc(24px + env(safe-area-inset-bottom,0px))!important}
+}
+@media (min-width:1000px){
+ :root{--colw:1008px}
+ .contenedor{max-width:var(--colw)!important}
+ .cuerpo > p,.cuerpo > .clave,.cuerpo .guion,.cuerpo > figure,.cuerpo > .m2-lam,.cuerpo > .lam-t,.cuerpo > .rec{max-width:none!important;margin-left:0;margin-right:0}
+ .cuerpo > .rec{width:100%}
+ .rec-lam img{width:auto;max-width:100%;max-height:380px;justify-self:center}
+}
 </style></head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>

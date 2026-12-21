@@ -970,7 +970,19 @@ table.tabla{border-collapse:separate;border-spacing:0;outline:1px solid var(--ha
 @media (max-width:799px){.lleva-in{grid-template-columns:1fr;gap:20px}.lleva-izq{grid-template-columns:84px 1fr}.lleva-izq svg{width:84px;height:116px}.lleva li{padding:12px 14px;font-size:15px;box-shadow:4px 4px 0 rgba(0,0,0,.18)}}
 .solo-evid{margin:calc(var(--s3) * 1.618) 0}
 .lleva-izq{grid-template-columns:1fr!important}.lleva-sub{margin:calc(var(--s3) * .618) 0 10px;font:700 16px var(--t-tit,inherit);color:#7FD8CF}</style>
-</head>
+<style id="col-unica">
+@media (min-width:768px){
+ .contenedor{padding-right:max(var(--s3,24px),calc(104px - max(0px,(100vw - var(--colw,1120px)) / 2)))!important}
+ .nav-fab{right:max(18px,calc((100vw - var(--colw,1120px)) / 2 - 86px))!important;bottom:calc(24px + env(safe-area-inset-bottom,0px))!important}
+}
+@media (min-width:1000px){
+ :root{--colw:1008px}
+ .contenedor{max-width:var(--colw)!important}
+ .cuerpo > p,.cuerpo > .clave,.cuerpo .guion,.cuerpo > figure,.cuerpo > .m2-lam,.cuerpo > .lam-t,.cuerpo > .rec{max-width:none!important;margin-left:0;margin-right:0}
+ .cuerpo > .rec{width:100%}
+ .rec-lam img{width:auto;max-width:100%;max-height:380px;justify-self:center}
+}
+</style></head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <div class="proto" role="note">Prototipo de plantilla para revisión interna. Por aprobar, no publicar.</div>
