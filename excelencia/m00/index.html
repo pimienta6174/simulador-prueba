@@ -417,7 +417,7 @@ body.v-bloqueo .nav-fab,body.v-bloqueo .nav-panel,body.v-bloqueo .nav-velo{displ
 .np-lista ol{list-style:none;margin:2px 0 0;padding:0 0 0 38px;display:grid;gap:2px}
 .np-lista a{display:flex;gap:10px;align-items:baseline;padding:8px 10px;border-radius:10px;color:var(--navy);text-decoration:none;font:400 15px/1.35 var(--t-txt)}
 .np-lista a:hover{background:#F1F3F7}
-.np-lista .np-n{font:700 14px var(--t-mono);flex:none;width:20px}
+.np-lista .np-n{font:700 14px var(--t-mono);flex:none;width:20px}.np-lista .np-sec{align-items:center;gap:12px;padding:7px 10px}.np-mini{flex:none;width:64px;height:48px;border:2px solid #1F2649;border-radius:8px;overflow:hidden;background:#F6F8FC;display:flex;align-items:center;justify-content:center;box-shadow:3px 3px 0 rgba(31,38,73,.18)}.np-mini img{width:100%;height:100%;object-fit:cover;display:block}.np-mini b{font:700 16px var(--t-mono);color:#1F2649}.np-lista a.actual .np-mini b{color:#1F2649}.np-mini>svg{width:100%;height:100%}.np-mini>svg.np-lib{width:26px;height:26px}.nav-panel{background:#F6F8FC radial-gradient(#C9D2E6 1.2px,transparent 1.3px) 0 0/16px 16px!important;border:2.5px solid #1F2649!important;box-shadow:7px 7px 0 #1F2649!important}.np-lista a.actual .np-mini{border-color:#fff;box-shadow:none}.np-lista ol{padding-left:86px!important}
 .np-lista .np-sec{font-weight:700}
 .np-lista .np-pr{font-size:14px;padding:6px 10px}
 .np-lista a.actual{background:var(--navy);color:#fff}
@@ -1502,10 +1502,10 @@ button.real-btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;
 
 <div class="nav-velo" hidden></div>
 <nav class="nav-panel" id="nav-panel" aria-labelledby="nav-t" hidden>
-  <p class="np-t" id="nav-t">Contenido del módulo</p>
+  <p class="np-t" id="nav-t">Menú del curso</p>
   <p class="np-av"><span class="np-pct">Va en el 0 %</span><span class="np-barra" aria-hidden="true"><span></span></span></p>
   <ol class="np-lista"></ol>
-  <a class="np-mapa" href="#h-mapa">Ver su recorrido por el curso</a>
+  
 </nav>
 <button type="button" class="nav-fab" aria-label="Abrir el menú del módulo" aria-expanded="false" aria-controls="nav-panel" hidden><svg class="nf-anillo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle class="nf-base" cx="32" cy="32" r="30"/><circle class="nf-av" cx="32" cy="32" r="30" pathLength="100"/></svg><svg class="nf-cara" viewBox="320 790 2490 2230" aria-hidden="true" focusable="false"><use href="#gtbfrente"/></svg><svg class="nf-x" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
 <script>
@@ -1517,7 +1517,7 @@ button.real-btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;
   document.querySelectorAll('section.seccion').forEach(function(s){
     var n=s.querySelector('.rotulo .n'),t=s.querySelector('.rotulo h2');if(!t)return;
     var li=document.createElement('li'),a=document.createElement('a');a.href='#'+s.id;a.className='np-sec';
-    a.innerHTML='<span class="np-n">'+(n?n.textContent:'')+'</span><span>'+t.textContent+'</span>';li.appendChild(a);items.push({el:s,a:a});
+    var im=null;s.querySelectorAll('img').forEach(function(x){if(!im&&x.getAttribute('src')&&!x.closest('.pract,.real-ov')&&!/^\s*$/.test(x.getAttribute('src')))im=x});if(!im)s.querySelectorAll('img').forEach(function(x){if(!im&&x.getAttribute('src')&&!x.closest('.real-ov'))im=x});var sv=null,ar=0;[1,0].forEach(function(z){if(im||sv)return;s.querySelectorAll('svg').forEach(function(x){if(x.closest('.real-ov')||(z&&x.closest('.pract')))return;var r=x.getBoundingClientRect(),q=r.width*r.height;if(q>ar&&q>20000){ar=q;sv=x}})});a.innerHTML='<span class="np-mini">'+(im?'<img src="'+im.getAttribute('src')+'" alt="" loading="lazy">':sv?sv.outerHTML.replace(/ id="[^"]*"/g,''):(n&&n.textContent.trim())?'<b>'+n.textContent+'</b>':'<svg class="np-lib" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h5a2 2 0 0 1 2 2V20a2 2 0 0 0-2-2H5zM19 4.5h-5a2 2 0 0 0-2 2V20a2 2 0 0 1 2-2h5z" fill="none" stroke="#1F2649" stroke-width="1.8" stroke-linejoin="round"/></svg>')+'</span><span>'+t.textContent+'</span>';li.appendChild(a);items.push({el:s,a:a});
     var pr=[];document.querySelectorAll('.pract').forEach(function(p){if(p.closest('section.seccion')===s&&p.id)pr.push(p)});
     if(pr.length){var ol=document.createElement('ol');pr.forEach(function(p,i){var h=p.querySelector('h3');var l=document.createElement('li'),b=document.createElement('a');b.href='#'+p.id;b.className='np-pr';
       b.innerHTML='<span>Ejercicio: '+h.textContent+'</span>';l.appendChild(b);ol.appendChild(l);items.push({el:p,a:b})});li.appendChild(ol)}
