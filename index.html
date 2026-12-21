@@ -155,6 +155,8 @@ button.sec{background:#fff;color:#1d4ed8;border:2px solid #1d4ed8;border-radius:
 #rev .bots{display:flex;flex-wrap:wrap;gap:8px}
 #rev .bots button{border:1px solid #cbd5e1;background:#f8fafc;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
 #rev .bots button[aria-pressed=true]{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+#rev .bots .seq{width:100%;background:#1d4ed8;color:#fff;border-color:#1d4ed8;font-weight:600}
+#rev .bots .seq[aria-pressed=true]{background:#1e3a8a}
 #rev .bots b{width:100%;font-size:13px;color:#64748b;font-weight:600;margin-top:4px}
 #rev .cerrar{justify-self:end}
 #rev video{max-height:52vh;object-fit:contain}
@@ -195,7 +197,7 @@ button.sec{background:#fff;color:#1d4ed8;border:2px solid #1d4ed8;border-radius:
 <p><button class="sec" id="verRev" type="button">Ver a Mateo: sus 15 movimientos, uno por uno</button></p>
 <div id="rev" hidden role="dialog" aria-modal="true" aria-labelledby="revT"><div class="caja">
 <h2 id="revT">Los movimientos de Mateo, uno por uno</h2>
-<p>Toque un botón y Mateo hará ese movimiento en grande. Los cinco estados de arriba se repiten sin parar, como en la clase. Los diez gestos de abajo ocurren una sola vez, como cuando pasan de verdad, y al terminar Mateo vuelve a quedar atento. La risa, el estornudo y la llamada tienen sonido.</p>
+<p>Al abrir esta ventana, Mateo hace sus diez gestos seguidos, uno tras otro, y el botón del gesto que está haciendo se marca en azul. También puede tocar cualquier botón para ver un solo movimiento: los estados se repiten sin parar y cada gesto ocurre una vez. La risa, el estornudo y la llamada tienen sonido.</p>
 <video id="revV" playsinline preload="auto"></video>
 <div class="bots" id="revB"></div>
 <button class="pri cerrar" id="revX" type="button">Cerrar</button>
@@ -572,11 +574,13 @@ const webTts=()=>{if(!window.speechSynthesis)return null;
 (()=>{const ES={atento:'Atento',distraido:'Distraído con el celular',confundido:'Confundido',mano:'Levanta la mano',hablando:'Hablando'};
 const GE={reir:'Se ríe',asentir:'Sonríe y asiente',notas:'Toma apuntes',rascar:'Se rasca la cabeza',estornudar:'Estornuda en el codo',mirar:'Mira hacia atrás',levantarse:'Se levanta, sale y vuelve',llamada:'Contesta una llamada',taza:'Toma de una taza',bostezar:'Bosteza y se estira'};
 const v=document.getElementById('revV'),B=document.getElementById('revB'),R=document.getElementById('rev');
-B.innerHTML='<b>Estados (se repiten)</b>'+Object.entries(ES).map(([k,t])=>`<button data-k="${k}" data-l="1">${t}</button>`).join('')+'<b>Gestos (una sola vez)</b>'+Object.entries(GE).map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('');
-const ver=b=>{B.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));v.loop=!!b.dataset.l;v.muted=!['reir','estornudar','llamada','hablando'].includes(b.dataset.k);v.src='mateo/mateo-'+b.dataset.k+'.mp4';v.play().catch(()=>{})};
-B.addEventListener('click',e=>{const b=e.target.closest('button');if(b)ver(b)});
-v.addEventListener('ended',()=>{if(!v.loop)ver(B.querySelector('button[data-k=atento]'))});
-document.getElementById('verRev').addEventListener('click',()=>{R.hidden=false;ver(B.querySelector('button[data-k=notas]'))});
+B.innerHTML='<button data-seq="1" class="seq">▶ Ver los 10 gestos seguidos</button><b>Estados (se repiten)</b>'+Object.entries(ES).map(([k,t])=>`<button data-k="${k}" data-l="1">${t}</button>`).join('')+'<b>Gestos (una sola vez)</b>'+Object.entries(GE).map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('');
+let seq=null;const GK=Object.keys(GE);const ver=(b,enSeq)=>{if(!enSeq)seq=null;B.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b||(seq!==null&&x.dataset.seq)));v.loop=!!b.dataset.l;v.muted=!['reir','estornudar','llamada','hablando'].includes(b.dataset.k);v.src='mateo/mateo-'+b.dataset.k+'.mp4';v.play().catch(()=>{})};
+const verSeq=()=>{seq=0;ver(B.querySelector(`button[data-k=${GK[0]}]`),true)};
+B.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.seq)verSeq();else ver(b)});
+v.addEventListener('ended',()=>{if(v.loop)return;if(seq!==null&&seq<GK.length-1){seq++;ver(B.querySelector(`button[data-k=${GK[seq]}]`),true)}else ver(B.querySelector('button[data-k=atento]'))});
+document.getElementById('verRev').addEventListener('click',()=>{R.hidden=false;verSeq()});
+if(/[?&]revisar/.test(location.search))setTimeout(()=>document.getElementById('verRev').click(),300);
 document.getElementById('revX').addEventListener('click',()=>{v.pause();R.hidden=true});
 })();
 </script>
