@@ -794,6 +794,25 @@ table.tabla{border-collapse:separate;border-spacing:0;outline:1px solid var(--ha
  .cuerpo > .rec{width:100%}
  .rec-lam img{width:auto;max-width:100%;max-height:380px;justify-self:center}
 }
+</style><style id="dur-css">
+.dur-fila{display:flex;align-items:center;gap:10px;margin:2px 0 var(--s2,16px);color:#1F2649;font:400 15px/1.2 var(--t-sans,Roboto,sans-serif)}
+.dur-fila .dur-ic{flex:0 0 32px;width:32px;height:32px;display:grid;place-items:center;border:2.5px solid #1F2649;border-radius:50%;background:#E3F4F1;box-shadow:3px 3px 0 #1F2649;color:#1F2649}
+.dur-fila .dur-ic svg{width:20px;height:20px}
+.dur-fila .dur-k{font:700 12px/1 var(--t-mono,monospace);letter-spacing:.06em;text-transform:uppercase;color:#0F7F78}
+.dur-fila .dur-v{font:700 16px/1 var(--t-mono,monospace);color:#1F2649;white-space:nowrap}
+.dur-fila::after{content:"";flex:1 1 auto;min-width:12px;height:0;border-top:2px dotted rgba(31,38,73,.35)}
+.rotulo .dur-fila{margin:8px 0 0;flex-wrap:wrap;row-gap:4px}
+.rotulo .dur-fila::after{display:none}
+.ej-cab{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:0 0 10px}
+.ej-cab .pract-k{margin:0}
+.dur-fila.dur-ej{margin:0;flex:1 1 auto;gap:8px}
+.dur-fila.dur-ej .dur-ic{flex-basis:30px;width:30px;height:30px;box-shadow:2px 2px 0 #1F2649}
+.dur-fila.dur-ej .dur-ic svg{width:18px;height:18px}
+.dur-fila.dur-ej .dur-tx{display:flex;flex-direction:column;gap:3px}
+.dur-fila.dur-ej .dur-k{font-size:10.5px}
+.dur-fila.dur-ej .dur-v{font-size:15px}
+.dur-fila.dur-ej::after{display:none}
+@media (max-width:420px){.ej-cab{gap:6px 8px}.ej-cab .pract-k{font-size:12px;padding-left:8px;padding-right:10px}.dur-fila.dur-ej{gap:6px}.dur-fila.dur-ej .dur-ic{flex-basis:26px;width:26px;height:26px}.dur-fila.dur-ej .dur-ic svg{width:16px;height:16px}.dur-fila.dur-ej .dur-k{font-size:9.5px;letter-spacing:.03em}.dur-fila.dur-ej .dur-v{font-size:14px}.dur-fila{gap:8px}.dur-fila .dur-k{font-size:11px}.dur-fila .dur-v{font-size:15px}}
 </style></head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -823,7 +842,7 @@ table.tabla{border-collapse:separate;border-spacing:0;outline:1px solid var(--ha
     <p class="modulo-t">Módulo 5 de 5</p>
     <h1 id="titulo">El orden como hábito</h1>
     <ul class="datos">
-      <li><span class="t">Duración</span><span class="v">20 min</span></li>
+      <li><span class="t">Duración estimada</span><span class="v">23 minutos</span></li>
       <li><span class="t">Evidencia</span><span class="v">Foto de su lista de cierre y una nota de voz</span></li>
     </ul>
 
@@ -891,7 +910,7 @@ table.tabla{border-collapse:separate;border-spacing:0;outline:1px solid var(--ha
 <section class="seccion" id="s1" aria-labelledby="h-s1">
   <div class="contenedor">
     <div class="zona-caso" id="zona-caso">
-    <div class="rotulo"><span class="n" aria-hidden="true">01</span><h2 id="h-s1">El caso de Doña Rosalba</h2><span class="dur">Historieta: 2 minutos</span></div>
+    <div class="rotulo"><span class="n" aria-hidden="true">01</span><h2 id="h-s1">El caso de Doña Rosalba</h2><span class="dur-fila dur-sec"><span class="dur-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="#FFFDF6" stroke="currentColor" stroke-width="2.2"/><path d="M12 8.6V13l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 2.8h5M12 2.8v2.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="dur-k">Duración estimada</span><span class="dur-v">4 minutos</span></span></div>
     <div class="cuerpo">
       <div class="resumen-caso" id="resumen-caso">
       <div class="presenta-caso"><div class="ficha"><figure class="retrato-caso"><svg viewBox="0 -45 279 605" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Doña Rosalba, técnica de unos 60 años, con gafas, cabello gris rizado y chaleco de trabajo." focusable="false"><use href="#im-rosalba-frente"/></svg></figure><p><b>Doña Rosalba</b><br>Treinta años de oficio. Nunca ha necesitado una lista.</p></div><div class="ficha"><figure class="retrato-caso"><svg viewBox="0 -45 262 605" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Daniela, técnica electricista joven, con gafas de seguridad y cola de caballo." focusable="false"><use href="#im-daniela-frente"/></svg></figure><p><b>Daniela</b><br>Técnica joven. Trabaja con Doña Rosalba.</p></div></div>
@@ -910,8 +929,7 @@ table.tabla{border-collapse:separate;border-spacing:0;outline:1px solid var(--ha
     <div class="cuerpo cuerpo-p1">
       <div class="leccion-caso"><h3 class="tira-t">Lo que enseña el caso</h3><div class="dice wil "><span class="dice-fig pj" aria-hidden="true"><svg viewBox="0 -45 279 605" focusable="false"><use href="#im-rosalba-frente"/></svg></span><div class="dice-globo"><p class="dice-q">Doña Rosalba</p><p>Treinta años de oficio, y no dejé el probador por no saber. Lo dejé porque confié en la memoria. Al final del día, con afán, cualquiera olvida algo.</p></div></div><div class="dice der"><span class="dice-fig tb" aria-hidden="true"><svg viewBox="317 789 2490 4058" focusable="false"><use href="#gtbfrente"/></svg></span><div class="dice-globo"><p class="dice-q">T-bit</p><p>A una forma fija de cerrar el trabajo la llamamos estándar: hacer algo siempre igual, con los mismos pasos. Y hay dos formas de fallar con él:</p></div></div><div class="vs2"><div class="vs no"><span class="vs-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></span><p class="vs-t">No tener estándar</p><p>Cerrar cada trabajo distinto, como salga ese día, confiando en la memoria.</p></div><div class="vs no"><span class="vs-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.2L1.8 20.5h20.4z" fill="currentColor"/><path d="M12 9.5v5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.4" fill="#fff"/></svg></span><p class="vs-t">Tenerlo y dejar de usarlo</p><p>Tener la lista pegada, pero no mirarla. Es como no tenerla.</p></div></div></div>
       <div class="pract" id="p1">
-        <p class="pract-k">Ejercicio 1 de 3</p>
-        <h3>¿Qué falló?</h3>
+        <div class="ej-cab"><p class="pract-k">Ejercicio 1 de 3</p><p class="dur-fila dur-ej"><span class="dur-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="#FFFDF6" stroke="currentColor" stroke-width="2.2"/><path d="M12 8.6V13l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 2.8h5M12 2.8v2.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="dur-tx"><span class="dur-k">Duración estimada</span><span class="dur-v">2 minutos</span></span></p></div><h3>¿Qué falló?</h3>
         <p class="instr">En cada caso, toque qué le faltó al técnico: el estándar (no tiene una forma fija de cerrar) o sostenerlo (la tiene, pero no la usa siempre).</p>
         <p class="paso" aria-live="polite">Caso 1 de 4</p>
         <div class="sit" data-sit="1">
@@ -940,7 +958,7 @@ table.tabla{border-collapse:separate;border-spacing:0;outline:1px solid var(--ha
 
 <section class="seccion" id="s2" aria-labelledby="h-s2">
   <div class="contenedor">
-    <div class="rotulo"><span class="n" aria-hidden="true">02</span><h2 id="h-s2">Una lista de cierre que sí se usa</h2><span class="dur">Lectura y ejercicio: 4 minutos</span></div>
+    <div class="rotulo"><span class="n" aria-hidden="true">02</span><h2 id="h-s2">Una lista de cierre que sí se usa</h2><span class="dur-fila dur-sec"><span class="dur-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="#FFFDF6" stroke="currentColor" stroke-width="2.2"/><path d="M12 8.6V13l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 2.8h5M12 2.8v2.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="dur-k">Duración estimada</span><span class="dur-v">5 minutos</span></span></div>
     <div class="cuerpo">
       <div class="dice "><span class="dice-fig tb" aria-hidden="true"><svg viewBox="186 893 2507 3588" focusable="false"><use href="#gtbsaludo"/></svg></span><div class="dice-globo"><p class="dice-q">T-bit</p><p>Doña Rosalba olvidó el probador porque confió en la memoria. La solución es dejar de depender de ella: estandarizar, es decir, cerrar cada trabajo de la misma forma, siempre.</p><p>Para eso sirve una lista de cierre: un papel con los pasos que hace al terminar cada trabajo.</p></div></div><p>Una buena lista tiene tres cosas:</p><ol class="mini-pasos"><li><span class="mp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M3.5 6l1.2 1.2L6.8 5M3.5 12l1.2 1.2 2.1-2.2M3.5 18l1.2 1.2 2.1-2.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mp-n">1</span><p>Es corta: de 4 a 6 pasos, para que la lea en segundos.</p></li><li><span class="mp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg></span><span class="mp-n">2</span><p>Cada paso es algo que se ve. «Multímetro en su estuche» se comprueba con los ojos; «Ser ordenado» no.</p></li><li><span class="mp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8l9-4 9 4v9l-9 4-9-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3 8l9 4 9-4M12 12v9" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span class="mp-n">3</span><p>Está pegada donde la mira al terminar, como la tapa de la caja o la pared del puesto.</p></li></ol>
       <div class="lista-ros">
@@ -958,8 +976,7 @@ table.tabla{border-collapse:separate;border-spacing:0;outline:1px solid var(--ha
         <div class="st-pie"><button type="button" class="st-ant" disabled>Anterior</button><span class="st-pts" aria-hidden="true"><i class=on></i><i></i><i></i><i></i><i></i></span><button type="button" class="st-sig">Siguiente<span class="mano mano3" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z" fill="currentColor"/></svg></span></button></div></div>
       </div>
       <div class="pract" id="p2">
-        <p class="pract-k">Ejercicio 2 de 3</p>
-        <h3>Arme su lista</h3>
+        <div class="ej-cab"><p class="pract-k">Ejercicio 2 de 3</p><p class="dur-fila dur-ej"><span class="dur-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="#FFFDF6" stroke="currentColor" stroke-width="2.2"/><path d="M12 8.6V13l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 2.8h5M12 2.8v2.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="dur-tx"><span class="dur-k">Duración estimada</span><span class="dur-v">3 minutos</span></span></p></div><h3>Arme su lista</h3>
         <p class="instr">De estos 8 pasos, toque los 5 que sirven para una lista de cierre. Pista: sirven los que se pueden comprobar mirando.</p>
         <div class="ls-grupo" role="group" aria-label="Pasos posibles para la lista"><button type="button" class="ls-b" data-ok="1" data-por="" aria-pressed="false"><span class="ls-ic" aria-hidden="true"></span>Nada dentro del tablero</button><button type="button" class="ls-b" data-ok="0" data-por="Es vago: no se puede revisar." aria-pressed="false"><span class="ls-ic" aria-hidden="true"></span>Ser ordenado</button><button type="button" class="ls-b" data-ok="1" data-por="" aria-pressed="false"><span class="ls-ic" aria-hidden="true"></span>Residuos recogidos</button><button type="button" class="ls-b" data-ok="0" data-por="¿Qué es «todo»? No dice qué mirar." aria-pressed="false"><span class="ls-ic" aria-hidden="true"></span>Revisar todo bien</button><button type="button" class="ls-b" data-ok="1" data-por="" aria-pressed="false"><span class="ls-ic" aria-hidden="true"></span>Puntas limpias</button><button type="button" class="ls-b" data-ok="0" data-por="No cabe al final de cada trabajo." aria-pressed="false"><span class="ls-ic" aria-hidden="true"></span>Limpiar el taller completo</button><button type="button" class="ls-b" data-ok="1" data-por="" aria-pressed="false"><span class="ls-ic" aria-hidden="true"></span>Cada herramienta en su lugar</button><button type="button" class="ls-b" data-ok="1" data-por="" aria-pressed="false"><span class="ls-ic" aria-hidden="true"></span>Multímetro en su estuche</button></div>
         <p class="fb-t p2-fb" aria-live="polite">Toque un paso.</p>
@@ -971,7 +988,7 @@ table.tabla{border-collapse:separate;border-spacing:0;outline:1px solid var(--ha
 
 <section class="seccion" id="s3" aria-labelledby="h-s3">
   <div class="contenedor">
-    <div class="rotulo"><span class="n" aria-hidden="true">03</span><h2 id="h-s3">Sostenerla: una señal fija, no fuerza de voluntad</h2><span class="dur">Lectura y ejercicio: 5 minutos</span></div>
+    <div class="rotulo"><span class="n" aria-hidden="true">03</span><h2 id="h-s3">Sostenerla: una señal fija, no fuerza de voluntad</h2><span class="dur-fila dur-sec"><span class="dur-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="#FFFDF6" stroke="currentColor" stroke-width="2.2"/><path d="M12 8.6V13l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 2.8h5M12 2.8v2.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="dur-k">Duración estimada</span><span class="dur-v">5 minutos</span></span></div>
     <div class="cuerpo">
       <div class="dice "><span class="dice-fig tb" aria-hidden="true"><svg viewBox="317 789 2490 4058" focusable="false"><use href="#gtbfrente"/></svg></span><div class="dice-globo"><p class="dice-q">T-bit</p><p>Ya sabe cómo es una buena lista. Pero una lista pegada no sirve si no la revisa. Este tema trata de cómo volverla una costumbre.</p></div></div><p class="clave"><span class="clave-k">Qué es</span>Un hábito es algo que uno hace sin tener que pensarlo, como lavarse los dientes al levantarse. Se forma al repetir lo mismo, en el mismo momento, muchas veces.</p><div class="tips2"><div class="tip"><span class="tip-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><p class="tip-t">Unos 66 días</p><p>No sale de un día para otro. En un estudio, a las personas les tomó en promedio 66 días, unos dos meses, hacer algo nuevo sin pensarlo. A unas les tomó menos y a otras mucho más (Lally et al., 2010).</p></div><div class="tip"><span class="tip-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p class="tip-t">Una señal fija</p><p>Amarre la lista a algo que pasa siempre al final de cada trabajo, como cerrar el tablero o guardar el multímetro. Cuando pasa la señal, revisa la lista. Así no depende de acordarse ni de tener ganas.</p></div></div>
       <h3 class="tira-t">Señal, lista, listo</h3>
@@ -986,8 +1003,7 @@ table.tabla{border-collapse:separate;border-spacing:0;outline:1px solid var(--ha
         <div class="st-pie"><button type="button" class="st-ant" disabled>Anterior</button><span class="st-pts" aria-hidden="true"><i class=on></i><i></i><i></i><i></i></span><button type="button" class="st-sig">Siguiente<span class="mano mano3" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z" fill="currentColor"/></svg></span></button></div></div>
       </div>
       <div class="pract" id="p3">
-        <p class="pract-k">Ejercicio 3 de 3</p>
-        <h3>¿Señal fija o fuerza de voluntad?</h3>
+        <div class="ej-cab"><p class="pract-k">Ejercicio 3 de 3</p><p class="dur-fila dur-ej"><span class="dur-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="#FFFDF6" stroke="currentColor" stroke-width="2.2"/><path d="M12 8.6V13l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 2.8h5M12 2.8v2.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="dur-tx"><span class="dur-k">Duración estimada</span><span class="dur-v">2 minutos</span></span></p></div><h3>¿Señal fija o fuerza de voluntad?</h3>
         <p class="instr">Toque la respuesta que amarra la lista a una señal fija.</p>
         <p class="paso" aria-live="polite">Situación 1 de 3</p>
         <div class="sit" data-sit="1">
