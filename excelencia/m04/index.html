@@ -699,6 +699,27 @@ table.tabla{border-collapse:separate;border-spacing:0;outline:1px solid var(--ha
 .st.con-ic .st-t{font-size:21px}
 @media (max-width:599px){.st.con-ic .st-caja{padding:14px;box-shadow:5px 5px 0 rgba(31,38,73,.10)}.st.con-ic .st-p:not([hidden]){grid-template-columns:52px minmax(0,1fr);column-gap:12px}.st.con-ic .st-ic{width:52px;height:52px}.st.con-ic .st-ic svg{width:28px;height:28px}.st.con-ic .st-t{font-size:18px}}
 .mini-pasos,.bloque .mini-pasos{padding:0;margin-left:0}.mini-pasos li{margin:0}
+
+/* Aire después de cada práctica (proporción áurea: 1,618 × el espacio base) */
+.pract{margin-bottom:calc(var(--s3) * 1.618)}
+.pract+p,.pract+.puente,.pract+h3{margin-top:calc(var(--s3) * 1.618)}
+/* Tarjetas que se voltean: ícono en el frente */
+.vt-ic{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--navy);color:#FACC15;margin:2px 0 4px;box-shadow:0 6px 0 -2px rgba(31,38,73,.14)}
+.vt-ic svg{width:34px;height:34px}
+.vt-f .pn{position:absolute;top:14px;right:16px;font:700 28px/1 var(--t-mono);color:rgba(31,38,73,.2);background:none;border:0;width:auto;height:auto}
+.vt-cara{border-radius:20px;box-shadow:6px 6px 0 rgba(31,38,73,.10)}
+/* Lo que se lleva */
+.lleva{background:var(--navy);color:#fff;padding:calc(var(--s4) * 1.2) 0}
+.lleva-in{display:grid;grid-template-columns:1fr 1.618fr;gap:calc(var(--s3) * 1.618);align-items:center;max-width:1080px;margin:0 auto;padding:0 24px}
+.lleva-izq{display:grid;grid-template-columns:110px 1fr;gap:18px;align-items:center}
+.lleva-izq svg{display:block;width:110px;height:150px;background:#fff;border-radius:22px;padding:10px}
+.lleva-k{font:700 14px var(--t-mono);color:#FACC15;margin:0 0 6px}
+.lleva h2{font:700 clamp(26px,3vw,34px)/1.15 var(--t-mono);color:#fff;margin:0}
+.lleva ol{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:ll}
+.lleva li{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;background:#fff;color:var(--navy);border-radius:18px;padding:14px 16px;box-shadow:6px 6px 0 rgba(0,0,0,.18);font-size:16px;line-height:1.45}
+.lleva li .ll-ic{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff}
+.lleva li .ll-ic svg{width:22px;height:22px}
+@media (max-width:799px){.lleva-in{grid-template-columns:1fr;gap:20px}.lleva-izq{grid-template-columns:84px 1fr}.lleva-izq svg{width:84px;height:116px}.lleva li{padding:12px 14px;font-size:15px;box-shadow:4px 4px 0 rgba(0,0,0,.18)}}
 </style>
 </head>
 <body>
@@ -1014,6 +1035,7 @@ Doña Rosalba: Daniela, el cliente está esperando.
 Daniela: No era el aparato. Eran mis puntas sucias.
 </script>
 
+<section class="lleva" aria-labelledby="h-lleva"><div class="lleva-in"><div class="lleva-izq"><svg viewBox="136 787 2774 3771" aria-hidden="true" focusable="false"><use href="#g3fa353a6"/></svg><div><p class="lleva-k">Módulo 4 · Cierre</p><h2 id="h-lleva">Lo que se lleva de este módulo</h2></div></div><ol><li><span class="ll-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Unas puntas de prueba sucias dan medidas que saltan. Limpiarlas toma un minuto.</span></li><li><span class="ll-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Se limpia al terminar cada trabajo, no «cuando haya tiempo».</span></li><li><span class="ll-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Cada cosa se limpia con lo suyo: alcohol isopropílico, limpiador de contactos, brocha seca o trapo.</span></li><li><span class="ll-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Nunca líquido cerca de algo energizado: primero desenergice y compruebe, después limpie en seco.</span></li></ol></div></section>
 <section class="cierre" aria-labelledby="h-cierre"><div class="contenedor"><div class="guia">
     <figure class="tbit mini"><svg viewBox="136 787 2774 3771" role="img" aria-label="T-bit salta de alegría." focusable="false"><use href="#g3fa353a6"/></svg></figure>
     <div class="globo g-izq"><p class="quien" id="h-cierre">T-bit</p><p>Terminó el módulo 4. Lo espero en el módulo 5: convierta el orden en un hábito.</p></div>
