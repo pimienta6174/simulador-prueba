@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="46 34 1058 654" role="img">
+  <defs>
+    <filter id="paper-texture" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.133  0 0 0 0 0.133  0 0 0 0 0.133  0 0 0 0.035 0" in="noise" result="tinted" />
+    </filter>
+  </defs>
+
+  
+
+  <g id="tablero-portada">
+    <polygon points="104,132 114,132 76,620 62,620" fill="#222222" />
+    <polygon points="366,132 376,132 418,620 404,620" fill="#222222" />
+    <polygon points="234,114 246,114 254,620 242,620" fill="#8AA29E" />
+
+    <rect x="78" y="128" width="324" height="314" rx="5" fill="#1B4965" />
+    <rect x="92" y="142" width="296" height="286" fill="#F2EDE4" />
+    <rect x="64" y="442" width="352" height="14" fill="#222222" />
+
+    <g id="pict-reloj" transform="translate(154, 212)">
+      <circle cx="0" cy="0" r="40" fill="#1B4965" />
+      <circle cx="0" cy="0" r="30" fill="#F2EDE4" />
+      <rect x="-3.5" y="-20" width="7" height="23" rx="3" fill="#222222" />
+      <rect x="-2" y="-3" width="18" height="6" rx="3" fill="#C8553D" />
+      <circle cx="0" cy="0" r="5" fill="#222222" />
+    </g>
+
+    <g id="pict-saludo" transform="translate(240, 285)">
+      <circle cx="0" cy="0" r="44" fill="#8AA29E" />
+      <polygon points="-32,12 -10,-14 6,-4 -14,22" fill="#F2EDE4" />
+      <polygon points="32,12 10,-14 -6,-4 14,22" fill="#F2EDE4" />
+      <rect x="-16" y="-4" width="32" height="16" rx="6" fill="#F2EDE4" />
+    </g>
+
+    <g id="pict-mano-tablero" transform="translate(326, 358)">
+      <circle cx="0" cy="0" r="40" fill="#D4A24C" />
+      <rect x="-18" y="-14" width="9" height="28" rx="4" fill="#F2EDE4" />
+      <rect x="-7" y="-28" width="9" height="36" rx="4" fill="#F2EDE4" />
+      <rect x="4" y="-31" width="9" height="39" rx="4" fill="#F2EDE4" />
+      <rect x="15" y="-23" width="9" height="31" rx="4" fill="#F2EDE4" />
+      <polygon points="-28,6 -18,-4 -11,4 -18,20 -10,32 18,32 24,14 24,6" fill="#F2EDE4" />
+    </g>
+  </g>
+
+  <g id="formadora">
+    <circle cx="496" cy="184" r="14" fill="#222222" />
+    <circle cx="470" cy="194" r="22" fill="#222222" />
+    <rect x="463" y="215" width="15" height="20" fill="#222222" />
+
+    <path d="M436,234 C438,222 452,220 472,220 C492,220 506,224 508,234 L512,418 L432,418 Z" fill="#1B4965" />
+    <path d="M446,250 L500,250 L506,418 L440,418 Z" fill="#C8553D" />
+    <rect x="452" y="220" width="8" height="32" fill="#C8553D" />
+    <rect x="484" y="220" width="8" height="32" fill="#C8553D" />
+
+    <rect x="446" y="418" width="22" height="192" fill="#222222" />
+    <rect x="476" y="418" width="22" height="192" fill="#222222" />
+    <rect x="438" y="608" width="34" height="12" rx="3" fill="#222222" />
+    <rect x="476" y="608" width="34" height="12" rx="3" fill="#222222" />
+
+    <path d="M440,244 L424,306 L436,362" fill="none" stroke="#1B4965" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="437" cy="366" r="9.5" fill="#222222" />
+
+    <path d="M500,244 L538,286 L556,336" fill="none" stroke="#1B4965" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="558" cy="340" r="9.5" fill="#222222" />
+  </g>
+
+  <g id="participante-1">
+    <circle cx="648" cy="194" r="20" fill="#222222" />
+    <circle cx="628" cy="184" r="10" fill="#222222" />
+    <rect x="641" y="213" width="14" height="18" fill="#222222" />
+
+    <path d="M618,231 C620,220 632,218 648,218 C664,218 676,222 678,232 L682,418 L614,418 Z" fill="#8AA29E" />
+    <polygon points="640,218 648,260 656,218" fill="#1B4965" />
+
+    <rect x="624" y="418" width="21" height="192" fill="#222222" />
+    <rect x="653" y="418" width="21" height="192" fill="#222222" />
+    <rect x="616" y="608" width="32" height="12" rx="3" fill="#222222" />
+    <rect x="653" y="608" width="32" height="12" rx="3" fill="#222222" />
+
+    <path d="M620,240 L604,302 L616,358" fill="none" stroke="#8AA29E" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="617" cy="362" r="9" fill="#222222" />
+    <path d="M676,240 L692,302 L682,358" fill="none" stroke="#8AA29E" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="681" cy="362" r="9" fill="#222222" />
+  </g>
+
+  <g id="participante-2">
+    <circle cx="776" cy="190" r="21" fill="#222222" />
+    <rect x="769" y="210" width="14" height="18" fill="#222222" />
+
+    <path d="M744,228 C746,217 758,215 776,215 C794,215 806,219 808,229 L812,418 L740,418 Z" fill="#1B4965" />
+    <polygon points="768,215 776,258 784,215" fill="#D4A24C" />
+
+    <rect x="750" y="418" width="21" height="192" fill="#222222" />
+    <rect x="781" y="418" width="21" height="192" fill="#222222" />
+    <rect x="742" y="608" width="32" height="12" rx="3" fill="#222222" />
+    <rect x="781" y="608" width="32" height="12" rx="3" fill="#222222" />
+
+    <path d="M746,238 L732,300 L742,356" fill="none" stroke="#1B4965" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="743" cy="360" r="9" fill="#222222" />
+    <path d="M804,238 L818,300 L808,356" fill="none" stroke="#1B4965" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="807" cy="360" r="9" fill="#222222" />
+  </g>
+
+  <g id="participante-3-mano-arriba">
+    <circle cx="904" cy="196" r="20" fill="#222222" />
+    <circle cx="924" cy="186" r="10" fill="#222222" />
+    <rect x="897" y="215" width="14" height="18" fill="#222222" />
+
+    <path d="M874,233 C876,222 888,220 904,220 C920,220 932,224 934,234 L938,418 L870,418 Z" fill="#C8553D" />
+    <polygon points="896,220 904,262 912,220" fill="#D4A24C" />
+
+    <rect x="880" y="418" width="21" height="192" fill="#222222" />
+    <rect x="909" y="418" width="21" height="192" fill="#222222" />
+    <rect x="872" y="608" width="32" height="12" rx="3" fill="#222222" />
+    <rect x="909" y="608" width="32" height="12" rx="3" fill="#222222" />
+
+    <path d="M876,242 L860,302 L872,358" fill="none" stroke="#C8553D" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="873" cy="362" r="9" fill="#222222" />
+
+    <path d="M932,240 L948,176 L944,116" fill="none" stroke="#C8553D" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="944" cy="112" r="9" fill="#222222" />
+  </g>
+
+  <g id="participante-4">
+    <circle cx="1036" cy="198" r="20" fill="#222222" />
+    <circle cx="1016" cy="188" r="10" fill="#222222" />
+    <rect x="1029" y="217" width="14" height="18" fill="#222222" />
+
+    <path d="M1006,235 C1008,224 1020,222 1036,222 C1052,222 1064,226 1066,236 L1072,418 L1000,418 Z" fill="#D4A24C" />
+    <polygon points="1028,222 1036,264 1044,222" fill="#1B4965" />
+
+    <rect x="1012" y="418" width="21" height="192" fill="#222222" />
+    <rect x="1041" y="418" width="21" height="192" fill="#222222" />
+    <rect x="1004" y="608" width="32" height="12" rx="3" fill="#222222" />
+    <rect x="1041" y="608" width="32" height="12" rx="3" fill="#222222" />
+
+    <path d="M1008,244 L992,304 L1004,360" fill="none" stroke="#D4A24C" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="1005" cy="364" r="9" fill="#222222" />
+    <path d="M1064,244 L1080,304 L1070,360" fill="none" stroke="#D4A24C" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="1069" cy="364" r="9" fill="#222222" />
+  </g>
+</svg>
