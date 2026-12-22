@@ -1144,6 +1144,18 @@ html body .lnt-riel{height:74px}
 html body .cmp-k.si{color:#fff!important}
 /* Calculadoras: aire bajo la barra que lleva la manito, para que no toque el rótulo siguiente */
 html body .cal-esp .cal-fila:has(.cal-mano) .cal-ctl{margin-bottom:20px}
+</style><style id="portada-tab">
+@media (min-width:768px){
+.portada .contenedor{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,36%);grid-template-rows:auto auto auto 1fr;column-gap:clamp(24px,4vw,56px)}
+.portada .contenedor>*{grid-column:1}
+.portada .contenedor>.gancho-tb{grid-column:2;grid-row:1/5;align-self:center;display:flex;flex-direction:column;align-items:center;gap:18px;margin-top:0}
+.portada .gancho-tb .v-gancho{order:-1;flex:none;margin:0;max-width:300px;align-self:stretch}
+.portada .gancho-tb .v-gancho::before{left:auto;right:42%;top:auto;bottom:-9px;transform:rotate(-45deg)}
+.portada .gancho-tb .v-panel{width:min(100%,300px,calc(52vh * .667))}
+.portada .contenedor>.bloques{grid-column:1/-1;grid-row:auto}
+.portada h1#titulo{max-width:none}
+.portada .datos li:first-child .t,.portada .datos li:first-child .v{white-space:nowrap}
+}
 </style></head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
