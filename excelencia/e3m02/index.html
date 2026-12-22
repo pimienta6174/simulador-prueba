@@ -1226,6 +1226,17 @@ html body .parada .pt{flex:1 1 0;min-width:0}
 html body .parada .pn{flex:none}
 /* Viñetas de diálogo de la historieta: el mismo gris claro en todos los módulos */
 html body .vin.b{background:#F1F3F7!important}
+/* Paso a paso: la lámina entra suave, sin girar ni encogerse (se veía inclinada y tenue a medio camino) */
+@keyframes rv-entra{from{opacity:.55}to{opacity:1}}
+html body .st.con-img .st-img,html body .st.con-ic .st-ic{animation:rv-entra .3s ease-out!important}
+@media (prefers-reduced-motion:reduce){html body .st.con-img .st-img,html body .st.con-ic .st-ic{animation:none!important}}
+/* Línea de tiempo: sin rótulos Empieza/Termina (los números 1…N y «Paso N de M» ya lo dicen; la manito los tapaba) y con sitio para la manito */
+html body .lnt-ext{display:none!important}
+html body .lnt-riel{height:74px}
+/* Cortina antes/después: el rótulo «Así sí» se lee (texto blanco sobre navy) */
+html body .cmp-k.si{color:#fff!important}
+/* Calculadoras: aire bajo la barra que lleva la manito, para que no toque el rótulo siguiente */
+html body .cal-esp .cal-fila:has(.cal-mano) .cal-ctl{margin-bottom:20px}
 </style></head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
