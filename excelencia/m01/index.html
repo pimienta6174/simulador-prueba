@@ -1171,6 +1171,150 @@ html body .pf2-enf .pf2-p.on .pn{color:#1F2649!important;background:#FACC15!impo
 html body .pf2-enf .pf2-tel,html body .gd .alb-cel{box-shadow:0 0 0 2px rgba(255,255,255,.35)!important}
 html body .gd .gd-tabs button{color:#fff!important;border-bottom-color:rgba(255,255,255,.25)!important}
 html body .gd .gd-tabs button.on{color:#7FE0D6!important;border-bottom-color:#7FE0D6!important}
+html body .vt-lista{background:#1F2649!important;border-radius:22px!important;padding:8px 14px!important;gap:0!important}
+html body .vt-lista .vt+.vt{border-top:1px solid rgba(255,255,255,.16)}
+html body .vt-lista .vt-cara{min-height:150px!important;background:transparent!important;padding:16px 6px!important}
+html body .vt-lista .vt-a{background:#2A3260!important;border-radius:14px!important;padding:16px!important;margin:8px 0}
+html body .vt-lista :is(.vt-t,.vt-t2){color:#fff!important}
+html body .vt-lista .vt-txt{color:#E6EAF5!important}
+html body .vt-lista .vt-ver{color:#7FE0D6!important;font-weight:700}
+html body .vt-lista .vt-ic{background:#2F3A6E!important;box-shadow:none!important}
+html body .vt-lista .vt-f .pn{color:rgba(255,255,255,.25)!important}
+@media (min-width:700px){html body .vt-lista .vt+.vt{border-top:0;border-left:1px solid rgba(255,255,255,.16)}html body .vt-lista .vt-cara{padding:16px 14px!important}}
+html body .arr{background:#1F2649!important;border-radius:22px!important;padding:14px!important}
+html body .arr .arr-op{background:transparent!important;border:2px solid rgba(255,255,255,.28)!important;color:#fff!important;box-shadow:none!important}
+html body .arr .arr-op[aria-pressed=true]{border-color:#7FE0D6!important;background:#2A3260!important}
+html body .arr .arr-op .arr-d{color:#C3CAE0!important}
+html body .arr .arr-op img{border-color:rgba(255,255,255,.5)!important}
+html body .arr .arr-paso{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+html body .arr .arr-fig{border:0!important;border-radius:14px!important;cursor:pointer;position:relative}
+html body .arr .arr-k{color:#7FE0D6!important}
+html body .arr .arr-t{color:#E6EAF5!important}
+html body .arr .arr-pts li{background:rgba(255,255,255,.32)!important}
+html body .arr .arr-pts li.on{background:#7FE0D6!important}
+html body .arr .arr-nav{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)}
+html body .arr .arr-fmano{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:#fff;border:2.5px solid #1F2649;box-shadow:4px 4px 0 #1F2649;display:grid;place-items:center;color:#1F2649;pointer-events:none;z-index:2}
+html body .arr .arr-fmano svg{width:34px;height:34px}
+html body .arr.avanzo .arr-fmano{display:none}
+</style><style id="molde-css">
+/* Con una ventana de ejercicio abierta no se ve el botón flotante de T-bit (no tapa la franja) */
+body:has(.real-ov:not([hidden])) .nav-fab,body:has(.v-overlay:not([hidden])) .nav-fab{display:none!important}
+
+/* ===== Coherencia gráfica de Excelencia (22-dic) ===== */
+/* Marcas de bien y mal: una sola forma en todo el curso */
+.cmp-ic,.vs-ic{float:none!important;display:inline-grid!important;place-items:center;flex:0 0 36px;width:36px!important;height:36px!important;margin:0!important;border-radius:50%!important;border:2px solid #1F2649!important;box-sizing:border-box;color:#fff!important;box-shadow:2px 2px 0 #1F2649}
+.cmp-ic svg,.vs-ic svg{width:20px!important;height:20px!important}
+.no-sirve .cmp-ic,.vs.no .vs-ic{background:#EA5E58!important}
+.sirve .cmp-ic,.vs.si .vs-ic{background:#13A89E!important}
+.cmp-k,.vs-t{display:flex!important;align-items:center;gap:12px;min-height:0!important;font:700 17px/1.3 var(--t-mono)!important;color:#1F2649!important;margin:0 0 8px!important}
+.vs .vs-t{margin-top:0!important}
+.vs,.tip{display:grid!important;grid-template-columns:36px minmax(0,1fr);column-gap:12px;align-items:center}
+.vs>*:not(.vs-ic):not(.vs-t),.tip>*:not(.tip-ic):not(.tip-t){grid-column:1/-1}
+.vs .vs-t,.tip .tip-t{margin:0!important}
+.vs-t+*,.tip-t+*{margin-top:10px!important}
+/* Citas de ejemplo: sin barras de color al lado */
+.cmp .cmp-ej{border:0!important;padding:0!important;margin-top:10px!important;font-style:italic;color:#3A4166!important;font-size:15.5px;line-height:1.5}
+.cmp .cmp-ej:before{content:"«";color:#13A89E;font:700 22px/0 var(--t-mono);margin-right:2px;vertical-align:-3px}
+.cmp .cmp-ej:after{content:"»";color:#13A89E;font:700 22px/0 var(--t-mono);margin-left:2px;vertical-align:-3px}
+/* Consejos con ícono: el mismo ícono navy del curso */
+.tip-ic{float:none!important;display:inline-grid!important;place-items:center;width:36px!important;height:36px!important;margin:0!important;background:#1F2649!important;color:#fff!important;border-radius:50%!important;box-shadow:2px 2px 0 #13A89E}
+.tip-ic svg{width:20px!important;height:20px!important}
+.tip .tip-t{display:flex!important;align-items:center;gap:12px;min-height:0!important;margin:0 0 8px!important;font:700 17px/1.3 var(--t-mono)!important}
+/* Ejercicio en la página: papel del curso con trazo navy y sombra corrida sólida */
+.pract{position:relative;border:2.5px solid #1F2649!important;border-radius:20px!important;background:radial-gradient(circle at 1px 1px,rgba(31,38,73,.08) 1.2px,transparent 1.6px) 0 0/16px 16px,#F6F8FC!important;box-shadow:7px 7px 0 #1F2649!important;padding:calc(var(--s3) * 1.15) var(--s3) var(--s3)!important}
+.pract-k{display:inline-flex!important;align-items:center;gap:8px;margin:0 0 10px!important;padding:5px 14px 5px 10px;border-radius:16px;background:#1F2649;color:#fff!important;font:700 13px/1 var(--t-mono)!important;letter-spacing:.02em}
+.pract-k:before{content:"";width:9px;height:9px;border-radius:50%;background:#13A89E;box-shadow:0 0 0 3px rgba(19,168,158,.3)}
+/* Globos de los personajes: trazo grueso y sombra corrida, como viñeta de historieta */
+.dice-globo,.globo{background:#FFFDF6!important;border:2.5px solid #1F2649!important;box-shadow:5px 5px 0 #1F2649!important}
+.dice-globo::before,.globo::before,.guia .globo.g-izq::before{background:#FFFDF6!important;border-color:#1F2649!important;border-width:2.5px!important}
+.resultado-tb .globo{box-shadow:4px 4px 0 #1F2649!important}
+/* Alertas: escena ilustrada, sin caja rosada */
+.alerta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"fig cab" "fig txt";column-gap:calc(var(--s3) * 1.618);row-gap:var(--s2);align-items:start;max-width:860px;margin:calc(var(--s3) * 1.618) 0}
+.al-fig{grid-area:fig;margin:0}
+.al-fig img{display:block;width:100%;height:auto;border:3px solid #1F2649;border-radius:16px;box-shadow:7px 7px 0 #D92D20;background:#fff}
+.al-cab{grid-area:cab;align-self:end}
+.al-k{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;font:700 13px/1 var(--t-mono);letter-spacing:.1em;text-transform:uppercase;color:#B42318}
+.al-k svg{width:22px;height:22px}
+.al-t{margin:0 0 8px;font:700 clamp(21px,2.4vw,26px)/1.22 var(--t-mono);color:#1F2649}
+.al-f{margin:0;font:700 17px/1.4 var(--t-txt,Roboto,sans-serif);color:#B42318}
+.al-txt{grid-area:txt;margin:0;max-width:60ch}
+@media (max-width:640px){.alerta{grid-template-columns:132px minmax(0,1fr);grid-template-areas:"fig cab" "txt txt";column-gap:18px;row-gap:calc(var(--s2) * 1.2)}.al-cab{align-self:center}.al-t{font-size:19px}.al-f{font-size:15.5px}.al-fig img{border-width:2.5px;border-radius:12px;box-shadow:5px 5px 0 #D92D20}.al-k{margin-bottom:8px}}
+/* Tiras de tres láminas: en el celular, las tres en fila con su frase debajo (sin huecos) */
+@media (max-width:599px){.ev-corta{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px 12px!important}.ev-corta .ev-vin{display:block!important}.ev-corta .ev-vin p{margin:10px 0 0!important;font-size:14px!important;line-height:1.4}.ev-corta .ev-vin .num{width:26px;height:26px;font-size:13px}}
+.ev-tres+p,.ev-tira+p{margin-top:calc(var(--s3) * 1.618)}
+/* Ventanas de ejercicio: fondo del curso en el lienzo */
+.cap-ov .cap-lienzo,.ct-lienzo{background:radial-gradient(circle at 1px 1px,rgba(31,38,73,.09) 1.2px,transparent 1.6px) 0 0/18px 18px,radial-gradient(90% 70% at 50% 18%,#F7F9FD 0%,#E6EAF3 75%)!important}
+/* Franja de pasos: jerarquía y aire */
+.cap-con,.ct-con{padding:16px max(20px,calc(50% - 330px)) 18px!important}
+.cap-paso{margin:0 0 10px!important;font:700 12px/1 var(--t-mono,monospace)!important;letter-spacing:.08em;text-transform:uppercase;color:#7FD8CF!important}
+.cap-t{margin:0 0 6px!important;font:700 18px/1.28 var(--t-txt,Roboto,sans-serif)!important;color:#fff}
+.cap-d{font:15px/1.5 var(--t-txt,Roboto,sans-serif)!important;color:#DCE1F0}
+.cap-nav{display:flex;justify-content:space-between;gap:14px;margin-top:20px!important}
+.cap-nav button{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:24px;font:700 15px var(--t-txt,Roboto,sans-serif);background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
+#cap-sig,.ct-con .cap-nav button:last-child{background:#13A89E!important;color:#fff!important;border:2px solid #fff!important;box-shadow:4px 4px 0 #0B1230!important}
+.cap-nav button:disabled{opacity:.38;box-shadow:none!important}
+/* Revisión de la captura: miniatura y chulos lado a lado, arriba de la línea */
+.cap-rev{flex-direction:row!important;align-items:center!important;gap:clamp(16px,4vw,40px)!important}
+#cap-img{max-width:42%!important;max-height:100%!important;width:auto;border:3px solid #1F2649!important;border-radius:14px!important;box-shadow:6px 6px 0 #1F2649;background:#fff}
+.cap-chk{gap:12px!important;max-width:360px}
+.cap-chk li{grid-template-columns:26px 1fr!important;font:15px/1.4 var(--t-txt,Roboto,sans-serif)!important}
+.cap-chk li::before{width:26px!important;height:26px!important;background-size:16px!important}
+@media (max-aspect-ratio:1/1){.cap-rev{height:100%}#cap-img{max-height:min(100%,46vh)!important;max-width:44%!important}.cap-chk li{font-size:14px!important}}
+
+.cmp .cmp-ej:before,.cmp .cmp-ej:after{content:none!important}
+/* Ejemplo de nota de voz */
+.guion{max-width:640px;margin:calc(var(--s3) * 1.2) 0 calc(var(--s3) * 1.618);padding:0;border:2.5px solid #1F2649;border-radius:20px;background:#FFFDF6;box-shadow:6px 6px 0 #1F2649;overflow:hidden}
+.gn-cab{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#1F2649;color:#fff}
+.gn-mic{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:50%;background:#13A89E}.gn-mic svg{width:18px;height:18px}
+.gn-k{font:700 14px/1.2 var(--t-mono)}
+.gn-onda{display:flex;align-items:center;gap:3px;flex:1;min-width:0;height:24px;overflow:hidden;justify-content:flex-end}.gn-onda i{display:block;flex:0 0 3px;border-radius:2px;background:#7FD8CF}
+.gn-t{font:600 13px var(--t-mono);color:#7FD8CF}
+.gn-txt{margin:0;padding:16px 18px 6px;font-style:italic;color:#1F2649}.gn-txt p{margin:0;line-height:1.6}
+.gn-pie{padding:6px 18px 14px;font-size:14.5px;color:#3A4166}
+@media (max-width:420px){.gn-onda i:nth-child(n+11){display:none}}
+/* Mensajes listos para copiar */
+.chat-ej{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;max-width:820px;margin:var(--s3) 0 calc(var(--s3) * 1.618);padding:20px 18px;border-radius:20px;background:radial-gradient(circle at 1px 1px,rgba(31,38,73,.08) 1.2px,transparent 1.6px) 0 0/16px 16px,#EAF4F1}
+.ch-b{position:relative;padding:12px 16px 8px;border:2.5px solid #1F2649;border-radius:18px 18px 18px 4px;background:#fff;box-shadow:4px 4px 0 #1F2649}
+.ch-k{margin:0 0 6px;font:700 13px/1 var(--t-mono);color:#0A7E70;letter-spacing:.04em;text-transform:uppercase}
+.ch-m{margin:0;line-height:1.55}
+.ch-h{margin:4px 0 0;text-align:right;font-size:12px;color:#5A6078}
+
+.par-fig{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:calc(var(--s3) * 1.2);align-items:center;max-width:860px;margin:var(--s2) 0 calc(var(--s3) * 1.2)}
+.par-fig img{display:block;width:100%;height:auto;border:2.5px solid #1F2649;border-radius:16px;box-shadow:6px 6px 0 #1F2649}
+.par-fig p{margin:0}
+@media (max-width:640px){.par-fig{grid-template-columns:1fr;gap:var(--s3)}.par-fig img{max-width:100%}}
+@media (max-aspect-ratio:1/1){.cap-cel{width:min(14vh,24vw)!important}.cap-esc[data-e="0"]{gap:12px!important}.cap-tarj{padding:12px 18px!important}}
+@media (max-aspect-ratio:1/1){.cap-esc[data-e="0"]{flex-direction:row!important;align-items:center!important;gap:14px!important}.cap-tarj{min-width:0!important;flex:1 1 0;padding:12px!important}.cap-tk{font-size:14px!important;margin-bottom:8px!important}.cap-mk{gap:5px!important}.cap-mk i{width:calc((100% - 10px)/3)!important;height:40px!important}.cap-hora{font-size:22px!important}.cap-cels{flex:0 0 auto}.cap-op{min-height:40px!important;padding:0 12px!important;font-size:14px!important}.cap-cel{width:min(20vh,28vw)!important}}
+
+.tip,.vs,.mini-pasos li,.cmp{border:0!important;box-shadow:none!important;background:transparent!important;border-radius:0!important;padding:4px 0!important}
+.tips2,.vs2{gap:22px 36px!important}
+.tip .tip-t,.vs .vs-t{margin-top:6px}
+.mini-pasos{gap:14px 28px!important}
+.cmp-tj{gap:22px 36px!important}
+.cmp .cmp-ej{border-left:3px solid currentColor;padding-left:12px;font-style:italic}
+.cmp.no-sirve .cmp-ej{color:#912018}.cmp.sirve .cmp-ej{color:#0B6B63}
+.lleva-izq{grid-template-columns:1fr!important}
+.lleva-sub{margin:calc(var(--s3) * .618) 0 10px;font:700 16px var(--t-tit,inherit);color:#7FD8CF}
+
+/* Personajes de cuerpo entero en los globos: busto en círculo, como Wilmer en el molde */
+html body .dice-fig.pj{width:70px!important;height:70px!important;margin:6px 4px 0;border-radius:50%;overflow:hidden;border:3px solid #1F2649;background:#EEF1F5;box-shadow:0 8px 0 -2px rgba(31,38,73,.14);flex:none;align-self:start}
+html body .dice-fig.pj svg{width:100%!important;height:100%!important;transform:scale(3.1);transform-origin:50% 9%}
+@media (min-width:700px){html body .dice-fig.pj{width:96px!important;height:96px!important;margin:10px 11px 0}}
+/* Tarjetas de tipos: sin recuadro; la lámina con el trazo del curso y el texto debajo */
+html body .tipos-tj .tipo{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
+html body .tipos-tj .tipo-fig{border:2px solid #1F2649;border-radius:14px;overflow:hidden;background:#EEF1F5;margin:0}
+html body .tipos-tj .tipo-txt{padding:10px 0 0!important}
+/* Láminas sueltas: el mismo marco que las láminas del molde */
+html body .esc-marco{border:2px solid #1F2649!important;border-radius:14px!important}
+/* Títulos de bloque: todos en la letra de títulos del curso */
+html body section h3.tira-t{font-family:var(--t-mono)!important;font-size:20px!important;line-height:normal!important;margin:34px 0 8px!important}
+/* Se queda / Va aparte / Sale: sin recuadro, el dibujo con el trazo del curso */
+html body .cl-vin{border:0!important;background:transparent!important;overflow:visible!important}
+html body .cl-fig{border:2px solid #1F2649;border-radius:14px}
+html body .cl-txt{padding:10px 0 0!important}
+/* Ejercicios del eje 1: el papel del molde sin crecer de alto (todo cabe en una pantalla) */
+@media (max-width:380px){html body .pract .ej-cab{flex-wrap:nowrap!important;gap:8px!important}html body .pract .pract-k{padding:4px 9px 4px 7px!important;font-size:12px!important;gap:6px!important;white-space:nowrap}html body .pract .pract-k:before{width:7px;height:7px}html body .pract{padding-bottom:16px!important}}
+@media (max-width:640px){html body .pract{padding-top:14px!important}html body .pract .pract-k{margin-bottom:8px!important}}
 </style></head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
