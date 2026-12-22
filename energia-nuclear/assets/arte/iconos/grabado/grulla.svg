@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
+  <defs>
+    <pattern id="hatch-light" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#3B2A1A" stroke-width="0.6" stroke-opacity="0.5" />
+    </pattern>
+    <pattern id="hatch-dense" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)">
+      <line x1="0" y1="0" x2="0" y2="4" stroke="#3B2A1A" stroke-width="0.65" stroke-opacity="0.65" />
+      <line x1="0" y1="0" x2="4" y2="0" stroke="#3B2A1A" stroke-width="0.45" stroke-opacity="0.35" />
+    </pattern>
+  </defs>
+
+
+  
+  <g stroke="#3B2A1A" stroke-linecap="round" fill="none">
+    <path d="M 88 264 L 214 264" stroke-width="0.9" stroke-opacity="0.65" />
+    <path d="M 102 267 L 200 267" stroke-width="0.7" stroke-opacity="0.5" />
+    <path d="M 120 270 L 182 270" stroke-width="0.55" stroke-opacity="0.4" />
+    <path d="M 52 256 L 84 256" stroke-width="0.6" stroke-opacity="0.4" />
+  </g>
+
+
+  
+  <g id="stone">
+    
+    <path d="M 76 236 C 76 212 108 202 152 202 C 196 202 226 214 226 236 C 226 254 196 262 150 262 C 104 262 76 254 76 236 Z" fill="#EFE6D2" fill-opacity="0.65" />
+    
+    <path d="M 86 244 C 106 254 152 256 188 244 C 210 236 220 226 224 232 C 226 252 196 262 150 262 C 110 262 84 256 78 242 Z" fill="#C9A86A" fill-opacity="0.4" />
+    
+    <path d="M 84 242 C 112 252 162 252 196 238 C 212 232 221 224 224 230 C 226 252 196 262 150 262 C 106 262 82 254 78 240 Z" fill="url(#hatch-light)" />
+    
+    <path d="M 118 256 C 156 258 194 252 218 238 C 224 244 214 256 184 260 C 156 263 128 261 118 256 Z" fill="url(#hatch-dense)" />
+    
+    <path d="M 116 212 C 130 207 166 207 182 213 C 174 218 134 219 116 212 Z" fill="#C9A86A" fill-opacity="0.35" />
+    <path d="M 120 212 C 134 208 164 208 178 213 C 170 217 136 218 120 212 Z" fill="url(#hatch-light)" />
+    
+    <g stroke="#3B2A1A" fill="none" stroke-linecap="round">
+      <path d="M 86 226 C 98 216 118 212 134 211" stroke-width="0.6" stroke-opacity="0.45" />
+      <path d="M 186 214 C 202 217 212 223 218 230" stroke-width="0.65" stroke-opacity="0.5" />
+      <path d="M 100 250 C 128 256 168 256 198 248" stroke-width="0.7" stroke-opacity="0.55" />
+      <path d="M 192 232 C 204 229 212 225 218 222" stroke-width="0.55" stroke-opacity="0.45" />
+    </g>
+    
+    <path d="M 76 236 C 76 212 108 202 152 202 C 196 202 226 214 226 236 C 226 254 196 262 150 262 C 104 262 76 254 76 236 Z" fill="none" stroke="#3B2A1A" stroke-width="1.5" stroke-linejoin="round" />
+    <path d="M 98 258 C 132 263 182 263 212 252" fill="none" stroke="#3B2A1A" stroke-width="2" stroke-linecap="round" />
+  </g>
+
+
+  
+  <g id="olive-twig">
+    
+    
+    <path d="M 86 236 C 84 220 92 206 104 196 C 104 212 98 228 86 236 Z" fill="#8A9A72" fill-opacity="0.55" />
+    <path d="M 86 236 C 84 220 92 206 104 196 C 104 212 98 228 86 236 Z" fill="url(#hatch-light)" />
+    <path d="M 86 236 C 84 220 92 206 104 196 C 104 212 98 228 86 236 Z" fill="none" stroke="#3B2A1A" stroke-width="1.1" stroke-linejoin="round" />
+    <path d="M 87 234 C 92 222 97 210 103 198" fill="none" stroke="#3B2A1A" stroke-width="0.6" />
+
+
+    
+    <path d="M 68 232 C 56 234 44 242 36 252 C 50 252 64 244 68 232 Z" fill="#8A9A72" fill-opacity="0.5" />
+    <path d="M 68 232 C 56 234 44 242 36 252 C 50 252 64 244 68 232 Z" fill="url(#hatch-light)" />
+    <path d="M 68 232 C 56 234 44 242 36 252 C 50 252 64 244 68 232 Z" fill="none" stroke="#3B2A1A" stroke-width="1.1" stroke-linejoin="round" />
+    <path d="M 66 233 C 56 239 46 245 38 251" fill="none" stroke="#3B2A1A" stroke-width="0.6" />
+
+
+    
+    <path d="M 106 250 C 90 246 76 238 62 226 C 52 218 46 208 42 196" fill="none" stroke="#3B2A1A" stroke-width="1.8" stroke-linecap="round" />
+    <path d="M 106 250 C 90 246 76 238 62 226" fill="none" stroke="#3B2A1A" stroke-width="2.2" stroke-linecap="round" />
+
+
+    
+    
+    <path d="M 88 242 C 98 244 108 250 116 258 C 102 258 92 252 88 242 Z" fill="#8A9A72" fill-opacity="0.72" />
+    <path d="M 88 242 C 98 244 108 250 116 258 C 102 258 92 252 88 242 Z" fill="none" stroke="#3B2A1A" stroke-width="1.2" stroke-linejoin="round" />
+    <path d="M 89 243 C 98 248 106 252 114 257" fill="none" stroke="#3B2A1A" stroke-width="0.6" />
+
+
+    
+    <path d="M 64 226 C 62 210 68 194 78 184 C 80 198 76 216 64 226 Z" fill="#8A9A72" fill-opacity="0.75" />
+    <path d="M 64 226 C 62 210 68 194 78 184 C 80 198 76 216 64 226 Z" fill="none" stroke="#3B2A1A" stroke-width="1.2" stroke-linejoin="round" />
+    <path d="M 65 224 C 68 210 72 198 77 186" fill="none" stroke="#3B2A1A" stroke-width="0.65" />
+
+
+    
+    <path d="M 58 220 C 44 218 34 222 28 228 C 40 232 52 230 58 220 Z" fill="#8A9A72" fill-opacity="0.68" />
+    <path d="M 58 220 C 44 218 34 222 28 228 C 40 232 52 230 58 220 Z" fill="none" stroke="#3B2A1A" stroke-width="1.15" stroke-linejoin="round" />
+    <path d="M 56 221 C 46 223 38 225 30 228" fill="none" stroke="#3B2A1A" stroke-width="0.6" />
+
+
+    
+    <path d="M 44 202 C 36 190 36 176 42 166 C 50 176 52 190 44 202 Z" fill="#8A9A72" fill-opacity="0.72" />
+    <path d="M 44 202 C 36 190 36 176 42 166 C 50 176 52 190 44 202 Z" fill="none" stroke="#3B2A1A" stroke-width="1.2" stroke-linejoin="round" />
+    <path d="M 44 200 C 43 188 42 178 42 168" fill="none" stroke="#3B2A1A" stroke-width="0.6" />
+
+
+    
+    <path d="M 48 208 C 36 202 30 194 28 186 C 38 190 46 198 48 208 Z" fill="#8A9A72" fill-opacity="0.58" />
+    <path d="M 48 208 C 36 202 30 194 28 186 C 38 190 46 198 48 208 Z" fill="url(#hatch-light)" />
+    <path d="M 48 208 C 36 202 30 194 28 186 C 38 190 46 198 48 208 Z" fill="none" stroke="#3B2A1A" stroke-width="1.1" stroke-linejoin="round" />
+
+
+    
+    <path d="M 78 238 L 76 246" stroke="#3B2A1A" stroke-width="0.9" fill="none" />
+    <ellipse cx="75" cy="250" rx="4" ry="6" transform="rotate(18 75 250)" fill="#8A9A72" fill-opacity="0.78" />
+    <ellipse cx="75" cy="250" rx="4" ry="6" transform="rotate(18 75 250)" fill="url(#hatch-light)" />
+    <ellipse cx="75" cy="250" rx="4" ry="6" transform="rotate(18 75 250)" fill="none" stroke="#3B2A1A" stroke-width="1.1" />
+
+
+    <path d="M 72 234 L 66 240" stroke="#3B2A1A" stroke-width="0.9" fill="none" />
+    <ellipse cx="64" cy="244" rx="4" ry="5" transform="rotate(32 64 244)" fill="#C9A86A" fill-opacity="0.65" />
+    <ellipse cx="64" cy="244" rx="4" ry="5" transform="rotate(32 64 244)" fill="#8A9A72" fill-opacity="0.45" />
+    <ellipse cx="64" cy="244" rx="4" ry="5" transform="rotate(32 64 244)" fill="none" stroke="#3B2A1A" stroke-width="1.1" />
+  </g>
+
+
+  
+  <g id="origami-crane">
+
+
+    
+    <g id="far-wing">
+      
+      <polygon points="126,162 220,42 148,158" fill="#EFE6D2" fill-opacity="0.88" />
+      <polygon points="126,162 220,42 148,158" fill="#C9A86A" fill-opacity="0.22" />
+      
+      <polygon points="148,158 220,42 168,154" fill="#C9A86A" fill-opacity="0.72" />
+      <polygon points="148,158 220,42 168,154" fill="url(#hatch-dense)" />
+      
+      <path d="M 126 162 L 220 42 L 168 154" fill="none" stroke="#3B2A1A" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M 220 42 L 148 158" fill="none" stroke="#3B2A1A" stroke-width="1" stroke-linecap="round" />
+    </g>
+
+
+    
+    <g id="body-saddle">
+      <polygon points="122,166 148,158 168,154 178,170 150,184" fill="#C9A86A" fill-opacity="0.78" />
+      <polygon points="122,166 148,158 168,154 178,170 150,184" fill="url(#hatch-dense)" />
+      <path d="M 122 166 L 148 158 L 168 154 L 178 170" fill="none" stroke="#3B2A1A" stroke-width="1.1" stroke-linejoin="round" />
+    </g>
+
+
+    
+    <g id="tail">
+      
+      <polygon points="176,172 266,122 184,179" fill="#EFE6D2" fill-opacity="0.9" />
+      
+      <polygon points="184,179 266,122 188,184" fill="#C9A86A" fill-opacity="0.82" />
+      <polygon points="184,179 266,122 188,184" fill="url(#hatch-light)" />
+      
+      <path d="M 176 172 L 266 122 L 188 184" fill="none" stroke="#3B2A1A" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M 266 122 L 184 179" fill="none" stroke="#3B2A1A" stroke-width="0.95" stroke-linecap="round" />
+    </g>
+
+
+    
+    <g id="neck-and-head">
+      
+      <polygon points="114,178 74,82 80,94 118,176" fill="#EFE6D2" fill-opacity="0.92" />
+      
+      <polygon points="118,176 80,94 86,98 124,164" fill="#C9A86A" fill-opacity="0.78" />
+      <polygon points="118,176 80,94 86,98 124,164" fill="url(#hatch-light)" />
+      
+      <polygon points="74,82 48,102 76,94" fill="#EFE6D2" fill-opacity="0.92" />
+      
+      <polygon points="48,102 76,94 82,98" fill="#C9A86A" fill-opacity="0.85" />
+      <polygon points="48,102 76,94 82,98" fill="url(#hatch-dense)" />
+      
+      <path d="M 114 178 L 74 82 L 48 102 L 82 98 L 124 164" fill="none" stroke="#3B2A1A" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M 74 82 L 76 94 L 48 102" fill="none" stroke="#3B2A1A" stroke-width="1" stroke-linejoin="round" />
+      <path d="M 76 94 L 80 94 L 118 176" fill="none" stroke="#3B2A1A" stroke-width="1" stroke-linejoin="round" />
+    </g>
+
+
+    
+    <g id="central-body">
+      
+      <polygon points="114,178 122,166 150,184 148,212" fill="#EFE6D2" fill-opacity="0.92" />
+      
+      <polygon points="114,178 150,184 148,212" fill="#C9A86A" fill-opacity="0.18" />
+      
+      <polygon points="150,184 178,170 188,184 148,212" fill="#C9A86A" fill-opacity="0.78" />
+      <polygon points="150,184 178,170 188,184 148,212" fill="url(#hatch-light)" />
+      
+      <polygon points="150,184 188,184 148,212" fill="url(#hatch-dense)" fill-opacity="0.6" />
+      
+      <path d="M 114 178 L 148 212 L 188 184 L 178 170" fill="none" stroke="#3B2A1A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M 114 178 L 122 166" fill="none" stroke="#3B2A1A" stroke-width="1.4" stroke-linecap="round" />
+      
+      <path d="M 122 166 L 150 184 L 178 170" fill="none" stroke="#3B2A1A" stroke-width="1.5" stroke-linejoin="round" />
+      <path d="M 150 184 L 148 212" fill="none" stroke="#3B2A1A" stroke-width="1.2" stroke-linecap="round" />
+    </g>
+
+
+    
+    <g id="near-wing">
+      
+      <polygon points="122,166 258,72 150,184" fill="#EFE6D2" fill-opacity="0.94" />
+      
+      <polygon points="150,184 258,72 178,170" fill="#C9A86A" fill-opacity="0.68" />
+      <polygon points="150,184 258,72 178,170" fill="url(#hatch-light)" />
+      
+      <g stroke="#3B2A1A" stroke-width="0.55" stroke-opacity="0.45" fill="none">
+        <path d="M 134 166 L 152 154" />
+        <path d="M 140 170 L 158 158" />
+        <path d="M 146 174 L 160 165" />
+      </g>
+      
+      <path d="M 122 166 L 258 72 L 178 170" fill="none" stroke="#3B2A1A" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M 258 72 L 150 184" fill="none" stroke="#3B2A1A" stroke-width="1.15" stroke-linecap="round" />
+    </g>
+
+
+  </g>
+</svg>

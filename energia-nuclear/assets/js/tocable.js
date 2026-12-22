@@ -53,31 +53,43 @@
     estado();
   });
 })();
-/* Selector: botones arriba y la ficha del elegido abajo, todo en el mismo recuadro. */
+/* Selector: botones arriba y la ficha del elegido abajo (dibujo + texto), todo en el mismo recuadro. */
 (function () {
   document.querySelectorAll('.psel').forEach(function (raiz) {
     var d = JSON.parse(raiz.querySelector('script[type="application/json"]').textContent);
     var fila = raiz.querySelector('.psel-botones'), info = raiz.querySelector('.psel-info'), avance = raiz.querySelector('.ptoca-avance'), mano = raiz.querySelector('.ptoca-mano');
-    var vistos = {};
+    var vistos = {}, botones = [];
+    function elige(i, b) {
+      var it = d.items[i];
+      vistos[i] = 1;
+      botones.forEach(function (x) { x.classList.remove('activo'); x.setAttribute('aria-pressed', 'false'); });
+      b.classList.add('activo', 'visto'); b.setAttribute('aria-pressed', 'true');
+      info.innerHTML = '';
+      var ficha = document.createElement('div'); ficha.className = 'psel-ficha';
+      if (it.img) { var fig = document.createElement('div'); fig.className = 'psel-dib'; var im = document.createElement('img'); im.src = it.img; im.alt = it.alt || ''; fig.appendChild(im); ficha.appendChild(fig); }
+      var tx = document.createElement('div'); tx.className = 'psel-txt';
+      var h = document.createElement('h4'); h.textContent = it.nombre; tx.appendChild(h);
+      it.filas.forEach(function (f) {
+        var p = document.createElement('p');
+        if (f[0]) { var k = document.createElement('b'); k.textContent = f[0] + '. '; p.appendChild(k); }
+        p.appendChild(document.createTextNode(f[1])); tx.appendChild(p);
+      });
+      ficha.appendChild(tx); info.appendChild(ficha);
+      var c = Object.keys(vistos).length; avance.textContent = c === d.items.length ? 'Ya vio los ' + c + '.' : c + ' de ' + d.items.length + ' vistos';
+    }
     d.items.forEach(function (it, i) {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'psel-b'; b.textContent = it.boton || it.nombre;
-      b.addEventListener('click', function () {
-        if (mano) { mano.remove(); mano = null; }
-        vistos[i] = 1; fila.querySelectorAll('.psel-b').forEach(function (x) { x.classList.remove('activo'); x.setAttribute('aria-pressed', 'false'); });
-        b.classList.add('activo', 'visto'); b.setAttribute('aria-pressed', 'true');
-        info.innerHTML = '<h4></h4>';
-        info.querySelector('h4').textContent = it.nombre;
-        it.filas.forEach(function (f) {
-          var p = document.createElement('p');
-          if (f[0]) { var k = document.createElement('b'); k.textContent = f[0] + '. '; p.appendChild(k); }
-          p.appendChild(document.createTextNode(f[1])); info.appendChild(p);
-        });
-        cuenta();
-      });
-      fila.appendChild(b);
+      b.addEventListener('click', function () { if (mano) { mano.remove(); mano = null; } elige(i, b); });
+      fila.appendChild(b); botones.push(b);
     });
-    function cuenta() { var c = Object.keys(vistos).length; avance.textContent = c === d.items.length ? 'Ya vio los ' + c + '.' : c + ' de ' + d.items.length + ' vistos'; }
-    cuenta();
+    elige(0, botones[0]);
+    function ponMano() {   /* la manito señala la esquina del 2.º botón, sin tapar sus letras */
+      if (!mano || !botones[1]) return;
+      var b = botones[1];
+      mano.style.left = (b.offsetLeft + b.offsetWidth - 16) + 'px';
+      mano.style.top = (b.offsetTop + b.offsetHeight - 14) + 'px';
+    }
+    ponMano(); window.addEventListener('resize', ponMano);
   });
 })();
