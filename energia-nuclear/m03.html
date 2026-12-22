@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Módulo 3 · El átomo y la fisión nuclear · Sensibilización en energía nuclear y sus aplicaciones · TvetLABS</title>
+<meta name="description" content="Módulo 3: estructura del átomo, isótopos, fisión, reacción en cadena e historia de la física nuclear.">
+<meta name="theme-color" content="#F6F4EC">
+<link rel="icon" href="assets/marca/tvetlabs-min.svg">
+<link rel="stylesheet" href="assets/css/curso.css">
+<link rel="stylesheet" href="assets/css/nuclear.css">
+<link rel="stylesheet" href="assets/css/atlas.css">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<script src="assets/js/aviso.js"></script>
+<style>
+.mapa-mod.bloqueado { cursor: default; position: relative; background: var(--papel-2, #F8EEDB); }
+.mapa-mod.bloqueado .ico { filter: grayscale(1); opacity: .55; }
+.mapa-mod.bloqueado .mapa-ra { opacity: .7; }
+.mapa-mod .candado { color: var(--tinta); background: #fff; border: 1px solid var(--tinta); border-radius: 2px; padding: 3px 8px; }
+.mapa-mod.bloqueado:hover { transform: none; box-shadow: none; }
+.mapa-mod.bloqueado .mapa-pie > span { white-space: nowrap; }
+.mapa-mod .candado { display: inline-flex; margin-left: 10px; white-space: nowrap; align-items: center; gap: 6px; font-weight: 700; font-size: 13px; letter-spacing: .04em; }
+.mapa-mod .candado svg { width: 14px; height: 14px; }
+.mapa-mod.abierto .mapa-num::after { content: "Abierto en esta muestra"; display: table; margin-top: 6px; white-space: nowrap; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: none; background: var(--tinta); color: #fff; border-radius: 99px; padding: 2px 9px; }
+</style>
+</head>
+<body data-modulo="m03" class="atlas">
+
+<header class="barra">
+  <div class="envoltura">
+    <a href="index.html" aria-label="Volver al mapa del curso"><img class="logo" src="assets/marca/tvetlabs-ppal.svg" alt="TvetLABS"></a>
+    <div class="titulo-curso">Sensibilización en energía nuclear y sus aplicaciones<small>Módulo 3 de 8 · Átomo y fisión</small></div>
+    <div class="estrellas-barra" title="Estrellas del curso"><svg class="estrella oro" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg><span data-total-estrellas>0</span></div>
+  </div>
+  <div class="progreso-lectura"></div>
+</header>
+
+<main>
+<section class="portada" id="inicio" data-tbit="Llegamos al corazón del curso: el núcleo del átomo. Nada de miedo, que lo vamos a ver con calma.">
+  <div class="envoltura aurea">
+    <div>
+      <span class="numero" aria-hidden="true">03</span>
+      <p class="antetitulo">Módulo 3 · Sensibilización en energía nuclear y sus aplicaciones</p>
+      <h1>El átomo y la fisión nuclear</h1>
+      <p class="lead">Dentro de cada átomo hay un núcleo diminuto con una energía enorme guardada. En este módulo ve cómo está hecho el átomo, qué pasa cuando un núcleo de uranio se parte, cómo se controla una reacción en cadena y quiénes descubrieron todo esto.</p>
+      <ul class="ficha"><li><img src="assets/arte/iconos/grabado/reloj.svg" alt="">3 horas</li><li><img src="assets/arte/iconos/grabado/libro.svg" alt="">3 lecciones</li><li><img src="assets/arte/iconos/grabado/galvanometro.svg" alt="">1 simulación</li><li><img src="assets/arte/iconos/grabado/medalla.svg" alt="">2 juegos</li></ul>
+    </div>
+    <div><figure class="lamina-arte"><div class="lienzo"><img src="assets/arte/laminas/m03-portada.svg" alt="Lámina grabada: amanecer en un páramo con frailejones y una laguna; sobre el agua flota un núcleo atómico grabado, un racimo de protones ocres y neutrones azules envuelto en una nube tenue de electrones." loading="lazy"></div><figcaption>Lo más pequeño de la naturaleza guarda la energía más concentrada.</figcaption></figure></div>
+  </div>
+  <div class="envoltura"><div class="ra" id="evaluacion"><span class="etq">Resultado de aprendizaje</span><p class="ra-t">Describir la fisión nuclear y la reacción en cadena, con ayuda de un modelo del átomo.</p>
+    <h3 class="crit-tit">Criterios de evaluación</h3>
+    <ul class="criterios"><li data-criterio="j:m03-reaccion"><div><span class="crit-n">Criterio 1</span> Controla una reacción en cadena variando el combustible y las barras de control.</div></li><li data-criterio="j:m03-palabra"><div><span class="crit-n">Criterio 2</span> Usa el vocabulario básico de la física nuclear.</div></li><li data-criterio="j:m03-parejas"><div><span class="crit-n">Criterio 3</span> Relaciona los descubrimientos clave con sus autores.</div></li></ul>
+    <p class="nota-evaluacion">Cada criterio se califica en un ejercicio del módulo: allí verá cuál le aplica. Se cumple al ganar el ejercicio con estrella plateada o dorada, y puede repetirlo sin límite. «Su turno» es para pensar: no se califica.</p>
+  </div></div>
+</section>
+
+<section class="seccion" id="video-intro" data-tbit="T-bit le presenta el módulo en un minuto.">
+  <div class="envoltura">
+    <p class="antetitulo">Video de bienvenida</p>
+    <h2>T-bit le presenta el núcleo del átomo</h2>
+    <div class="video con-video"><div class="v-marco">
+      <video class="pantalla-real" controls preload="metadata" playsinline poster="assets/video/m03-intro.jpg" src="assets/video/m03-intro.mp4">
+        <track kind="subtitles" srclang="es" label="Español" src="assets/video/m03-intro.vtt" default>
+      </video>
+      <button type="button" class="v-expandir"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Pantalla completa</button>
+    </div></div>
+  </div>
+</section>
+
+<section class="seccion" id="atomo" data-tbit="Isótopo suena raro, pero es sencillo: el mismo elemento con más o menos neutrones, como hermanos de distinta estatura.">
+  <div class="envoltura">
+    <p class="antetitulo">Lección 1</p>
+    <h2>Cómo está hecho un átomo</h2>
+    <div class="aurea" style="margin-top:var(--s4)"><div class="pila"><p>Todo lo que existe está hecho de átomos. Un átomo tiene un centro diminuto, el núcleo, y alrededor una nube de electrones. El núcleo está formado por protones (con carga positiva) y neutrones (sin carga).</p><p>Para hacerse una idea del tamaño: si el átomo fuera del tamaño del estadio El Campín, el núcleo sería un grano de arroz en la mitad de la cancha. Y, sin embargo, casi toda la masa del átomo está en ese grano.</p><p>El número de protones define qué elemento es: el hidrógeno tiene 1, el carbono 6, el uranio 92. Los átomos de un mismo elemento pueden tener distinto número de neutrones; a esas variantes se les llama isótopos. El uranio natural es casi todo uranio-238, y apenas un 0,7 % es uranio-235, el que sirve para la fisión.</p></div><div><figure class="lamina-arte"><div class="lienzo"><img src="assets/arte/laminas/m03-atomo.svg" alt="Lámina grabada: un estadio de fútbol visto desde lo alto y, en un círculo de lupa, el núcleo del átomo ampliado como un racimo de protones y neutrones rodeado por la nube de electrones." loading="lazy"></div><figcaption>Si el átomo fuera un estadio, el núcleo sería un grano de arroz en la mitad de la cancha.</figcaption></figure></div></div>
+    
+  </div>
+</section>
+<section class="seccion" id="fision" data-tbit="Una central no puede explotar como una bomba: su uranio está muy poco enriquecido (3 a 5 %), muy lejos del 90 % de un arma.">
+  <div class="envoltura">
+    <p class="antetitulo">Lección 2</p>
+    <h2>La fisión nuclear y la reacción en cadena</h2>
+    <div class="aurea inversa" style="margin-top:var(--s4)"><div class="pila"><p>Cuando un neutrón lento choca con un núcleo de uranio-235, el núcleo se pone inestable y se parte en dos pedazos más pequeños. Eso es la fisión. Al partirse suelta mucha energía en forma de calor y, además, dos o tres neutrones nuevos.</p><p>Esos neutrones nuevos pueden partir otros núcleos, que sueltan más neutrones, que parten más núcleos… Es la reacción en cadena. Si nadie la controla, crece sin parar; si se controla, da un calor constante y parejo, que es lo que se necesita para hervir agua en una central.</p><p>¿De dónde sale tanta energía? Los pedazos pesan un poquito menos que el núcleo original. Esa masa que «falta» se convirtió en energía, según la fórmula de Einstein E = mc². Como c (la velocidad de la luz) es enorme, una pizca de masa da muchísima energía: un gramo de uranio-235 entrega lo mismo que unas 2,7 toneladas de carbón.</p><p>En un reactor, la reacción se controla con barras de control: barras de materiales que se tragan neutrones (como el boro o el cadmio). Si se meten, la reacción se frena; si se sacan, se acelera.</p></div><div><figure class="lamina-arte"><div class="lienzo"><img src="assets/arte/laminas/m03-fision.svg" alt="Lámina grabada en tres momentos: un neutrón llega a un núcleo de uranio-235; el núcleo se estira como un maní y se parte en dos fragmentos de distinto tamaño que salen disparados; del destello salen rayos gamma y tres neutrones, cada uno hacia otro núcleo de uranio-235." loading="lazy"></div><figcaption>Un neutrón parte un núcleo; salen calor y más neutrones.</figcaption></figure></div></div>
+    <div class="cifras" style="margin-top:var(--s4)"><div class="lamina"><img class="icono-bloque" src="assets/arte/iconos/grabado/nuclear.svg" alt=""><div class="dato">1<small> gramo</small></div><p>de uranio-235 que se parte por completo da tanto calor como unas 2,7 toneladas de carbón.</p><p class="cifra-fuente">Cálculo con 200 MeV por fisión; World Nuclear Association (s. f.).</p></div><div class="lamina"><img class="icono-bloque" src="assets/arte/iconos/grabado/galvanometro.svg" alt=""><div class="dato">0,7<small> %</small></div><p>del uranio natural es uranio-235, el que se parte con facilidad.</p><p class="cifra-fuente">World Nuclear Association (s. f.).</p></div><div class="lamina"><img class="icono-bloque" src="assets/arte/iconos/grabado/cinetica.svg" alt=""><div class="dato">2 o 3<small> neutrones</small></div><p>salen de cada fisión, listos para seguir la cadena.</p><p class="cifra-fuente">World Nuclear Association (s. f.).</p></div></div>
+  </div>
+</section>
+<section class="seccion" id="sim-reaccion" data-tbit="Más barras, más neutrones atrapados. Busque el punto medio.">
+  <div class="envoltura">
+    <p class="antetitulo">Simulación</p>
+    <h2>Controle una reacción en cadena</h2>
+    
+    <div class="juego ej juego" data-tipo="reaccion" data-id="m03-reaccion">
+      <div class="juego-cabeza"><h3>Laboratorio de neutrones</h3><span class="ej-dur"><img src="assets/arte/iconos/grabado/reloj.svg" alt="">Dura unos 5 minutos</span><span class="estrellas"></span></div>
+      <div class="ej-ficha">
+        <div class="ej-bloque ej-para"><h4>Para qué sirve</h4><p>Ver con sus propios ojos qué es una reacción en cadena y cómo se controla, que es justo lo que hace el operador de una central nuclear.</p></div>
+        <div class="ej-bloque ej-aprende"><h4>Qué va a aprender</h4><p>Qué hace que la reacción se apague, se dispare o se mantenga pareja: la cantidad de uranio-235 en el combustible y las barras de control que atrapan neutrones.</p></div>
+        <div class="ej-bloque ej-pasos"><h4>Qué tiene que hacer</h4><ol><li>Mire el tablero: los puntos ocres son núcleos de uranio-235, los grises son uranio-238 y los puntos azules son neutrones.</li><li>Toque «Lanzar un neutrón» y observe: si un neutrón choca con un núcleo ocre, el núcleo se parte y suelta más neutrones.</li><li>Mueva la barra «Uranio 235 en el combustible». Con más uranio-235 hay más núcleos que se pueden partir.</li><li>Mueva la barra «Barras de control metidas». Con más barras, más neutrones quedan atrapados y la reacción se frena.</li><li>Cumpla los tres retos de abajo, en cualquier orden: que la reacción se apague sola, que crezca sin control y que se mantenga estable ocho segundos.</li><li>Si quiere empezar de nuevo, toque «Reiniciar».</li></ol></div>
+        <div class="ej-bloque ej-criterio"><h4>Criterio de evaluación</h4><p><span class="crit-n">Criterio 1</span> Controla una reacción en cadena variando el combustible y las barras de control.</p></div>
+        <div class="ej-bloque ej-ganar"><h4>Para ganar</h4><p>Cumpla los tres retos: apagar la reacción, dejarla crecer y mantenerla estable ocho segundos.</p></div>
+        <div class="ej-abrir-fila"><button type="button" class="boton ej-abrir">Empezar el ejercicio</button></div>
+      </div>
+      <div class="juego-cuerpo">
+        <script type="application/json">{"final": "Así trabaja el operador de una central: no deja que la cadena se apague ni que se dispare. La mantiene pareja, igual que usted.", "ayuda": "Más barras de control, más neutrones atrapados. Busque el punto medio."}</script>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="seccion" id="historia" data-tbit="Fíjese en Lise Meitner: explicó la fisión y no recibió el Nobel. Hoy un elemento lleva su nombre, el meitnerio.">
+  <div class="envoltura">
+    <p class="antetitulo">Lección 3</p>
+    <h2>Historia: del laboratorio a la central</h2>
+    <div class="pila" style="margin-top:var(--s4);max-width:68ch"><p>La energía nuclear no la inventó una sola persona. Fue un rompecabezas armado por científicos de muchos países en menos de sesenta años, con momentos brillantes y otros muy oscuros.</p></div>
+    <div class="ptoca psel">
+  <div class="ptoca-cab"><strong>Toque cada año de la historia</strong><span class="ptoca-avance"></span></div>
+  <div class="psel-vista"><div class="psel-botones"></div><i class="ptoca-mano"></i></div>
+  <div class="ptoca-info psel-info" aria-live="polite"><p class="ptoca-guia">Toque un año, en orden, para ver qué pasó.</p></div>
+  <script type="application/json">{"items": [{"nombre": "1896", "boton": "1896", "filas": [["", "Henri Becquerel descubre que las sales de uranio velan una placa fotográfica en la oscuridad: la radiactividad."]]}, {"nombre": "1898", "boton": "1898", "filas": [["", "Marie y Pierre Curie descubren el polonio y el radio. Marie será la primera persona con dos premios Nobel."]]}, {"nombre": "1911", "boton": "1911", "filas": [["", "Ernest Rutherford demuestra que el átomo tiene un núcleo pequeñísimo."]]}, {"nombre": "1938", "boton": "1938", "filas": [["", "Otto Hahn y Fritz Strassmann parten el núcleo de uranio; Lise Meitner y Otto Frisch explican que es una fisión."]]}, {"nombre": "1942", "boton": "1942", "filas": [["", "Enrico Fermi logra en Chicago la primera reacción en cadena controlada (pila CP-1)."]]}, {"nombre": "1945", "boton": "1945", "filas": [["", "Las bombas de Hiroshima y Nagasaki muestran el lado más terrible del descubrimiento."]]}, {"nombre": "1953", "boton": "1953", "filas": [["", "Discurso «Átomos para la Paz» de Eisenhower en la ONU: el átomo al servicio civil."]]}, {"nombre": "1954", "boton": "1954", "filas": [["", "Obninsk (Unión Soviética): primera central conectada a una red eléctrica."]]}, {"nombre": "1956–57", "boton": "1956–57", "filas": [["", "Calder Hall (Reino Unido) y Shippingport (EE. UU.) inician la energía nuclear comercial. Nace el OIEA (1957)."]]}]}</script>
+</div>
+  </div>
+</section>
+<section class="seccion" id="juego" data-tbit="Escriba sin tildes.">
+  <div class="envoltura">
+    <p class="antetitulo">Juego del módulo</p>
+    <h2>Palabra nuclear</h2>
+    
+    <div class="juego ej juego" data-tipo="palabra" data-id="m03-palabra">
+      <div class="juego-cabeza"><h3>Adivine las palabras del átomo</h3><span class="ej-dur"><img src="assets/arte/iconos/grabado/reloj.svg" alt="">Dura unos 4 minutos</span><span class="estrellas"></span></div>
+      <div class="ej-ficha">
+        <div class="ej-bloque ej-para"><h4>Para qué sirve</h4><p>Afianzar tres palabras clave del módulo jugando a adivinarlas.</p></div>
+        <div class="ej-bloque ej-aprende"><h4>Qué va a aprender</h4><p>A recordar y escribir bien el vocabulario básico de la energía nuclear: el átomo, quién estudió la radiactividad y qué mueve la turbina.</p></div>
+        <div class="ej-bloque ej-pasos"><h4>Qué tiene que hacer</h4><ol><li>Lea la pista que aparece arriba. Le dice de qué palabra se trata.</li><li>Escriba una palabra de cinco letras con el teclado de la pantalla, sin tildes, y toque «Enviar».</li><li>Mire los colores de cada letra: azul, la letra está en su sitio; ocre, está en la palabra pero en otro sitio; gris, no está.</li><li>Con esas pistas, intente otra palabra. Tiene seis intentos por palabra.</li><li>Cuando la adivine, pase a la siguiente. Son tres palabras.</li></ol></div>
+        <div class="ej-bloque ej-criterio"><h4>Criterio de evaluación</h4><p><span class="crit-n">Criterio 2</span> Usa el vocabulario básico de la física nuclear.</p></div>
+        <div class="ej-bloque ej-ganar"><h4>Para ganar</h4><p>Adivine las tres palabras sin quedarse sin intentos y gana la estrella dorada.</p></div>
+        <div class="ej-abrir-fila"><button type="button" class="boton ej-abrir">Empezar el ejercicio</button></div>
+      </div>
+      <div class="juego-cuerpo">
+        <script type="application/json">{"intentos": 6, "palabras": [{"p": "ATOMO", "pista": "La pieza más pequeña de un elemento.", "por": "Átomo: núcleo + electrones."}, {"p": "CURIE", "pista": "Apellido de la científica que ganó dos premios Nobel.", "por": "Marie Curie, física y química."}, {"p": "VAPOR", "pista": "Lo que mueve la turbina de una central.", "por": "El calor de la fisión hierve agua y el vapor mueve la turbina."}], "final": "Tres palabras clave de la física nuclear.", "ayuda": "Cinco letras, sin tildes. Azul: en su sitio. Ocre: en otro sitio. Gris: no está."}</script>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="seccion" id="parejas" data-tbit="Repase la línea de tiempo antes de voltear cartas.">
+  <div class="envoltura">
+    <p class="antetitulo">Segundo juego</p>
+    <h2>Cada científico con su aporte</h2>
+    
+    <div class="juego ej juego" data-tipo="parejas" data-id="m03-parejas">
+      <div class="juego-cabeza"><h3>Parejas de la historia nuclear</h3><span class="ej-dur"><img src="assets/arte/iconos/grabado/reloj.svg" alt="">Dura unos 4 minutos</span><span class="estrellas"></span></div>
+      <div class="ej-ficha">
+        <div class="ej-bloque ej-para"><h4>Para qué sirve</h4><p>Conocer a las personas que armaron, entre 1896 y 1942, el rompecabezas de la energía nuclear.</p></div>
+        <div class="ej-bloque ej-aprende"><h4>Qué va a aprender</h4><p>A relacionar seis científicos con lo que descubrió cada uno: la radiactividad, el polonio y el radio, el núcleo, la fisión, la primera reacción en cadena y la fórmula E = mc².</p></div>
+        <div class="ej-bloque ej-pasos"><h4>Qué tiene que hacer</h4><ol><li>En el tablero hay doce cartas tapadas: seis tienen el nombre de un científico y seis, un descubrimiento.</li><li>Toque una carta para voltearla y lea lo que dice.</li><li>Toque otra carta. Si el científico y el descubrimiento van juntos, las dos quedan destapadas.</li><li>Si no van juntos, se vuelven a tapar en un segundo. Trate de recordar dónde quedó cada una.</li><li>Siga hasta destapar las seis parejas.</li></ol></div>
+        <div class="ej-bloque ej-criterio"><h4>Criterio de evaluación</h4><p><span class="crit-n">Criterio 3</span> Relaciona los descubrimientos clave con sus autores.</p></div>
+        <div class="ej-bloque ej-ganar"><h4>Para ganar</h4><p>Junte cada científico con su aporte en 12 intentos o menos y gana la estrella dorada.</p></div>
+        <div class="ej-abrir-fila"><button type="button" class="boton ej-abrir">Empezar el ejercicio</button></div>
+      </div>
+      <div class="juego-cuerpo">
+        <script type="application/json">{"parejas": [["Becquerel", "Descubre la radiactividad"], ["Marie Curie", "Descubre el polonio y el radio"], ["Rutherford", "Descubre el núcleo"], ["Meitner", "Explica la fisión"], ["Fermi", "Primera reacción en cadena"], ["Einstein", "E = mc²"]], "holgura": 6, "final": "Seis piezas del rompecabezas nuclear.", "ayuda": "Voltee dos cartas: un científico y su descubrimiento."}</script>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="seccion" data-tbit="Si lo puede explicar sencillo, es porque lo entendió." id="su-turno">
+  <div class="envoltura"><div class="su-turno">
+    <p class="hj-rotulo">Su turno: explíquelo en una frase</p>
+    <div class="hj-tbit"><img src="assets/tbit/tbit-cabeza.svg" alt=""><div class="hj-globo"><span class="hj-quien">T-bit pregunta</span><label class="hj-dice" for="r-m03-explicar">Imagine que le cuenta a un sobrino de diez años qué es la fisión. Escríbalo en una o dos frases, sin palabras difíciles.</label></div></div>
+    <textarea id="r-m03-explicar" data-clave="m03-explicar" placeholder="Es cuando una bolita muy pequeña choca con otra más grande y la parte en dos, y al partirse suelta calor y más bolitas."></textarea>
+    <p class="nota">Lo que escriba se guarda solo en este dispositivo. Nadie más lo lee.</p>
+  </div></div>
+</section>
+
+
+<section class="seccion" id="video-tecnico" data-tbit="Dele play: en un minuto verá cómo la energía cambia de forma.">
+  <div class="envoltura">
+    <p class="antetitulo">Video técnico</p>
+    <h2>La fisión y la reacción en cadena</h2>
+    <div class="video con-video"><div class="v-marco">
+      <video class="pantalla-real" controls preload="metadata" playsinline poster="assets/video/m03-tecnico.jpg" src="assets/video/m03-tecnico.mp4">
+        <track kind="subtitles" srclang="es" label="Español" src="assets/video/m03-tecnico.vtt" default>
+      </video>
+      <button type="button" class="v-expandir"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Pantalla completa</button>
+    </div></div>
+  </div>
+</section>
+
+
+
+<section class="seccion cierre" id="cierre" data-tbit="¡Módulo 3 superado! Ya sabe de dónde sale el calor de una central. Ahora toca lo que más asusta: la radiación. Verá que tiene más de la que cree… y que no pasa nada.">
+  <div class="envoltura">
+    <p class="antetitulo" style="justify-content:center">Cierre del módulo 3</p>
+    <h2>Tres ideas para llevarse</h2>
+    <div class="rejilla tres" style="margin-top:var(--s4);text-align:left"><div class="lamina"><img class="ico" src="assets/arte/iconos/grabado/nuclear.svg" alt=""><p>La fisión parte un núcleo. Suelta calor y dos o tres neutrones más.</p></div><div class="lamina"><img class="ico" src="assets/arte/iconos/grabado/mecanica.svg" alt=""><p>Las barras de control mandan. Atrapan neutrones y frenan la cadena.</p></div><div class="lamina"><img class="ico" src="assets/arte/iconos/grabado/libro.svg" alt=""><p>Fue un trabajo colectivo. Becquerel, los Curie, Rutherford, Meitner, Fermi y muchos más.</p></div></div>
+    <div class="hj-marcador hj-cuenta"><span><img src="assets/arte/iconos/grabado/medalla.svg" alt="">Estrellas de este módulo <b data-estrellas-de="m03">0</b></span><span><img src="assets/arte/iconos/grabado/medalla.svg" alt="">Estrellas del curso <b data-total-estrellas>0</b></span></div>
+    <div class="referencias"><h3>Referencias</h3><ol><li>International Atomic Energy Agency. (s. f.). <i>History</i>. https://www.iaea.org/about/overview/history</li><li>Ling, S. J., Sanny, J. y Moebs, W. (2016). <i>University physics</i> (Vol. 3). OpenStax. https://openstax.org/books/university-physics-volume-3/pages/10-introduction</li><li>Nobel Prize Outreach. (s. f.). <i>Marie Curie: Facts</i>. https://www.nobelprize.org/prizes/chemistry/1911/marie-curie/facts/</li><li>World Nuclear Association. (s. f.). <i>Physics of uranium and nuclear energy</i>. https://world-nuclear.org/information-library/nuclear-fuel-cycle/introduction/physics-of-nuclear-energy</li></ol></div>
+    <nav class="navegacion" aria-label="Módulos"><a class="boton claro" href="index.html#modulos">Ver el mapa del curso</a></nav>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="envoltura">
+    <img src="assets/marca/tvetlabs-comp.svg" alt="TvetLABS">
+    <span>Sensibilización en energía nuclear y sus aplicaciones · Módulo 3 · © TvetLABS</span>
+  </div>
+</footer>
+
+<script src="assets/js/curso.js"></script>
+<script src="assets/js/juegos.js"></script>
+<script src="assets/js/juegos2.js"></script>
+<script src="assets/js/juegos3.js"></script>
+<script src="assets/js/simulaciones.js"></script>
+<script src="assets/js/video.js"></script>
+<script src="assets/js/tocable.js"></script>
+<script src="assets/js/marca.js"></script>
+</body>
+</html>

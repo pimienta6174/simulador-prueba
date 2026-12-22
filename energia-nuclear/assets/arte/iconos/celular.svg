@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <clipPath id="screenClip">
+      <rect x="70" y="42" width="102" height="172" rx="10" />
+    </clipPath>
+    <clipPath id="walletClip">
+      <rect x="76" y="122" width="112" height="76" rx="12" />
+    </clipPath>
+  </defs>
+
+  
+  <rect x="60" y="28" width="122" height="200" rx="20" fill="#2E3B59" stroke="#202749" stroke-width="8" />
+  
+  <rect x="70" y="42" width="102" height="172" rx="10" fill="#CBE4F2" />
+  <g clip-path="url(#screenClip)">
+    
+    <path d="M58 106 L154 24 L182 46 L72 138 Z" fill="#E6F4FA" />
+    <path d="M62 146 L176 52 L188 64 L72 160 Z" fill="#E6F4FA" opacity="0.65" />
+  </g>
+  <rect x="70" y="42" width="102" height="172" rx="10" fill="none" stroke="#202749" stroke-width="5" />
+
+  
+  <rect x="108" y="49" width="26" height="6" rx="3" fill="#202749" />
+
+  
+  <g>
+    <circle cx="122" cy="122" r="24" fill="#D49A2A" stroke="#202749" stroke-width="7" />
+    <circle cx="118" cy="120" r="23" fill="#F4C34D" stroke="#202749" stroke-width="7" />
+    <path d="M101 114 C106 101, 121 98, 132 104" fill="none" stroke="#FCE28B" stroke-width="5" stroke-linecap="round" />
+  </g>
+
+  
+  <g transform="rotate(24 166 112)">
+    <rect x="130" y="88" width="76" height="50" rx="8" fill="#5FA6DE" stroke="#202749" stroke-width="7" />
+    <rect x="134" y="99" width="68" height="10" fill="#3C6FA1" />
+    <rect x="140" y="116" width="14" height="10" rx="2" fill="#E8F4FC" />
+  </g>
+
+  
+  <rect x="76" y="122" width="112" height="76" rx="12" fill="#C98E59" />
+  <g clip-path="url(#walletClip)">
+    
+    <rect x="76" y="122" width="112" height="16" fill="#DDA672" />
+    
+    <path d="M76 178 L188 178 L188 202 L76 202 Z" fill="#A56C3D" />
+    <path d="M158 122 L190 122 L190 198 L142 198 Z" fill="#B57B48" opacity="0.5" />
+  </g>
+  <rect x="76" y="122" width="112" height="76" rx="12" fill="none" stroke="#202749" stroke-width="8" />
+
+  
+  <rect x="86" y="132" width="92" height="56" rx="6" fill="none" stroke="#F4CFA5" stroke-width="3" stroke-dasharray="6 6" />
+
+  
+  <rect x="150" y="146" width="46" height="28" rx="12" fill="#B57B48" stroke="#202749" stroke-width="7" />
+  <circle cx="166" cy="160" r="6" fill="#F4C34D" stroke="#202749" stroke-width="4" />
+</svg>

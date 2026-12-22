@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Módulo 5 · Funcionamiento de una central nuclear · Sensibilización en energía nuclear y sus aplicaciones · TvetLABS</title>
+<meta name="description" content="Módulo 5: partes de una central nuclear de agua a presión, defensa en profundidad, simulación de sala de control, tipos y generaciones de reactores, sistemas pasivos y combustibles TRISO y de torio.">
+<meta name="theme-color" content="#F6F4EC">
+<link rel="icon" href="assets/marca/tvetlabs-min.svg">
+<link rel="stylesheet" href="assets/css/curso.css">
+<link rel="stylesheet" href="assets/css/nuclear.css">
+<link rel="stylesheet" href="assets/css/atlas.css">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<script src="assets/js/aviso.js"></script>
+<style>
+.mapa-mod.bloqueado { cursor: default; position: relative; background: var(--papel-2, #F8EEDB); }
+.mapa-mod.bloqueado .ico { filter: grayscale(1); opacity: .55; }
+.mapa-mod.bloqueado .mapa-ra { opacity: .7; }
+.mapa-mod .candado { color: var(--tinta); background: #fff; border: 1px solid var(--tinta); border-radius: 2px; padding: 3px 8px; }
+.mapa-mod.bloqueado:hover { transform: none; box-shadow: none; }
+.mapa-mod.bloqueado .mapa-pie > span { white-space: nowrap; }
+.mapa-mod .candado { display: inline-flex; margin-left: 10px; white-space: nowrap; align-items: center; gap: 6px; font-weight: 700; font-size: 13px; letter-spacing: .04em; }
+.mapa-mod .candado svg { width: 14px; height: 14px; }
+.mapa-mod.abierto .mapa-num::after { content: "Abierto en esta muestra"; display: table; margin-top: 6px; white-space: nowrap; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: none; background: var(--tinta); color: #fff; border-radius: 99px; padding: 2px 9px; }
+</style>
+</head>
+<body data-modulo="m05" class="atlas">
+
+<header class="barra">
+  <div class="envoltura">
+    <a href="index.html" aria-label="Volver al mapa del curso"><img class="logo" src="assets/marca/tvetlabs-ppal.svg" alt="TvetLABS"></a>
+    <div class="titulo-curso">Sensibilización en energía nuclear y sus aplicaciones<small>Módulo 5 de 8 · La central nuclear</small></div>
+    <div class="estrellas-barra" title="Estrellas del curso"><svg class="estrella oro" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg><span data-total-estrellas>0</span></div>
+  </div>
+  <div class="progreso-lectura"></div>
+</header>
+
+<main>
+<section class="portada" id="inicio" data-tbit="Póngase el casco: hoy entramos a una central nuclear y usted va a manejarla.">
+  <div class="envoltura aurea">
+    <div>
+      <span class="numero" aria-hidden="true">05</span>
+      <p class="antetitulo">Módulo 5 · Sensibilización en energía nuclear y sus aplicaciones</p>
+      <h1>Funcionamiento de una central nuclear</h1>
+      <p class="lead">Una central nuclear es una gran olla de vapor con un corazón muy bien vigilado. En este módulo recorre sus partes, entiende cómo se protege con capas de seguridad, maneja la sala de control y conoce los tipos de reactores y las tecnologías que hoy la hacen mucho más segura: sistemas pasivos y combustibles nuevos como el TRISO y el torio.</p>
+      <ul class="ficha"><li><img src="assets/arte/iconos/grabado/reloj.svg" alt="">3 horas</li><li><img src="assets/arte/iconos/grabado/libro.svg" alt="">5 lecciones</li><li><img src="assets/arte/iconos/grabado/galvanometro.svg" alt="">1 simulación</li><li><img src="assets/arte/iconos/grabado/medalla.svg" alt="">2 juegos</li></ul>
+    </div>
+    <div><figure class="lamina-arte"><div class="lienzo"><img src="assets/arte/laminas/m05-portada.svg" alt="Lámina grabada: central nuclear junto a un río andino, con la cúpula de contención y una torre de enfriamiento que suelta vapor blanco entre montañas." loading="lazy"></div><figcaption>Una central nuclear es una planta térmica con un corazón distinto.</figcaption></figure></div>
+  </div>
+  <div class="envoltura"><div class="ra" id="evaluacion"><span class="etq">Resultado de aprendizaje</span><p class="ra-t">Reconocer las partes de una central nuclear, su función y los tipos de reactor, en un esquema de funcionamiento.</p>
+    <h3 class="crit-tit">Criterios de evaluación</h3>
+    <ul class="criterios"><li data-criterio="j:m05-reactor"><div><span class="crit-n">Criterio 1</span> Opera el reactor siguiendo la demanda y responde a una falla con el procedimiento de seguridad.</div></li><li data-criterio="j:m05-partes"><div><span class="crit-n">Criterio 2</span> Relaciona las partes de la central con su función.</div></li><li data-criterio="j:m05-nuevos"><div><span class="crit-n">Criterio 3</span> Distingue las tecnologías nucleares que ya operan de las que siguen en prueba.</div></li></ul>
+    <p class="nota-evaluacion">Cada criterio se califica en un ejercicio del módulo: allí verá cuál le aplica. Se cumple al ganar el ejercicio con estrella plateada o dorada, y puede repetirlo sin límite. «Su turno» es para pensar: no se califica.</p>
+  </div></div>
+</section>
+
+<section class="seccion" id="video-intro" data-tbit="T-bit le presenta el módulo en un minuto.">
+  <div class="envoltura">
+    <p class="antetitulo">Video de bienvenida</p>
+    <h2>T-bit lo lleva a una central nuclear</h2>
+    <div class="video con-video"><div class="v-marco">
+      <video class="pantalla-real" controls preload="metadata" playsinline poster="assets/video/m05-intro.jpg" src="assets/video/m05-intro.mp4">
+        <track kind="subtitles" srclang="es" label="Español" src="assets/video/m05-intro.vtt" default>
+      </video>
+      <button type="button" class="v-expandir"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Pantalla completa</button>
+    </div></div>
+  </div>
+</section>
+
+<section class="seccion" id="partes" data-tbit="Esa nube blanca de las torres de enfriamiento no es humo ni radiación: es vapor de agua, como el de una olla.">
+  <div class="envoltura">
+    <p class="antetitulo">Lección 1</p>
+    <h2>Partes de una central nuclear</h2>
+    <div class="pila" style="margin-top:var(--s4);max-width:68ch"><p>Una central nuclear es una planta térmica con un corazón distinto. La parte de atrás, la que convierte vapor en electricidad, es igual a la de una planta de carbón. Lo especial está adelante: el reactor.</p><p>El diseño más común en el mundo es el reactor de agua a presión (PWR). Tiene dos circuitos de agua separados por las paredes de metal de miles de tubos: el primario pasa por el reactor y llega a unos 325 °C sin hervir, porque está a unas 150 veces la presión del aire; el secundario recibe ese calor, hierve y mueve la turbina. Así, en operación normal, el agua que toca el combustible no sale hacia la turbina. Si un tubo llega a tener una fuga, unos detectores de radiación en el circuito secundario la descubren y la planta aísla ese generador de vapor o se detiene para repararlo.</p></div>
+    <div class="ptoca" data-grupo="">
+  <div class="ptoca-cab"><strong>Toque las partes de la central</strong><span class="ptoca-avance"></span></div>
+  <div class="ptoca-vista"><div class="ptoca-lienzo"><img src="assets/arte/laminas/m05-central.svg" alt="Lámina grabada en corte de una central de agua a presión: edificio de contención con la vasija, generador de vapor, turbina, generador, condensador y torre de enfriamiento junto a un río; tres circuitos de agua separados."></div><i class="ptoca-mano" style="left:14.03%;top:59.50%"></i><button type="button" class="boton claro ptoca-volver" hidden>← Ver toda la central</button></div>
+  <div class="ptoca-info" aria-live="polite"><p class="ptoca-guia">Toque cada número. El signo + acerca el reactor para ver sus cuatro partes. El agua que toca el reactor y la que mueve la turbina van por circuitos separados que nunca se mezclan.</p></div>
+  <script type="application/json">{"w": 1618, "h": 1000, "partes": [{"nombre": "Edificio de contención", "que": "Cúpula de concreto reforzado de alrededor de un metro de espesor.", "para": "Encerrar todo si algo falla.", "x": 200, "y": 395}, {"nombre": "Combustible", "que": "Pastillas de uranio dentro de varillas metálicas, agrupadas en «elementos».", "para": "Producir calor con la fisión.", "x": 227, "y": 612, "grupo": "reactor"}, {"nombre": "Moderador", "que": "Agua (en la mayoría de reactores).", "para": "Frenar los neutrones para que partan más núcleos.", "x": 246, "y": 585, "grupo": "reactor"}, {"nombre": "Barras de control", "que": "Varillas de boro o cadmio que entran y salen del núcleo.", "para": "Acelerar, frenar o apagar la reacción.", "x": 227, "y": 530, "grupo": "reactor"}, {"nombre": "Vasija del reactor", "que": "Un tanque de acero de unos 20 cm de espesor.", "para": "Contener el núcleo y el agua a presión.", "x": 232, "y": 657, "grupo": "reactor"}, {"nombre": "Generador de vapor", "que": "Intercambiador de calor.", "para": "Pasar el calor a un segundo circuito de agua que hierve.", "x": 365, "y": 545}, {"nombre": "Turbina y generador", "que": "Las mismas de una térmica.", "para": "Convertir el vapor en electricidad.", "x": 700, "y": 580}, {"nombre": "Condensador y torre de enfriamiento", "que": "Agua de río, mar o torre.", "para": "Volver a convertir el vapor en agua. Lo que sale de la torre es solo vapor de agua.", "x": 1140, "y": 450}], "grupos": [{"id": "reactor", "nombre": "Reactor", "x": 227, "y": 595, "zoom": 4, "guia": "Este es el reactor por dentro. Toque cada número."}]}</script>
+</div>
+  </div>
+</section>
+<section class="seccion" id="seguridad" data-tbit="Apagar es fácil. Lo importante es no dejar de enfriar. Ese es el secreto que verá en la simulación.">
+  <div class="envoltura">
+    <p class="antetitulo">Lección 2</p>
+    <h2>Cómo se mantiene segura: defensa en profundidad</h2>
+    <div class="pila" style="margin-top:var(--s4);max-width:68ch"><p>La seguridad de una central se basa en capas, como una cebolla: si una falla, la siguiente aguanta. Se llama defensa en profundidad. La primera barrera es la propia pastilla de cerámica, que atrapa los productos de la fisión; luego la varilla metálica; luego la vasija de acero; luego el edificio de contención.</p><p>Además, el reactor se puede apagar en pocos segundos: las barras de control caen solas por gravedad si se pierde la energía. A esa parada de emergencia se le llama SCRAM. Lo difícil no es apagar la fisión, sino seguir enfriando el combustible después: en el instante del apagado sigue dando un 6,5 % de su potencia como calor residual, y una hora después, cerca del 1,5 %, que es poco en porcentaje pero mucho calor en una central grande. Para eso hay bombas de respaldo, generadores diésel y, en los diseños nuevos, sistemas pasivos que enfrían solo con gravedad y convección, sin necesidad de bombas.</p></div>
+    <div class="cifras" style="margin-top:var(--s4)"><div class="lamina"><img class="icono-bloque" src="assets/arte/iconos/grabado/concreto.svg" alt=""><div class="dato">4<small> barreras</small></div><p>entre el combustible y el ambiente: pastilla, varilla, vasija y contención.</p><p class="cifra-fuente">OIEA (1996), INSAG-10.</p></div><div class="lamina"><img class="icono-bloque" src="assets/arte/iconos/grabado/reloj.svg" alt=""><div class="dato">6,5<small> %</small></div><p>de su potencia sigue dando el reactor como calor justo al apagarse; una hora después, cerca del 1,5 %.</p><p class="cifra-fuente">World Nuclear Association (s. f.).</p></div><div class="lamina"><img class="icono-bloque" src="assets/arte/iconos/grabado/galvanometro.svg" alt=""><div class="dato">91<small> %</small></div><p>de su capacidad máxima produjeron en promedio las centrales nucleares de Estados Unidos en 2025, más que cualquier otro tipo de planta.</p><p class="cifra-fuente">Administración de Información Energética de EE. UU. (2026).</p></div></div>
+  </div>
+</section>
+<section class="seccion" id="sim-reactor" data-tbit="Si la temperatura sube, meta barras. Si falla la bomba, botón de emergencia (SCRAM) de una.">
+  <div class="envoltura">
+    <p class="antetitulo">Simulación</p>
+    <h2>Maneje la sala de control</h2>
+    
+    <div class="juego ej juego" data-tipo="reactor" data-id="m05-reactor">
+      <div class="juego-cabeza"><h3>Sala de control de una central de agua a presión</h3><span class="ej-dur"><img src="assets/arte/iconos/grabado/reloj.svg" alt="">Dura unos 5 minutos</span><span class="estrellas"></span></div>
+      <div class="ej-ficha">
+        <div class="ej-bloque ej-para"><h4>Para qué sirve</h4><p>Vivir por unos minutos el trabajo de un operador de central nuclear: dar la electricidad que pide la ciudad sin salirse de los límites, y reaccionar bien cuando algo falla.</p></div>
+        <div class="ej-bloque ej-aprende"><h4>Qué va a aprender</h4><p>Que las barras de control suben o bajan la potencia despacio, que la temperatura tiene un límite, y que ante una falla de enfriamiento lo correcto es el apagado de emergencia.</p></div>
+        <div class="ej-bloque ej-pasos"><h4>Qué tiene que hacer</h4><ol><li>Toque «Arrancar turno». La potencia arranca casi en cero.</li><li>Saque barras de control poco a poco (mueva el control hacia la izquierda) hasta que la potencia se acerque a la demanda de la red.</li><li>Vigile la temperatura del agua: no debe pasar de 330 °C. Si sube mucho, meta barras.</li><li>Siga la demanda, que cambia durante el turno. El reloj «Tiempo en la meta» debe llegar a 30 segundos.</li><li>Cuando suene la alarma de falla, toque de una «Apagado de emergencia».</li></ol></div>
+        <div class="ej-bloque ej-criterio"><h4>Criterio de evaluación</h4><p><span class="crit-n">Criterio 1</span> Opera el reactor siguiendo la demanda y responde a una falla con el procedimiento de seguridad.</p></div>
+        <div class="ej-bloque ej-ganar"><h4>Para ganar</h4><p>Siga la demanda al menos 30 segundos y responda bien a la falla. Sin alarmas gana la estrella dorada.</p></div>
+        <div class="ej-abrir-fila"><button type="button" class="boton ej-abrir">Empezar el ejercicio</button></div>
+      </div>
+      <div class="juego-cuerpo">
+        <script type="application/json">{"meta": 30, "falla": 85, "final": "Así trabaja un operador: sigue la demanda de la ciudad sin pasarse de temperatura y, cuando algo falla, apaga y sigue enfriando. Calma y procedimiento.", "ayuda": "Barras afuera, más potencia. Si falla el enfriamiento, apagado de emergencia."}</script>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="seccion" id="tipos" data-tbit="Fíjese en el refrigerante: agua, gas o metal líquido. Eso es lo que más cambia entre un reactor y otro.">
+  <div class="envoltura">
+    <p class="antetitulo">Lección 3</p>
+    <h2>Reactores nucleares: tipos y generaciones</h2>
+    <div class="pila" style="margin-top:var(--s4);max-width:68ch"><p>El reactor es el corazón de la central: el lugar donde la fisión ocurre de forma controlada. Todos tienen combustible, barras de control y un refrigerante que se lleva el calor; casi todos tienen además un moderador que frena los neutrones. Lo que cambia de un tipo a otro es qué refrigerante y qué moderador usan.</p><p>En el mundo hay unos 440 reactores de potencia en 32 países, que producen cerca del 9 % de la electricidad del planeta. Más de 300 son de agua a presión, el tipo que usted ya recorrió en la lección 1.</p></div>
+    <div class="ptoca psel">
+  <div class="ptoca-cab"><strong>Toque cada tipo de reactor</strong><span class="ptoca-avance"></span></div>
+  <div class="psel-vista"><div class="psel-botones"></div><i class="ptoca-mano"></i></div>
+  <div class="ptoca-info psel-info" aria-live="polite"><p class="ptoca-guia">Toque un tipo de reactor para ver con qué se enfría, dónde se usa y su dato clave.</p></div>
+  <script type="application/json">{"items": [{"nombre": "Agua a presión (PWR)", "boton": "Agua a presión", "filas": [["Refrigerante y moderador", "Agua y agua"], ["Dónde se usa", "EE. UU., Francia, Japón, Rusia, China, Corea del Sur"], ["Dato clave", "El más común: más de 300 en el mundo. Dos circuitos de agua separados por tubos de metal."]]}, {"nombre": "Agua en ebullición (BWR)", "boton": "Agua en ebullición", "filas": [["Refrigerante y moderador", "Agua y agua"], ["Dónde se usa", "EE. UU., Japón, Suecia"], ["Dato clave", "El agua hierve dentro del reactor; un solo circuito."]]}, {"nombre": "Agua pesada (PHWR o CANDU)", "boton": "Agua pesada", "filas": [["Refrigerante y moderador", "Agua pesada y agua pesada"], ["Dónde se usa", "Canadá, India"], ["Dato clave", "Funciona con uranio natural, sin enriquecer."]]}, {"nombre": "Refrigerado por gas (AGR)", "boton": "Refrigerado por gas", "filas": [["Refrigerante y moderador", "Dióxido de carbono y grafito"], ["Dónde se usa", "Reino Unido"], ["Dato clave", "Solo en el Reino Unido; usa grafito para frenar los neutrones."]]}, {"nombre": "Rápido (FNR)", "boton": "Rápido", "filas": [["Refrigerante y moderador", "Sodio líquido, sin moderador"], ["Dónde se usa", "Rusia"], ["Dato clave", "No frena los neutrones; aprovecha mejor el combustible."]]}, {"nombre": "Alta temperatura (HTGR)", "boton": "Alta temperatura", "filas": [["Refrigerante y moderador", "Helio y grafito"], ["Dónde se usa", "China"], ["Dato clave", "Usa combustible TRISO; lo verá en la lección 4."]]}, {"nombre": "De investigación", "boton": "De investigación", "filas": [["Refrigerante y moderador", "Varía"], ["Dónde se usa", "Muchos países, incluida Colombia"], ["Dato clave", "Como el IAN-R1 de Bogotá: no da electricidad; sirve para ciencia, docencia e isótopos."]]}]}</script>
+</div><p class="cifra-fuente">World Nuclear Association, Nuclear Power Reactors (2026) y Generation IV Nuclear Reactors (2025).</p><div class="pila" style="margin-top:var(--s4);max-width:68ch"><p>También se agrupan por generaciones. La generación I fueron los primeros, de los años cincuenta y sesenta; el último se apagó en 2015. La generación II es la mayoría de los que funcionan hoy. La generación III y la III+ son versiones mejoradas, con más seguridad, que ya operan en varios países. La generación IV son seis diseños nuevos que eligió en 2002 el Foro Internacional Generación IV; la mayoría sigue en desarrollo y unos pocos ya funcionan como unidades de demostración.</p></div><div class="cifras" style="margin-top:var(--s4)"><div class="lamina"><img class="icono-bloque" src="assets/arte/iconos/grabado/central.svg" alt=""><div class="dato">440<small> reactores</small></div><p>de potencia, más o menos, hay en el mundo, en 32 países.</p><p class="cifra-fuente">World Nuclear Association (2026).</p></div><div class="lamina"><img class="icono-bloque" src="assets/arte/iconos/grabado/electrica.svg" alt=""><div class="dato">9<small> %</small></div><p>de la electricidad del mundo, más o menos, es nuclear.</p><p class="cifra-fuente">World Nuclear Association (2026).</p></div></div>
+  </div>
+</section>
+<section class="seccion" id="pasivos" data-tbit="En Fukushima lo que falló fue la electricidad para las bombas. Los sistemas pasivos no la necesitan.">
+  <div class="envoltura">
+    <p class="antetitulo">Lección 4</p>
+    <h2>Hoy es mucho más segura: sistemas pasivos</h2>
+    <div class="aurea inversa" style="margin-top:var(--s4)"><div class="pila"><p>Con los datos en la mano, la energía nuclear ya es hoy una de las formas más seguras de producir electricidad. Contando accidentes y contaminación, incluidos Chernóbil y Fukushima, causa unas 0,03 muertes por cada teravatio-hora (TWh) producido; el carbón, unas 24,6. Es decir, unas 800 veces menos. Y los diseños nuevos suben todavía más la vara.</p><p>Los reactores de generación III+, como el AP1000 que ya opera en China y Estados Unidos, se enfrían en una emergencia solo con fuerzas naturales: la gravedad, la circulación natural del agua caliente y el gas comprimido. No necesitan bombas, motores diésel ni que alguien oprima un botón, y siguen enfriando aunque la planta se quede sin electricidad, que fue justo lo que falló en Fukushima.</p></div><div><figure class="lamina-arte"><div class="lienzo"><img src="assets/arte/laminas/m05-pasivo.svg" alt="Lámina grabada en corte de un edificio de reactor con enfriamiento pasivo: escudo de concreto con un tanque de agua en la cima, contención de acero, vasija del reactor y tanque de agua de emergencia; el aire entra por los lados y sale caliente por la chimenea." loading="lazy"></div><figcaption>Sin bombas ni motores: el agua cae por gravedad sobre la contención y el aire sube solo al calentarse.</figcaption></figure></div></div>
+    <div class="cifras" style="margin-top:var(--s4)"><div class="lamina"><img class="icono-bloque" src="assets/arte/iconos/grabado/balanza.svg" alt=""><div class="dato">0,03<small> muertes por TWh</small></div><p>causa la nuclear; el carbón, unas 24,6. Unas 800 veces menos.</p><p class="cifra-fuente">Ritchie (2020), Our World in Data.</p></div></div>
+  </div>
+</section>
+<section class="seccion" id="combustibles" data-tbit="Ojo con la diferencia: el TRISO ya da electricidad en China; el torio todavía está en prueba.">
+  <div class="envoltura">
+    <p class="antetitulo">Lección 5</p>
+    <h2>Combustibles nuevos: TRISO y torio</h2>
+    <div class="aurea" style="margin-top:var(--s4)"><div class="pila"><p>Combustible TRISO (ya funciona). Son partículas del tamaño de una semilla de amapola: un granito de uranio envuelto en capas de carbono y cerámica. En pruebas de laboratorio aguantaron más de 300 horas a 1.800 °C sin dañarse o casi sin daño, y no se pueden fundir en un reactor comercial de alta temperatura. China ya produce electricidad con ellas desde diciembre de 2023 en la central HTR-PM: cada reactor tiene más de 400.000 esferas del tamaño de una bola de billar, y cada esfera guarda unas 12.000 partículas. Allí se comprobó que el reactor se enfría solo, sin sistemas de emergencia.</p><p>Torio (todavía en prueba). Es un metal unas tres veces más abundante que el uranio. No se fisiona por sí solo: al recibir neutrones se convierte en uranio-233, que sí se parte. Por eso necesita uranio o plutonio para arrancar. Su gran ventaja es que deja menos residuos de larga vida. India lo desarrolla y China prueba un reactor experimental de sales fundidas con torio en el desierto de Gobi. Aún no se usa para dar electricidad a escala comercial: es más caro de extraer y fabricar, y falta experiencia.</p><p>Ninguna tecnología tiene riesgo cero. Lo que logran estos avances es que, si algo falla, el reactor se enfríe solo y el combustible no se dañe.</p></div><div><figure class="lamina-arte"><div class="lienzo"><img src="assets/arte/laminas/m05-triso.svg" alt="Lámina grabada en tres pasos: una esfera de combustible del tamaño de una bola de billar, una ampliación con los granitos que lleva por dentro y el corte de una partícula TRISO con su núcleo azul de uranio envuelto en capas." loading="lazy"></div><figcaption>De afuera hacia adentro: la esfera, las partículas que guarda y las capas que encierran cada granito de uranio.</figcaption></figure></div></div>
+    <div class="cifras" style="margin-top:var(--s4)"><div class="lamina"><img class="icono-bloque" src="assets/arte/iconos/grabado/termica.svg" alt=""><div class="dato">1.800<small> °C</small></div><p>aguantaron las partículas TRISO por más de 300 horas sin dañarse o casi sin daño.</p><p class="cifra-fuente">Departamento de Energía de EE. UU. (2019).</p></div><div class="lamina"><img class="icono-bloque" src="assets/arte/iconos/grabado/mina.svg" alt=""><div class="dato">3<small> veces</small></div><p>más abundante que el uranio es el torio en la corteza de la Tierra.</p><p class="cifra-fuente">Vlasov (s. f.), OIEA.</p></div></div>
+  </div>
+</section>
+<section class="seccion" id="juego-nuevos" data-tbit="Repase la lección 4: allí dice qué ya funciona y qué está en prueba.">
+  <div class="envoltura">
+    <p class="antetitulo">Juego</p>
+    <h2>¿Ya funciona o está en prueba?</h2>
+    
+    <div class="juego ej juego" data-tipo="desliza" data-id="m05-nuevos">
+      <div class="juego-cabeza"><h3>Separe lo que ya da electricidad de lo que se sigue probando</h3><span class="ej-dur"><img src="assets/arte/iconos/grabado/reloj.svg" alt="">Dura unos 3 minutos</span><span class="estrellas"></span></div>
+      <div class="ej-ficha">
+        <div class="ej-bloque ej-para"><h4>Para qué sirve</h4><p>Saber qué tecnologías nucleares nuevas ya están dando electricidad y cuáles todavía se están probando, para hablar del tema sin exagerar.</p></div>
+        <div class="ej-bloque ej-aprende"><h4>Qué va a aprender</h4><p>A ubicar seis tecnologías de la lección 4 en su estado real: en operación o en prueba.</p></div>
+        <div class="ej-bloque ej-pasos"><h4>Qué tiene que hacer</h4><ol><li>Lea la tecnología que aparece en la tarjeta.</li><li>Si cree que ya da electricidad en alguna parte del mundo, arrástrela a «Ya funciona». Si cree que todavía se prueba, a «En prueba».</li><li>Lea la explicación que aparece y siga con la próxima tarjeta.</li></ol></div>
+        <div class="ej-bloque ej-criterio"><h4>Criterio de evaluación</h4><p><span class="crit-n">Criterio 3</span> Distingue las tecnologías nucleares que ya operan de las que siguen en prueba.</p></div>
+        <div class="ej-bloque ej-ganar"><h4>Para ganar</h4><p>Acierte las seis tarjetas y gana la estrella dorada.</p></div>
+        <div class="ej-abrir-fila"><button type="button" class="boton ej-abrir">Empezar el ejercicio</button></div>
+      </div>
+      <div class="juego-cuerpo">
+        <script type="application/json">{"izq": "En prueba", "der": "Ya funciona", "cartas": [{"t": "Reactor de alta temperatura con esferas de combustible TRISO", "lado": "der", "por": "La central HTR-PM, en China, da electricidad desde diciembre de 2023."}, {"t": "Reactor de agua a presión con seguridad pasiva (AP1000)", "lado": "der", "por": "Ya opera en China y en Estados Unidos."}, {"t": "Reactor de sales fundidas con torio", "lado": "izq", "por": "China lo prueba como reactor experimental en el desierto de Gobi."}, {"t": "Reactor rápido refrigerado con sodio", "lado": "der", "por": "El BN-800, en Rusia, está conectado a la red desde 2015."}, {"t": "Electricidad comercial con combustible de torio", "lado": "izq", "por": "India lo desarrolla, pero aún no hay escala comercial."}, {"t": "Reactor rápido refrigerado con helio", "lado": "izq", "por": "Es uno de los seis diseños de generación IV y sigue en desarrollo."}], "final": "Ya sabe separar lo que funciona hoy de lo que viene.", "ayuda": "TRISO ya funciona; el torio sigue en prueba."}</script>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="seccion" id="juego" data-tbit="Repase la tabla de la lección 1.">
+  <div class="envoltura">
+    <p class="antetitulo">Juego del módulo</p>
+    <h2>Partes de la central</h2>
+    
+    <div class="juego ej juego" data-tipo="parejas" data-id="m05-partes">
+      <div class="juego-cabeza"><h3>Cada parte con su función</h3><span class="ej-dur"><img src="assets/arte/iconos/grabado/reloj.svg" alt="">Dura unos 4 minutos</span><span class="estrellas"></span></div>
+      <div class="ej-ficha">
+        <div class="ej-bloque ej-para"><h4>Para qué sirve</h4><p>Recordar para qué sirve cada parte de una central nuclear.</p></div>
+        <div class="ej-bloque ej-aprende"><h4>Qué va a aprender</h4><p>A relacionar seis partes de la central (barras de control, moderador, generador de vapor, turbina, torre de enfriamiento y contención) con lo que hace cada una.</p></div>
+        <div class="ej-bloque ej-pasos"><h4>Qué tiene que hacer</h4><ol><li>En el tablero hay doce cartas tapadas: seis tienen el nombre de una parte y seis, una función.</li><li>Toque dos cartas para voltearlas.</li><li>Si son pareja (la parte y su función), se quedan destapadas. Si no, se vuelven a tapar: recuerde dónde estaban.</li><li>Siga hasta destapar las seis parejas.</li></ol></div>
+        <div class="ej-bloque ej-criterio"><h4>Criterio de evaluación</h4><p><span class="crit-n">Criterio 2</span> Relaciona las partes de la central con su función.</p></div>
+        <div class="ej-bloque ej-ganar"><h4>Para ganar</h4><p>Junte las seis parejas en 12 intentos o menos y gana la estrella dorada.</p></div>
+        <div class="ej-abrir-fila"><button type="button" class="boton ej-abrir">Empezar el ejercicio</button></div>
+      </div>
+      <div class="juego-cuerpo">
+        <script type="application/json">{"parejas": [["Barras de control", "Frenan la reacción"], ["Moderador", "Frena los neutrones"], ["Generador de vapor", "Hierve el agua del segundo circuito"], ["Turbina", "Gira con el vapor"], ["Torre de enfriamiento", "Suelta vapor de agua"], ["Contención", "Encierra todo si algo falla"]], "holgura": 6, "final": "Ya puede recorrer una central de punta a punta.", "ayuda": "Voltee dos cartas: una parte y su función."}</script>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="seccion" data-tbit="Las buenas preguntas son la base de la confianza pública." id="su-turno">
+  <div class="envoltura"><div class="su-turno">
+    <p class="hj-rotulo">Su turno: si le pusieran una central cerca</p>
+    <div class="hj-tbit"><img src="assets/tbit/tbit-cabeza.svg" alt=""><div class="hj-globo"><span class="hj-quien">T-bit pregunta</span><label class="hj-dice" for="r-m05-vecino">Si anunciaran una central nuclear a 50 km de su casa, ¿qué le preguntaría a la empresa y al Gobierno? Escriba dos preguntas.</label></div></div>
+    <textarea id="r-m05-vecino" data-clave="m05-vecino" placeholder="¿Qué pasa si se va la luz en la planta? ¿Cómo nos van a avisar si hay un problema?"></textarea>
+    <p class="nota">Lo que escriba se guarda solo en este dispositivo. Nadie más lo lee.</p>
+  </div></div>
+</section>
+
+
+<section class="seccion" id="video-tecnico" data-tbit="Dele play: en unos dos minutos verá por dentro cómo una central produce electricidad y por qué es tan segura.">
+  <div class="envoltura">
+    <p class="antetitulo">Video técnico</p>
+    <h2>Cómo funciona una central nuclear, paso a paso</h2>
+    <div class="video con-video"><div class="v-marco">
+      <video class="pantalla-real" controls preload="metadata" playsinline poster="assets/video/m05-tecnico.jpg" src="assets/video/m05-tecnico.mp4">
+        <track kind="subtitles" srclang="es" label="Español" src="assets/video/m05-tecnico.vtt" default>
+      </video>
+      <button type="button" class="v-expandir"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Pantalla completa</button>
+    </div></div>
+  </div>
+</section>
+
+
+
+<section class="seccion cierre" id="cierre" data-tbit="¡Gran operador! Ahora sigamos al combustible: de dónde sale el uranio y qué pasa cuando se gasta.">
+  <div class="envoltura">
+    <p class="antetitulo" style="justify-content:center">Cierre del módulo 5</p>
+    <h2>Tres ideas para llevarse</h2>
+    <div class="rejilla tres" style="margin-top:var(--s4);text-align:left"><div class="lamina"><img class="ico" src="assets/arte/iconos/grabado/termica.svg" alt=""><p>Dos circuitos de agua. El que toca el combustible nunca llega a la turbina.</p></div><div class="lamina"><img class="ico" src="assets/arte/iconos/grabado/concreto.svg" alt=""><p>Defensa en profundidad. Capas de seguridad: si una falla, la otra aguanta.</p></div><div class="lamina"><img class="ico" src="assets/arte/iconos/grabado/reloj.svg" alt=""><p>Apagar no basta. Hay que seguir enfriando el calor residual.</p></div><div class="lamina"><img class="ico" src="assets/arte/iconos/grabado/balanza.svg" alt=""><p>Hoy es mucho más segura. Sistemas pasivos y combustible TRISO ya funcionan; el torio sigue en prueba.</p></div></div>
+    <div class="hj-marcador hj-cuenta"><span><img src="assets/arte/iconos/grabado/medalla.svg" alt="">Estrellas de este módulo <b data-estrellas-de="m05">0</b></span><span><img src="assets/arte/iconos/grabado/medalla.svg" alt="">Estrellas del curso <b data-total-estrellas>0</b></span></div>
+    <div class="referencias"><h3>Referencias</h3><ol><li>International Atomic Energy Agency. (1996). <i>Defence in depth in nuclear safety</i> (INSAG-10). OIEA.</li><li>Ritchie, H. (2020). <i>What are the safest and cleanest sources of energy?</i> Our World in Data. https://ourworldindata.org/safest-sources-of-energy</li><li>U.S. Department of Energy, Office of Nuclear Energy. (2019, 9 de julio). <i>TRISO particles: The most robust nuclear fuel on Earth</i>. https://www.energy.gov/ne/articles/triso-particles-most-robust-nuclear-fuel-earth</li><li>U.S. Energy Information Administration. (2026). <i>Nuclear explained: U.S. nuclear industry</i>. https://www.eia.gov/energyexplained/nuclear/us-nuclear-industry.php</li><li>Vlasov, A. (s. f.). Thorium's long-term potential in nuclear energy. <i>IAEA Bulletin</i>. https://www.iaea.org/bulletin/thoriums-long-term-potential-in-nuclear-energy</li><li>Westinghouse Electric Company. (s. f.). <i>AP1000 passive safety systems</i>. https://westinghousenuclear.com/energy-systems/ap1000-pwr/safety/passive-safety-systems</li><li>World Nuclear Association. (2025). <i>Generation IV nuclear reactors</i>. https://world-nuclear.org/information-library/nuclear-power-reactors/other/generation-iv-nuclear-reactors</li><li>World Nuclear Association. (2026). <i>Nuclear power in the world today</i>. https://world-nuclear.org/information-library/current-and-future-generation/nuclear-power-in-the-world-today</li><li>World Nuclear Association. (2026). <i>Nuclear power reactors</i>. https://world-nuclear.org/information-library/nuclear-fuel-cycle/nuclear-power-reactors/nuclear-power-reactors</li></ol></div>
+    <nav class="navegacion" aria-label="Módulos"><a class="boton claro" href="index.html#modulos">Ver el mapa del curso</a></nav>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="envoltura">
+    <img src="assets/marca/tvetlabs-comp.svg" alt="TvetLABS">
+    <span>Sensibilización en energía nuclear y sus aplicaciones · Módulo 5 · © TvetLABS</span>
+  </div>
+</footer>
+
+<script src="assets/js/curso.js"></script>
+<script src="assets/js/juegos.js"></script>
+<script src="assets/js/juegos2.js"></script>
+<script src="assets/js/juegos3.js"></script>
+<script src="assets/js/simulaciones.js"></script>
+<script src="assets/js/video.js"></script>
+<script src="assets/js/tocable.js"></script>
+<script src="assets/js/marca.js"></script>
+</body>
+</html>

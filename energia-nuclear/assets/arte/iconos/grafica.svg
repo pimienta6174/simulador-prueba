@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  
+  <g stroke="#202749" stroke-width="7.5" stroke-linejoin="round">
+    <rect x="42" y="170" width="32" height="44" rx="5" fill="#8EC9F0" />
+    <rect x="62" y="170" width="12" height="44" fill="#6AA8D9" stroke="none" />
+    <rect x="42" y="170" width="32" height="44" rx="5" fill="none" />
+  </g>
+
+
+  
+  <g stroke="#202749" stroke-width="7.5" stroke-linejoin="round">
+    <rect x="88" y="142" width="32" height="72" rx="5" fill="#4BB79D" />
+    <rect x="108" y="142" width="12" height="72" fill="#35967E" stroke="none" />
+    <rect x="88" y="142" width="32" height="72" rx="5" fill="none" />
+  </g>
+
+
+  
+  <g stroke="#202749" stroke-width="7.5" stroke-linejoin="round">
+    <rect x="134" y="114" width="32" height="100" rx="5" fill="#F4C34D" />
+    <rect x="154" y="114" width="12" height="100" fill="#DCA530" stroke="none" />
+    <rect x="134" y="114" width="32" height="100" rx="5" fill="none" />
+  </g>
+
+
+  
+  <g stroke="#202749" stroke-width="7.5" stroke-linejoin="round">
+    <rect x="180" y="84" width="32" height="130" rx="5" fill="#F2735A" />
+    <rect x="200" y="84" width="12" height="130" fill="#D65742" stroke="none" />
+    <rect x="180" y="84" width="32" height="130" rx="5" fill="none" />
+  </g>
+
+
+  
+  <line x1="28" y1="214" x2="228" y2="214" stroke="#202749" stroke-width="8" stroke-linecap="round" />
+
+
+  
+  <g stroke="#202749" stroke-linejoin="round" stroke-linecap="round">
+    
+    <polyline points="46,142 96,104 128,118 192,48" fill="none" stroke-width="22" />
+    
+    <polyline points="46,142 96,104 128,118 192,48" fill="none" stroke="#F4C34D" stroke-width="9" />
+    
+    <polygon points="172,42 212,32 204,72" fill="#F4C34D" stroke-width="7" />
+  </g>
+</svg>

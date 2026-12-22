@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  
+  <g stroke="#202749" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M40 202
+             C62 178, 94 170, 128 170
+             C162 170, 194 178, 216 202
+             C202 214, 54 214, 40 202 Z" fill="#C98E59" />
+    
+    <path d="M48 200 C88 208, 168 208, 208 200 C196 212, 60 212, 48 200 Z" fill="#9E6A3E" stroke="none" />
+    
+    <circle cx="78" cy="198" r="3" fill="#202749" stroke="none" />
+    <circle cx="176" cy="195" r="3.5" fill="#202749" stroke="none" />
+    <circle cx="156" cy="202" r="2.5" fill="#202749" stroke="none" />
+  </g>
+
+
+  
+  <path d="M128 176 C128 148, 126 122, 130 98" fill="none" stroke="#202749" stroke-width="18" stroke-linecap="round" />
+  <path d="M128 176 C128 148, 126 122, 130 98" fill="none" stroke="#4BB79D" stroke-width="6" stroke-linecap="round" />
+
+
+  
+  <g stroke="#202749" stroke-width="7.5" stroke-linejoin="round">
+    <path d="M128 106
+             C98 112, 64 96, 54 64
+             C88 58, 122 76, 128 106 Z" fill="#4BB79D" />
+    
+    <path d="M68 68 C88 66, 108 74, 118 90" fill="none" stroke="#85DFC7" stroke-width="5" stroke-linecap="round" />
+    
+    <path d="M124 102 C102 92, 82 80, 68 70" fill="none" stroke="#202749" stroke-width="4" stroke-linecap="round" />
+  </g>
+
+
+  
+  <g stroke="#202749" stroke-width="7.5" stroke-linejoin="round">
+    <path d="M130 98
+             C134 62, 166 42, 206 48
+             C198 84, 168 106, 130 98 Z" fill="#4BB79D" />
+    
+    <path d="M136 96 C166 96, 188 80, 198 54 C202 82, 174 102, 136 96 Z" fill="#35967E" stroke="none" />
+    
+    <path d="M144 74 C158 58, 178 52, 192 53" fill="none" stroke="#85DFC7" stroke-width="5" stroke-linecap="round" />
+    
+    <path d="M136 92 C154 78, 174 66, 192 58" fill="none" stroke="#202749" stroke-width="4" stroke-linecap="round" />
+  </g>
+
+
+  
+  <g stroke="#202749" stroke-width="7" stroke-linejoin="round">
+    <path d="M124 188 C108 188, 92 176, 94 162 C96 150, 114 148, 126 164 Z" fill="#F4C34D" />
+    <path d="M132 188 C148 188, 162 178, 160 166 C158 156, 144 152, 130 168 Z" fill="#DCA530" />
+  </g>
+</svg>

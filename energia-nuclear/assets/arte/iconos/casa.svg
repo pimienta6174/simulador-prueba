@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <clipPath id="roofClip">
+      <path d="M24 128 L52 72 L204 72 L232 128 Z" />
+    </clipPath>
+    <clipPath id="wallClip">
+      <rect x="46" y="124" width="164" height="90" />
+    </clipPath>
+  </defs>
+
+  
+  <path d="M24 214 C24 196, 40 190, 50 198 C56 188, 70 192, 70 214 Z" fill="#4BB79D" stroke="#202749" stroke-width="7" stroke-linejoin="round" />
+  <path d="M186 214 C186 192, 200 188, 206 198 C216 190, 232 196, 232 214 Z" fill="#4BB79D" stroke="#202749" stroke-width="7" stroke-linejoin="round" />
+
+  
+  <rect x="172" y="48" width="24" height="36" rx="4" fill="#FAF0DC" stroke="#202749" stroke-width="7" stroke-linejoin="round" />
+  <rect x="167" y="44" width="34" height="10" rx="4" fill="#F2735A" stroke="#202749" stroke-width="7" stroke-linejoin="round" />
+
+  
+  <rect x="46" y="124" width="164" height="90" fill="#FAF0DC" />
+  <g clip-path="url(#wallClip)">
+    
+    <rect x="46" y="124" width="164" height="18" fill="#E4D2B4" />
+    
+    <rect x="190" y="124" width="20" height="90" fill="#EBDAC0" />
+  </g>
+  <rect x="46" y="124" width="164" height="90" fill="none" stroke="#202749" stroke-width="8" stroke-linejoin="round" />
+
+  
+  <rect x="46" y="200" width="164" height="14" fill="#4BB79D" stroke="#202749" stroke-width="7" stroke-linejoin="round" />
+
+  
+  <path d="M24 128 L52 72 L204 72 L232 128 Z" fill="#F2735A" />
+  <g clip-path="url(#roofClip)">
+    
+    <rect x="24" y="72" width="208" height="14" fill="#F89A85" />
+    
+    <rect x="24" y="112" width="208" height="18" fill="#D45742" />
+    
+    <g stroke="#202749" stroke-width="4" stroke-linecap="round">
+      <line x1="36" y1="92" x2="220" y2="92" />
+      <line x1="28" y1="110" x2="228" y2="110" />
+      <line x1="72" y1="72" x2="54" y2="128" />
+      <line x1="100" y1="72" x2="88" y2="128" />
+      <line x1="128" y1="72" x2="128" y2="128" />
+      <line x1="156" y1="72" x2="168" y2="128" />
+      <line x1="184" y1="72" x2="202" y2="128" />
+    </g>
+  </g>
+  <path d="M24 128 L52 72 L204 72 L232 128 Z" fill="none" stroke="#202749" stroke-width="8" stroke-linejoin="round" />
+
+  
+  <rect x="74" y="148" width="42" height="66" rx="4" fill="#C98E59" stroke="#202749" stroke-width="7" stroke-linejoin="round" />
+  <rect x="81" y="156" width="28" height="22" rx="2" fill="#E3AD78" />
+  <circle cx="106" cy="184" r="4" fill="#F4C34D" stroke="#202749" stroke-width="3" />
+
+  
+  <rect x="68" y="206" width="54" height="10" rx="3" fill="#CBD7E3" stroke="#202749" stroke-width="5" />
+
+  
+  <g>
+    <rect x="138" y="148" width="46" height="40" rx="5" fill="#8EC9F0" stroke="#202749" stroke-width="7" stroke-linejoin="round" />
+    
+    <polygon points="142,174 166,152 175,152 142,182" fill="#E3F4FC" />
+    
+    <line x1="161" y1="148" x2="161" y2="188" stroke="#202749" stroke-width="5" />
+    <line x1="138" y1="168" x2="184" y2="168" stroke="#202749" stroke-width="5" />
+    
+    <rect x="133" y="186" width="56" height="8" rx="3" fill="#CBD7E3" stroke="#202749" stroke-width="5" />
+  </g>
+
+  
+  <line x1="18" y1="214" x2="238" y2="214" stroke="#202749" stroke-width="8" stroke-linecap="round" />
+</svg>

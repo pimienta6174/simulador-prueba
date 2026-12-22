@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <clipPath id="lensClip">
+      <circle cx="106" cy="106" r="58" />
+    </clipPath>
+  </defs>
+
+
+  
+  <g transform="rotate(45 106 106)" stroke="#202749" stroke-width="8" stroke-linejoin="round">
+    
+    <rect x="172" y="94" width="22" height="24" rx="4" fill="#9CB0C4" />
+    
+    <rect x="192" y="88" width="76" height="36" rx="14" fill="#C98E59" />
+    
+    <path d="M196 108 L264 108 L264 120 C264 122, 260 124, 254 124 L202 124 C198 124, 196 122, 196 120 Z" fill="#A56C3D" stroke="none" />
+    <rect x="192" y="88" width="76" height="36" rx="14" fill="none" />
+  </g>
+
+
+  
+  <circle cx="106" cy="106" r="72" fill="#9CB0C4" stroke="#202749" stroke-width="8" />
+  
+  <path d="M52 78 C64 52, 92 40, 120 44" fill="none" stroke="#DCE8F2" stroke-width="6" stroke-linecap="round" />
+
+
+  
+  <circle cx="106" cy="106" r="58" fill="#BFE2F5" />
+  <g clip-path="url(#lensClip)">
+    
+    <path d="M40 126 L128 38 L156 54 L56 154 Z" fill="#E9F7FC" />
+    <path d="M68 164 L166 66 L176 78 L80 174 Z" fill="#E9F7FC" opacity="0.65" />
+    
+    <path d="M158 92 C164 134, 134 166, 90 160 L170 170 Z" fill="#8EC9F0" />
+  </g>
+
+
+  
+  <circle cx="106" cy="106" r="58" fill="none" stroke="#202749" stroke-width="7" />
+</svg>

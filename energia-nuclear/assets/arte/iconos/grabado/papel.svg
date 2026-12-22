@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+  <defs>
+    <style>
+      .s3{stroke:#3B2A1A;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;fill:none}
+      .s2{stroke:#3B2A1A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+      .s1{stroke:#3B2A1A;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;fill:none}
+      .o3{fill:#C9A86A;fill-opacity:0.35}
+      .o5{fill:#C9A86A;fill-opacity:0.48}
+      .g3{fill:#8A9A72;fill-opacity:0.35}
+      .g5{fill:#8A9A72;fill-opacity:0.48}
+      .k2{fill:#3B2A1A;fill-opacity:0.22}
+      .k4{fill:#3B2A1A;fill-opacity:0.45}
+      .k7{fill:#3B2A1A;fill-opacity:0.74}
+      .b4{fill:#1C8FD8;fill-opacity:0.42}
+      .b7{fill:#1C8FD8;fill-opacity:0.72}
+      .bs{stroke:#1C8FD8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+      .bs1{stroke:#1C8FD8;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;fill:none}
+    </style>
+    <pattern id="h40" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+      <path d="M-1 3H7" stroke="#3B2A1A" stroke-width="1" />
+    </pattern>
+    <pattern id="hm40" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)">
+      <path d="M-1 3H7" stroke="#3B2A1A" stroke-width="1" />
+    </pattern>
+    <pattern id="hx" width="12" height="10" patternUnits="userSpaceOnUse">
+      <path d="M-6 -5L18 15M18 -5L-6 15" stroke="#3B2A1A" stroke-width="1" fill="none" />
+    </pattern>
+    <pattern id="hxd" width="6" height="5" patternUnits="userSpaceOnUse">
+      <path d="M-6 -5L12 10M12 -5L-6 10" stroke="#3B2A1A" stroke-width="1" fill="none" />
+    </pattern>
+    <pattern id="hh" width="8" height="5" patternUnits="userSpaceOnUse">
+      <path d="M-1 2H9" stroke="#3B2A1A" stroke-width="1" />
+    </pattern>
+    <pattern id="hv" width="5" height="8" patternUnits="userSpaceOnUse">
+      <path d="M2 -1V9" stroke="#3B2A1A" stroke-width="1" />
+    </pattern>
+  </defs>
+<g transform="translate(0,0)">
+    <path d="M66 42C126 48 186 54 246 62C242 104 238 144 234 184C206 204 178 228 154 256C116 250 80 242 46 234C52 170 60 106 66 42Z" class="o3" />
+    <path d="M66 42C126 48 186 54 246 62C242 104 238 144 234 184C206 204 178 228 154 256C116 250 80 242 46 234C52 170 60 106 66 42Z" fill="url(#hh)" />
+    <path d="M66 42L84 44C76 108 68 172 62 237L46 234C52 170 60 106 66 42Z" fill="url(#h40)" />
+    <path d="M174 166C152 176 142 212 154 256C166 226 170 194 174 166Z" class="g3" />
+    <path d="M174 166C152 176 142 212 154 256C166 226 170 194 174 166Z" fill="url(#hx)" />
+    <path d="M234 184C216 170 194 164 174 166C170 194 166 226 154 256C178 228 206 204 234 184Z" class="o5" />
+    <path d="M234 184C216 170 194 164 174 166C170 194 166 226 154 256C178 228 206 204 234 184Z" fill="url(#hm40)" />
+    <path d="M234 184C214 186 192 204 154 256C178 228 206 204 234 184Z" fill="url(#hxd)" />
+    <path d="M84 74C132 78 180 84 226 90M80 106C128 110 176 116 222 122M76 138C124 142 172 148 218 154M72 170C106 174 138 178 162 182M68 202C96 206 122 210 144 214" class="s1" />
+    <path d="M178 176C192 176 206 180 220 188M172 194C186 194 198 198 208 204M166 214C176 214 186 216 194 220" class="s1" />
+    <path d="M174 166C152 176 142 212 154 256" class="s1" />
+    <path d="M234 184C216 170 194 164 174 166C170 194 166 226 154 256" class="s2" />
+    <path d="M66 42C126 48 186 54 246 62C242 104 238 144 234 184C206 204 178 228 154 256C116 250 80 242 46 234C52 170 60 106 66 42Z" class="s3" />
+  </g>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+<defs>
+<style>
+.s3,.s2,.s1{fill:none;stroke:#3B2A1A;stroke-linecap:round;stroke-linejoin:round}
+.s3{stroke-width:3}
+.s2{stroke-width:2}
+.s1{stroke-width:1}
+.ink{fill:#3B2A1A}
+.wo{fill:#C9A86A;fill-opacity:0.35}
+.wo2{fill:#C9A86A;fill-opacity:0.48}
+.wg{fill:#8A9A72;fill-opacity:0.35}
+.wg2{fill:#8A9A72;fill-opacity:0.48}
+.wb{fill:#1C8FD8;fill-opacity:0.38}
+</style>
+<pattern id="p40" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+<path d="M-1 3H7" class="s1" />
+</pattern>
+<pattern id="pm40" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)">
+<path d="M-1 3H7" class="s1" />
+</pattern>
+<pattern id="px" width="12" height="10" patternUnits="userSpaceOnUse">
+<path d="M-12-10L24 20M0-10L24 10M-12 0L12 20M-12 20L24-10M-12 10L12-10M0 20L24 0" class="s1" />
+</pattern>
+<pattern id="pxd" width="6" height="5" patternUnits="userSpaceOnUse">
+<path d="M-6-5L12 10M0-5L12 5M-6 0L6 10M-6 10L12-5M-6 5L6-5M0 10L12 0" class="s1" />
+</pattern>
+<pattern id="ph" width="8" height="5" patternUnits="userSpaceOnUse">
+<path d="M-1 2H9" class="s1" />
+</pattern>
+<pattern id="pv" width="5" height="8" patternUnits="userSpaceOnUse">
+<path d="M2-1V9" class="s1" />
+</pattern>
+<radialGradient id="cb1" cx="150" cy="154" r="96" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#1C8FD8" stop-opacity="0.82" />
+<stop offset="55%" stop-color="#1C8FD8" stop-opacity="0.46" />
+<stop offset="100%" stop-color="#1C8FD8" stop-opacity="0.24" />
+</radialGradient>
+<radialGradient id="cb2" cx="150" cy="158" r="64" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#1C8FD8" stop-opacity="0.72" />
+<stop offset="60%" stop-color="#1C8FD8" stop-opacity="0.28" />
+<stop offset="100%" stop-color="#1C8FD8" stop-opacity="0" />
+</radialGradient>
+</defs>
+<g transform="translate(0,0)">
+<path d="M40 224L150 200L260 224L150 250Z" class="wo" />
+<path d="M40 224L150 200L260 224L150 250Z" fill="url(#p40)" />
+<path d="M40 224L150 250V258L40 232Z" class="wo2" />
+<path d="M40 224L150 250V258L40 232Z" fill="url(#pv)" />
+<path d="M150 250L260 224V232L150 258Z" class="wo2" />
+<path d="M150 250L260 224V232L150 258Z" fill="url(#pxd)" />
+<path d="M82 72V218C82 230 112 240 150 240C188 240 218 230 218 218V72C218 84 188 94 150 94C112 94 82 84 82 72Z" class="wo2" />
+<path d="M82 72V218C82 224 90 229 102 233V87C90 83 82 78 82 72Z" fill="url(#pv)" />
+<path d="M138 94V240C142 240 146 240 150 240C166 240 180 238 192 235V89C180 92 166 94 150 94C146 94 142 94 138 94Z" fill="url(#p40)" />
+<path d="M168 93V239C188 237 204 232 212 226V80C204 86 188 91 168 93Z" fill="url(#px)" />
+<path d="M196 88V234C210 230 218 224 218 218V72C218 78 210 84 196 88Z" fill="url(#pxd)" />
+<ellipse cx="150" cy="72" rx="68" ry="20" class="wo" />
+<ellipse cx="150" cy="72" rx="68" ry="20" fill="url(#pm40)" />
+<path d="M98 66V72C98 81 121 88 150 88C179 88 202 81 202 72V66Z" class="wg2" />
+<path d="M98 66V72C98 81 121 88 150 88C179 88 202 81 202 72V66Z" fill="url(#px)" />
+<ellipse cx="150" cy="66" rx="52" ry="15" class="wg2" />
+<ellipse cx="150" cy="66" rx="52" ry="15" fill="url(#ph)" />
+<path d="M134 58V64C134 67 141 69 150 69C159 69 166 67 166 64V58Z" class="wg2" />
+<path d="M134 58V64C134 67 141 69 150 69C159 69 166 67 166 64V58Z" fill="url(#pxd)" />
+<ellipse cx="150" cy="58" rx="16" ry="5" class="wg" />
+<path d="M100 92L116 96V104L100 100ZM184 96L200 92V100L184 104ZM100 218L116 222V232L100 228ZM184 222L200 218V228L184 232Z" class="ink" />
+<path d="M76 102H82V116H76ZM218 102H224V116H218Z" class="wg2" />
+<path d="M76 102H82V116H76ZM218 102H224V116H218Z" fill="url(#px)" />
+<path d="M110 88V234M118 90V236M112 114H112M124 108H124M130 126H130M116 142H116M128 156H128M114 174H114M126 188H126M120 206H120M132 198H132" class="s1" />
+<path d="M106 66H106M114 61H114M128 57H128M150 55H150M172 57H172M186 61H186M194 66H194M186 71H186M172 75H172M150 77H150M128 75H128M114 71H114M98 66V72C98 81 121 88 150 88C179 88 202 81 202 72V66M134 58V64C134 67 141 69 150 69C159 69 166 67 166 64V58M76 102H82V116H76ZM218 102H224V116H218ZM40 224L150 250L260 224M150 250V258" class="s2" />
+<ellipse cx="150" cy="58" rx="16" ry="5" class="s2" />
+<ellipse cx="150" cy="66" rx="52" ry="15" class="s2" />
+<path d="M202 62C212 65 218 68 218 72C218 84 188 94 150 94C112 94 82 84 82 72C82 68 88 65 98 62M82 72V218C82 230 112 240 150 240C188 240 218 230 218 218V72M82 215L40 224V232L150 258L260 232V224L218 215" class="s3" />
+</g>
+</svg>

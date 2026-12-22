@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+<defs>
+<style>
+.s3,.s2,.s1{fill:none;stroke:#3B2A1A;stroke-linecap:round;stroke-linejoin:round}
+.s3{stroke-width:3}
+.s2{stroke-width:2}
+.s1{stroke-width:1}
+.ink{fill:#3B2A1A}
+.wo{fill:#C9A86A;fill-opacity:0.35}
+.wo2{fill:#C9A86A;fill-opacity:0.48}
+.wg{fill:#8A9A72;fill-opacity:0.35}
+.wg2{fill:#8A9A72;fill-opacity:0.48}
+.wb{fill:#1C8FD8;fill-opacity:0.38}
+</style>
+<pattern id="p40" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+<path d="M-1 3H7" class="s1" />
+</pattern>
+<pattern id="pm40" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)">
+<path d="M-1 3H7" class="s1" />
+</pattern>
+<pattern id="px" width="12" height="10" patternUnits="userSpaceOnUse">
+<path d="M-12-10L24 20M0-10L24 10M-12 0L12 20M-12 20L24-10M-12 10L12-10M0 20L24 0" class="s1" />
+</pattern>
+<pattern id="pxd" width="6" height="5" patternUnits="userSpaceOnUse">
+<path d="M-6-5L12 10M0-5L12 5M-6 0L6 10M-6 10L12-5M-6 5L6-5M0 10L12 0" class="s1" />
+</pattern>
+<pattern id="ph" width="8" height="5" patternUnits="userSpaceOnUse">
+<path d="M-1 2H9" class="s1" />
+</pattern>
+<pattern id="pv" width="5" height="8" patternUnits="userSpaceOnUse">
+<path d="M2-1V9" class="s1" />
+</pattern>
+<radialGradient id="cb1" cx="150" cy="154" r="96" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#1C8FD8" stop-opacity="0.82" />
+<stop offset="55%" stop-color="#1C8FD8" stop-opacity="0.46" />
+<stop offset="100%" stop-color="#1C8FD8" stop-opacity="0.24" />
+</radialGradient>
+<radialGradient id="cb2" cx="150" cy="158" r="64" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#1C8FD8" stop-opacity="0.72" />
+<stop offset="60%" stop-color="#1C8FD8" stop-opacity="0.28" />
+<stop offset="100%" stop-color="#1C8FD8" stop-opacity="0" />
+</radialGradient>
+</defs>
+<g transform="translate(0,0)">
+<path d="M74 82V232C74 246 108 258 150 258C192 258 226 246 226 232V82C226 96 192 108 150 108C108 108 74 96 74 82Z" class="wg" />
+<path d="M74 82V232C74 238 82 244 96 248V98C82 94 74 88 74 82Z" fill="url(#pv)" />
+<path d="M124 106V256C132 257 141 258 150 258C164 258 176 256 186 254V104C176 106 164 108 150 108C141 108 132 107 124 106Z" fill="url(#pv)" />
+<path d="M156 108V258C182 257 204 251 216 243V93C204 101 182 107 156 108Z" fill="url(#px)" />
+<path d="M196 102V252C214 247 226 240 226 232V82C226 90 214 97 196 102Z" fill="url(#pxd)" />
+<path d="M74 88C74 102 108 114 150 114C192 114 226 102 226 88V94C226 108 192 120 150 120C108 120 74 108 74 94ZM74 136C74 150 108 162 150 162C192 162 226 150 226 136V142C226 156 192 168 150 168C108 168 74 156 74 142ZM74 186C74 200 108 212 150 212C192 212 226 200 226 186V192C226 206 192 218 150 218C108 218 74 206 74 192Z" fill="url(#px)" />
+<ellipse cx="150" cy="82" rx="76" ry="26" class="wg2" />
+<ellipse cx="150" cy="82" rx="72" ry="23" fill="url(#pxd)" />
+<path d="M80 86C94 68 122 44 150 44C178 44 206 68 220 86C208 98 182 105 150 105C118 105 92 98 80 86Z" class="wo2" />
+<path d="M146 44C174 45 204 68 220 86C208 98 182 105 150 105C140 105 130 104 122 103C136 90 148 68 146 44Z" fill="url(#p40)" />
+<path d="M168 52C188 60 208 74 220 86C208 98 184 104 156 105C168 92 174 72 168 52Z" fill="url(#px)" />
+<path d="M104 82V248M112 84V250M116 74C128 66 140 54 150 44M150 44C160 58 172 72 188 86M110 88C124 82 138 80 156 84M130 68H130M138 60H138M146 54H146M122 78H122M114 84H114M136 76H136M148 70H148M158 62H158M164 74H164M142 90H142M126 94H126M158 92H158M174 84H174M184 90H184M102 88H102" class="s1" />
+<path d="M72 132C72 147 107 159 150 159C193 159 228 147 228 132M72 136C72 151 107 163 150 163C193 163 228 151 228 136M72 182C72 197 107 209 150 209C193 209 228 197 228 182M72 186C72 201 107 213 150 213C193 213 228 201 228 186M80 86C94 68 122 44 150 44C178 44 206 68 220 86" class="s2" />
+<ellipse cx="150" cy="82" rx="78" ry="27" class="s3" />
+<ellipse cx="150" cy="82" rx="72" ry="23" class="s2" />
+<path d="M74 85V130C71 132 71 136 74 138V180C71 182 71 186 74 188V232C74 246 108 258 150 258C192 258 226 246 226 232V188C229 186 229 182 226 180V138C229 136 229 132 226 130V85" class="s3" />
+</g>
+</svg>

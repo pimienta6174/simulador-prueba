@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" fill="none">
+  <defs>
+    <pattern id="h1" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <path d="M0 1h6M0 4h6" stroke="#3B2A1A" stroke-width="0.6" stroke-opacity="0.55" />
+    </pattern>
+    <pattern id="h2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <path d="M0 1h5M0 3.5h5" stroke="#3B2A1A" stroke-width="0.7" stroke-opacity="0.65" />
+    </pattern>
+    <pattern id="h3" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 3h6M3 0v6M0 0l6 6" stroke="#3B2A1A" stroke-width="0.6" stroke-opacity="0.6" />
+    </pattern>
+    <pattern id="h4" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 1h4M0 3h4M1 0v4M3 0v4" stroke="#3B2A1A" stroke-width="0.75" stroke-opacity="0.8" />
+    </pattern>
+  </defs>
+<g transform="translate(0,0)">
+    
+    <path d="M40 162l196-78 14 10-196 78-14-10z" fill="url(#h1)" fill-opacity="0.6" />
+    <ellipse cx="142" cy="214" rx="18" ry="6" fill="url(#h2)" />
+    <ellipse cx="182" cy="226" rx="18" ry="6" fill="url(#h2)" />
+    <ellipse cx="216" cy="202" rx="18" ry="6" fill="url(#h2)" />
+
+
+    
+    
+    <g transform="translate(66,156) rotate(-22)">
+      
+      <path d="M0 -15h186c5 0 9 7 9 15s-4 15-9 15H0V-15z" fill="#EFE6D2" fill-opacity="0.82" />
+      <path d="M0 -15h186c5 0 9 7 9 15s-4 15-9 15H0V-15z" fill="url(#h1)" />
+      
+      <path d="M0 3h193c-1 7-4 12-7 12H0V3z" fill="url(#h2)" />
+      <path d="M4 -10h182M8 -7h176" stroke="#3B2A1A" stroke-width="0.6" stroke-opacity="0.45" />
+      <path d="M4 8h184M2 11h184M6 13h180" stroke="#3B2A1A" stroke-width="0.8" stroke-opacity="0.75" />
+      
+      <path d="M186 -15c-4 3-5 27 0 30" stroke="#3B2A1A" stroke-width="1" stroke-dasharray="2 2" />
+      <path d="M0 -15h186c5 0 9 7 9 15s-4 15-9 15H0" stroke="#3B2A1A" stroke-width="1.7" />
+
+
+      
+      <ellipse cx="0" cy="0" rx="8" ry="15" fill="#EFE6D2" stroke="#3B2A1A" stroke-width="1.7" />
+      <ellipse cx="0" cy="0" rx="6.5" ry="13" fill="#3B2A1A" fill-opacity="0.65" stroke="#3B2A1A" stroke-width="1.2" />
+
+
+      
+      
+      <path d="M2 -13h-18v26H2c4 0 6.5-5.8 6.5-13S6 -13 2 -13z" fill="#3B2A1A" fill-opacity="0.72" />
+      <path d="M2 -13h-18v26H2c4 0 6.5-5.8 6.5-13S6 -13 2 -13z" fill="url(#h4)" />
+      <path d="M2 -13h-18M-16 13H2" stroke="#3B2A1A" stroke-width="1.6" />
+      
+      <path d="M0 -15a8 15 0 0 1 0 30" stroke="#3B2A1A" stroke-width="1.6" />
+      <path d="M0 -13a6.5 13 0 0 1 0 26" stroke="#EFE6D2" stroke-width="0.8" stroke-opacity="0.6" />
+      
+      <ellipse cx="-16" cy="0" rx="6.5" ry="13" fill="#3B2A1A" fill-opacity="0.58" />
+      <ellipse cx="-16" cy="0" rx="6.5" ry="13" fill="url(#h3)" />
+      <ellipse cx="-16" cy="0" rx="6.5" ry="13" stroke="#3B2A1A" stroke-width="1.6" />
+      <ellipse cx="-16" cy="0" rx="4" ry="8.5" stroke="#EFE6D2" stroke-width="0.6" stroke-opacity="0.45" />
+    </g>
+
+
+    
+    
+    <g transform="translate(203,173)">
+      <path d="M0 6v23c0 3.5 5.8 6.5 13 6.5s13-3 13-6.5V6H0z" fill="#3B2A1A" fill-opacity="0.74" />
+      <path d="M0 6v23c0 3.5 5.8 6.5 13 6.5s13-3 13-6.5V6H0z" fill="url(#h4)" />
+      <path d="M0 6v23c0 3.5 5.8 6.5 13 6.5s13-3 13-6.5V6" stroke="#3B2A1A" stroke-width="1.7" />
+      
+      <path d="M5 11v21M8 12v21" stroke="#EFE6D2" stroke-width="0.7" stroke-opacity="0.45" />
+      <path d="M18 12v21M21 11v21M23 10v20" stroke="#3B2A1A" stroke-width="0.9" />
+      
+      <ellipse cx="13" cy="6" rx="13" ry="6" fill="#3B2A1A" fill-opacity="0.56" />
+      <ellipse cx="13" cy="6" rx="13" ry="6" fill="url(#h3)" />
+      <ellipse cx="13" cy="6" rx="13" ry="6" stroke="#3B2A1A" stroke-width="1.6" />
+      <ellipse cx="13" cy="6" rx="8.5" ry="3.8" stroke="#EFE6D2" stroke-width="0.6" stroke-opacity="0.45" />
+    </g>
+
+
+    
+    <g transform="translate(128,182)">
+      <path d="M0 6v23c0 3.5 5.8 6.5 13 6.5s13-3 13-6.5V6H0z" fill="#3B2A1A" fill-opacity="0.76" />
+      <path d="M0 6v23c0 3.5 5.8 6.5 13 6.5s13-3 13-6.5V6H0z" fill="url(#h4)" />
+      <path d="M0 6v23c0 3.5 5.8 6.5 13 6.5s13-3 13-6.5V6" stroke="#3B2A1A" stroke-width="1.7" />
+      <path d="M5 11v21M8 12v21" stroke="#EFE6D2" stroke-width="0.7" stroke-opacity="0.45" />
+      <path d="M18 12v21M21 11v21M23 10v20" stroke="#3B2A1A" stroke-width="0.9" />
+      <ellipse cx="13" cy="6" rx="13" ry="6" fill="#3B2A1A" fill-opacity="0.56" />
+      <ellipse cx="13" cy="6" rx="13" ry="6" fill="url(#h3)" />
+      <ellipse cx="13" cy="6" rx="13" ry="6" stroke="#3B2A1A" stroke-width="1.6" />
+      <ellipse cx="13" cy="6" rx="8.5" ry="3.8" stroke="#EFE6D2" stroke-width="0.6" stroke-opacity="0.45" />
+    </g>
+
+
+    
+    <g transform="translate(172,213) rotate(14)">
+      <path d="M0 -13h24c3.5 0 6.5 5.8 6.5 13S27.5 13 24 13H0V-13z" fill="#3B2A1A" fill-opacity="0.78" />
+      <path d="M0 -13h24c3.5 0 6.5 5.8 6.5 13S27.5 13 24 13H0V-13z" fill="url(#h4)" />
+      <path d="M0 -13h24c3.5 0 6.5 5.8 6.5 13S27.5 13 24 13H0" stroke="#3B2A1A" stroke-width="1.7" />
+      <path d="M5 -8h20M6 -5h20" stroke="#EFE6D2" stroke-width="0.7" stroke-opacity="0.45" />
+      <path d="M5 6h20M4 9h20" stroke="#3B2A1A" stroke-width="0.9" />
+      <ellipse cx="0" cy="0" rx="6" ry="13" fill="#3B2A1A" fill-opacity="0.6" />
+      <ellipse cx="0" cy="0" rx="6" ry="13" fill="url(#h3)" />
+      <ellipse cx="0" cy="0" rx="6" ry="13" stroke="#3B2A1A" stroke-width="1.6" />
+      <ellipse cx="0" cy="0" rx="3.8" ry="8.5" stroke="#EFE6D2" stroke-width="0.6" stroke-opacity="0.45" />
+    </g>
+  </g>
+</svg>

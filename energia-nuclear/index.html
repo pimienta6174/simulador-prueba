@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sensibilización en energía nuclear y sus aplicaciones · Mapa del curso · TvetLABS</title>
+<meta name="claude:search" content="Curso web interactivo de sensibilización en energía nuclear con ocho módulos. La persona aprende jugando con simulaciones: reacción en cadena, dosímetro, sala de control de un reactor y matriz eléctrica de 2040. Lámina tipo atlas científico en azul y verdes de páramo, tipografía editorial.">
+<meta name="description" content="Curso de sensibilización en energía nuclear de TvetLABS: ocho módulos con simulaciones para entender la energía nuclear, la radiación y la matriz eléctrica de Colombia.">
+<meta name="theme-color" content="#F6F4EC">
+<link rel="icon" href="assets/marca/tvetlabs-min.svg">
+<link rel="stylesheet" href="assets/css/curso.css">
+<link rel="stylesheet" href="assets/css/nuclear.css">
+<link rel="stylesheet" href="assets/css/atlas.css">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<script src="assets/js/aviso.js"></script>
+<style>
+.mapa-mod.bloqueado { cursor: default; position: relative; background: var(--papel-2, #F8EEDB); }
+.mapa-mod.bloqueado .ico { filter: grayscale(1); opacity: .55; }
+.mapa-mod.bloqueado .mapa-ra { opacity: .7; }
+.mapa-mod .candado { color: var(--tinta); background: #fff; border: 1px solid var(--tinta); border-radius: 2px; padding: 3px 8px; }
+.mapa-mod.bloqueado:hover { transform: none; box-shadow: none; }
+.mapa-mod.bloqueado .mapa-pie > span { white-space: nowrap; }
+.mapa-mod .candado { display: inline-flex; margin-left: 10px; white-space: nowrap; align-items: center; gap: 6px; font-weight: 700; font-size: 13px; letter-spacing: .04em; }
+.mapa-mod .candado svg { width: 14px; height: 14px; }
+.mapa-mod.abierto .mapa-num::after { content: "Abierto en esta muestra"; display: table; margin-top: 6px; white-space: nowrap; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: none; background: var(--tinta); color: #fff; border-radius: 99px; padding: 2px 9px; }
+</style>
+</head>
+<body data-modulo="indice" class="atlas">
+<header class="barra">
+  <div class="envoltura">
+    <a href="index.html" aria-label="Mapa del curso"><img class="logo" src="assets/marca/tvetlabs-ppal.svg" alt="TvetLABS"></a>
+    <div class="titulo-curso">Sensibilización en energía nuclear y sus aplicaciones<small>Mapa del curso</small></div>
+    <div class="estrellas-barra" title="Estrellas del curso"><svg class="estrella oro" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg><span data-total-estrellas>0</span></div>
+  </div>
+  <div class="progreso-lectura"></div>
+</header>
+<main>
+<style>
+.mapa{display:grid;gap:13px;grid-template-columns:1fr}@media(min-width:620px){.mapa{grid-template-columns:1fr 1fr}}@media(min-width:1000px){.mapa{grid-template-columns:repeat(4,1fr)}}
+.mapa-mod{display:flex;flex-direction:column;gap:8px;border:2.5px solid var(--tinta);border-radius:21px;background:#fff;padding:21px;color:var(--tinta);text-decoration:none;box-shadow:5px 5px 0 var(--tinta);transition:transform .15s}
+.mapa-mod:hover,.mapa-mod:focus-visible{transform:translate(-2px,-2px)}.mapa-mod .ico{width:55px;height:55px}.mapa-num{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--cherenkov)}
+.mapa-t{font:400 1.2rem/1.25 var(--display)}.mapa-ra{font-size:15px;line-height:1.45}.mapa-pie{margin-top:auto;display:flex;justify-content:space-between;font-size:14px;padding-top:8px;border-top:2px dashed var(--linea)}
+.mapa-mod.visto [data-estado]{color:var(--paramo)}
+.atlas .mapa-mod{background:var(--hoja);border:0;border-radius:2px;box-shadow:var(--filete)}.atlas .mapa-pie{border-top:1px solid var(--tinta)}
+</style>
+<section class="portada" id="inicio" data-tbit="Hola, soy T-bit. Lo acompaño en todo el curso. Empiece por el módulo 1: vamos paso a paso, del tinto de la mañana hasta el átomo.">
+  <div class="envoltura aurea">
+    <div>
+      <p class="antetitulo">TvetLABS · Curso de sensibilización</p>
+      <h1>Sensibilización en energía nuclear y sus aplicaciones</h1>
+      <p class="lead">Un curso para entender la energía nuclear sin fórmulas difíciles y sin miedo. Ocho módulos con simulaciones para jugar: arme cadenas de energía, controle una reacción en cadena, mida su dosis de radiación, maneje una central y diseñe la matriz eléctrica de Colombia para 2040.</p>
+      <ul class="ficha"><li><img src="assets/arte/iconos/grabado/libro.svg" alt="">8 módulos</li><li><img src="assets/arte/iconos/grabado/reloj.svg" alt="">24 horas</li><li><img src="assets/arte/iconos/grabado/galvanometro.svg" alt="">10 simulaciones</li><li><img src="assets/arte/iconos/grabado/medalla.svg" alt="">Certificado TvetLABS</li></ul>
+      <div class="acciones"><a class="boton" href="m03.html">Empezar por el módulo 3</a> <a class="boton claro" href="#modulos">Ver los módulos</a></div>
+    </div>
+    <div><figure class="lamina-arte"><img src="assets/arte/laminas/portada-curso.svg" alt="Lámina de portada del curso: páramo colombiano con un átomo en azul Cherenkov."><figcaption>Atlas científico de la naturaleza colombiana: del páramo al átomo.</figcaption></figure></div>
+  </div>
+  <div class="envoltura"><div class="ra"><span class="etq">Objetivo del curso</span><p class="ra-t">Comprender qué es la energía nuclear, cómo se convierte en electricidad y para qué más sirve, comparándola con las demás fuentes de la matriz colombiana, para opinar con datos en el debate que vive el país y perderle el miedo a la radiactividad.</p></div></div>
+</section>
+<section class="seccion" id="modulos" data-tbit="Le recomiendo seguir el orden: cada módulo usa lo que aprendió en el anterior. Su avance se guarda en este navegador.">
+  <div class="envoltura">
+    <p class="antetitulo">Ruta del curso</p>
+    <h2>Módulos y resultados de aprendizaje</h2>
+    <p>El objetivo del curso se alcanza con los resultados de aprendizaje de sus ocho módulos. Cada módulo tiene lecciones cortas, dos videos, al menos una simulación y un juego de evaluación.</p>
+    <div class="mapa" style="margin-top:var(--s4)"><a class="mapa-mod abierto" href="m03.html" data-mod="m03" data-nc="3">
+  <img class="ico" src="assets/arte/iconos/grabado/nuclear.svg" alt="">
+  <span class="mapa-num">Módulo 3</span>
+  <span class="mapa-t">El átomo y la fisión nuclear</span>
+  <span class="mapa-ra">Describir la fisión nuclear y la reacción en cadena, con ayuda de un modelo del átomo.</span>
+  <span class="mapa-pie"><span>3 horas</span><span data-estado="m03">Sin empezar</span></span>
+</a><a class="mapa-mod abierto" href="m05.html" data-mod="m05" data-nc="3">
+  <img class="ico" src="assets/arte/iconos/grabado/central.svg" alt="">
+  <span class="mapa-num">Módulo 5</span>
+  <span class="mapa-t">Funcionamiento de una central nuclear</span>
+  <span class="mapa-ra">Reconocer las partes de una central nuclear, su función y los tipos de reactor, en un esquema de funcionamiento.</span>
+  <span class="mapa-pie"><span>3 horas</span><span data-estado="m05">Sin empezar</span></span>
+</a><div class="mapa-mod bloqueado" aria-disabled="true" data-mod="m01" data-nc="3">
+  <img class="ico" src="assets/arte/iconos/grabado/electrica.svg" alt="">
+  <span class="mapa-num">Módulo 1</span>
+  <span class="mapa-t">Formas y transformaciones de la energía</span>
+  <span class="mapa-ra">Clasificar las formas de energía presentes en situaciones cotidianas, a partir de sus transformaciones.</span>
+  <span class="mapa-pie"><span>3 horas</span><span class="candado"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" rx="1.5" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg>En el curso completo</span></span>
+</div><div class="mapa-mod bloqueado" aria-disabled="true" data-mod="m02" data-nc="3">
+  <img class="ico" src="assets/arte/iconos/grabado/galvanometro.svg" alt="">
+  <span class="mapa-num">Módulo 2</span>
+  <span class="mapa-t">Generación de electricidad y matriz energética colombiana</span>
+  <span class="mapa-ra">Explicar cómo cada fuente de la matriz colombiana produce electricidad, usando el principio del generador.</span>
+  <span class="mapa-pie"><span>3 horas</span><span class="candado"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" rx="1.5" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg>En el curso completo</span></span>
+</div><div class="mapa-mod bloqueado" aria-disabled="true" data-mod="m04" data-nc="3">
+  <img class="ico" src="assets/arte/iconos/grabado/radiante.svg" alt="">
+  <span class="mapa-num">Módulo 4</span>
+  <span class="mapa-t">Radiación y dosis en la vida diaria</span>
+  <span class="mapa-ra">Comparar las dosis de radiación de la vida diaria con las de una central, usando el sievert como unidad.</span>
+  <span class="mapa-pie"><span>3 horas</span><span class="candado"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" rx="1.5" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg>En el curso completo</span></span>
+</div><div class="mapa-mod bloqueado" aria-disabled="true" data-mod="m06" data-nc="3">
+  <img class="ico" src="assets/arte/iconos/grabado/mina.svg" alt="">
+  <span class="mapa-num">Módulo 6</span>
+  <span class="mapa-t">Ciclo del uranio y gestión de residuos</span>
+  <span class="mapa-ra">Describir el recorrido del uranio desde la mina hasta el residuo, con ejemplos de Colombia y del mundo.</span>
+  <span class="mapa-pie"><span>3 horas</span><span class="candado"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" rx="1.5" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg>En el curso completo</span></span>
+</div><div class="mapa-mod bloqueado" aria-disabled="true" data-mod="m07" data-nc="2">
+  <img class="ico" src="assets/arte/iconos/grabado/balanza.svg" alt="">
+  <span class="mapa-num">Módulo 7</span>
+  <span class="mapa-t">Impactos ambientales y de salud de las fuentes de energía</span>
+  <span class="mapa-ra">Contrastar los impactos ambientales y de salud de las fuentes de energía, con datos de ciclo de vida.</span>
+  <span class="mapa-pie"><span>3 horas</span><span class="candado"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" rx="1.5" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg>En el curso completo</span></span>
+</div><div class="mapa-mod bloqueado" aria-disabled="true" data-mod="m08" data-nc="2">
+  <img class="ico" src="assets/arte/iconos/grabado/brujula.svg" alt="">
+  <span class="mapa-num">Módulo 8</span>
+  <span class="mapa-t">Energía nuclear en Colombia: historia, usos y futuro</span>
+  <span class="mapa-ra">Argumentar una postura sobre la energía nuclear en Colombia, con base en su historia, sus usos y la hoja de ruta oficial.</span>
+  <span class="mapa-pie"><span>3 horas</span><span class="candado"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="7" width="11" height="8" rx="1.5" fill="currentColor"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg>En el curso completo</span></span>
+</div></div>
+  </div>
+</section>
+<section class="seccion" id="evaluacion" data-tbit="Aquí se aprende jugando: cada simulación y cada juego que gane marca un criterio de evaluación.">
+  <div class="envoltura">
+    <p class="antetitulo">Evaluación y certificación</p>
+    <h2>Cómo se evalúa el curso</h2>
+    <div class="rejilla tres" style="margin-top:var(--s4)">
+      <div class="lamina"><img class="ico" src="assets/arte/iconos/grabado/balanza.svg" alt=""><h3>Criterios por módulo</h3><p>Cada criterio es una simulación o un juego, y se marca cuando usted lo gana con estrella plateada o dorada. Puede repetirlo las veces que quiera.</p></div>
+      <div class="lamina"><img class="ico" src="assets/arte/iconos/grabado/tintero.svg" alt=""><h3>Fuentes verificables</h3><p>Cada cifra trae su fuente: organismos internacionales, entidades del Estado colombiano y estudios científicos revisados por pares.</p></div>
+      <div class="lamina"><img class="ico" src="assets/arte/iconos/grabado/medalla.svg" alt=""><h3>Certificado TvetLABS</h3><p>Se entrega al cumplir todos los criterios de los ocho módulos.</p></div>
+    </div>
+  </div>
+</section>
+<script>
+document.addEventListener('DOMContentLoaded',function(){var d={};try{d=JSON.parse(localStorage.getItem('peel004')||'{}')}catch(e){}
+document.querySelectorAll('[data-mod]').forEach(function(a){var m=a.dataset.mod,j=0,nc=+a.dataset.nc;Object.keys(d).forEach(function(k){if(k.indexOf('j:'+m+'-')===0)j++});
+var e=a.querySelector('[data-estado]');if(j>=nc){e.textContent='Completo';a.classList.add('visto')}else if(j){e.textContent='En curso';a.classList.add('visto')}else if(d['v:'+m]){e.textContent='Visitado'}});});
+</script>
+</main>
+<footer class="pie">
+  <div class="envoltura">
+    <img src="assets/marca/tvetlabs-comp.svg" alt="TvetLABS">
+    <span>Sensibilización en energía nuclear y sus aplicaciones · Mapa del curso · © TvetLABS</span>
+  </div>
+</footer>
+<script src="assets/js/curso.js"></script>
+<script src="assets/js/juegos.js"></script>
+<script src="assets/js/juegos2.js"></script>
+<script src="assets/js/juegos3.js"></script>
+<script src="assets/js/simulaciones.js"></script>
+<script src="assets/js/video.js"></script>
+<script src="assets/js/marca.js"></script>
+</body>
+</html>

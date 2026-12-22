@@ -1,0 +1,617 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="300 0 300 300">
+<defs>
+<style>
+.k3{fill:none;stroke:#3B2A1A;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.k2{fill:none;stroke:#3B2A1A;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.k1{fill:none;stroke:#3B2A1A;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
+.kf{fill:#3B2A1A;stroke:none}
+.wo{fill:#C9A86A;fill-opacity:0.30;stroke:none}
+.wod{fill:#C9A86A;fill-opacity:0.50;stroke:none}
+.wg{fill:#8A9A72;fill-opacity:0.32;stroke:none}
+.wgd{fill:#8A9A72;fill-opacity:0.52;stroke:none}
+.wb{fill:#1C8FD8;fill-opacity:0.82;stroke:none}
+.wbl{fill:#1C8FD8;fill-opacity:0.38;stroke:none}
+.kb{fill:none;stroke:#1C8FD8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kb1{fill:none;stroke:#1C8FD8;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
+.h1{fill:url(#p1);stroke:none}
+.h2{fill:url(#p2);stroke:none}
+.hx{fill:url(#px);stroke:none}
+.hxd{fill:url(#pxd);stroke:none}
+.hh{fill:url(#ph);stroke:none}
+.hv{fill:url(#pv);stroke:none}
+</style>
+<pattern id="p1" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+<line x1="0" y1="0" x2="0" y2="5" stroke="#3B2A1A" stroke-width="1" stroke-opacity="0.52" />
+</pattern>
+<pattern id="p2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)">
+<line x1="0" y1="0" x2="0" y2="5" stroke="#3B2A1A" stroke-width="1" stroke-opacity="0.48" />
+</pattern>
+<pattern id="px" width="5" height="5" patternUnits="userSpaceOnUse">
+<path d="M0 0L5 5M5 0L0 5" stroke="#3B2A1A" stroke-width="1" stroke-opacity="0.50" fill="none" />
+</pattern>
+<pattern id="pxd" width="4" height="4" patternUnits="userSpaceOnUse">
+<path d="M0 0L4 4M4 0L0 4M0 2L4 2" stroke="#3B2A1A" stroke-width="1" stroke-opacity="0.65" fill="none" />
+</pattern>
+<pattern id="ph" width="8" height="4" patternUnits="userSpaceOnUse">
+<line x1="0" y1="2" x2="8" y2="2" stroke="#3B2A1A" stroke-width="1" stroke-opacity="0.42" />
+</pattern>
+<pattern id="pv" width="4" height="8" patternUnits="userSpaceOnUse">
+<line x1="2" y1="0" x2="2" y2="8" stroke="#3B2A1A" stroke-width="1" stroke-opacity="0.42" />
+</pattern>
+<g id="bl">
+<path class="wo" d="M-2 -7L-3 -16L-2 -86L1 -88L6 -54L9 -24L2 -14L2 -7Z" />
+<path class="h1" d="M0 -14L2 -86L6 -54L9 -24L2 -14Z" />
+<path class="k2" d="M-2 -7L-3 -16L-2 -86L1 -88L6 -54L9 -24L2 -14L2 -7" />
+<path class="k1" d="M0 -15L0 -82M2 -24L6 -24M2 -38L5 -38M1 -52L4 -52" />
+</g>
+</defs>
+
+
+<g transform="translate(0,0)">
+<g transform="translate(78,76) rotate(-38)">
+<ellipse class="wod" cx="0" cy="0" rx="52" ry="33" />
+<ellipse class="wo" cx="0" cy="2" rx="43" ry="25" />
+<path class="hx" d="M-43 2A43 25 0 0 1 43 2A38 17 0 0 0 -43 2Z" />
+<path class="h1" d="M-52 0A52 33 0 0 0 52 0A46 28 0 0 1 -52 0Z" />
+<ellipse class="k3" cx="0" cy="0" rx="52" ry="33" />
+<ellipse class="k1" cx="0" cy="1" rx="47" ry="29" />
+<ellipse class="k2" cx="0" cy="2" rx="42" ry="25" />
+<ellipse class="k1" cx="0" cy="3" rx="26" ry="15" />
+<path class="k1" d="M-16 3C-8 -3 8 -3 16 3M-12 7C-5 3 5 3 12 7" />
+</g>
+<path class="wod" d="M98 112L110 100L118 108L106 120Z" />
+<path class="k2" d="M98 112L110 100L118 108L106 120Z" />
+<line class="k1" x1="102" y1="116" x2="114" y2="104" />
+<g transform="translate(206,114) rotate(42)">
+<rect class="wod" x="-6" y="-4" width="12" height="14" rx="2" />
+<path class="k2" d="M-6 -4L6 -4L6 10L-6 10Z" />
+<ellipse class="wod" cx="0" cy="-9" rx="10" ry="6" />
+<ellipse class="hx" cx="3" cy="-9" rx="6" ry="5" />
+<ellipse class="k2" cx="0" cy="-9" rx="10" ry="6" />
+<path class="k1" d="M-6 -14L-6 -4M-2 -15L-2 -3M2 -15L2 -3M6 -14L6 -4" />
+<circle class="k3" cx="0" cy="-14" r="14" />
+<circle class="k1" cx="0" cy="-14" r="11" />
+</g>
+<circle class="wod" cx="152" cy="172" r="72" />
+<path class="hx" d="M204 122A72 72 0 0 1 100 222A63 63 0 0 0 204 122Z" />
+<circle class="wo" cx="152" cy="172" r="58" />
+<path class="h1" d="M108 134A58 58 0 0 1 196 134A54 46 0 0 0 108 134Z" />
+<circle class="k3" cx="152" cy="172" r="72" />
+<path class="k3" d="M208 126A73 73 0 0 1 98 222" />
+<circle class="k1" cx="152" cy="172" r="67" />
+<circle class="k2" cx="152" cy="172" r="61" />
+<circle class="k1" cx="152" cy="172" r="57" />
+<circle class="k1" cx="152" cy="172" r="51" />
+<circle class="k1" cx="152" cy="172" r="47" />
+<circle class="k1" cx="152" cy="172" r="16" />
+<g transform="translate(152,172)">
+<path class="k2" d="M0 -51L0 -41M0 51L0 41M-51 0L-41 0M51 0L41 0" />
+<path class="k2" d="M25 -44L20 -36M44 -25L36 -20M44 25L36 20M25 44L20 36M-25 44L-20 36M-44 25L-36 20M-44 -25L-36 -20M-25 -44L-20 -36" />
+<path class="k1" d="M13 -49L12 -46M36 -36L34 -34M49 -13L46 -12M49 13L46 12M36 36L34 34M13 49L12 46M-13 49L-12 46M-36 36L-34 34M-49 13L-46 12M-49 -13L-46 -12M-36 -36L-34 -34M-13 -49L-12 -46" />
+<path class="k1" d="M-11 -11C-4 -6 4 -6 11 -11C6 -4 6 4 11 11C4 6 -4 6 -11 11C-6 4 -6 -4 -11 -11Z" />
+<circle class="wo" cx="0" cy="30" r="12" />
+<circle class="k1" cx="0" cy="30" r="12" />
+<path class="k1" d="M0 18L0 21M0 39L0 42M-12 30L-9 30M12 30L9 30M0 30L7 25" />
+<path class="kf" d="M9 5L-22 -14L-30 -18L-23 -11L7 8Z" />
+<circle class="wo" cx="-20" cy="-12" r="3" />
+<circle class="k2" cx="-20" cy="-12" r="3" />
+<path class="kf" d="M-8 6L30 -23L39 -29L31 -20L-6 9Z" />
+<circle class="wo" cx="25" cy="-19" r="3" />
+<circle class="k2" cx="25" cy="-19" r="3" />
+<circle class="wbl" cx="0" cy="0" r="7" />
+<circle class="wb" cx="0" cy="0" r="4" />
+<circle class="kb1" cx="-20" cy="-12" r="2" />
+<circle class="kb1" cx="25" cy="-19" r="2" />
+<circle class="k2" cx="0" cy="0" r="4" />
+</g>
+<g class="wod">
+<ellipse cx="232" cy="110" rx="7" ry="4" transform="rotate(55 232 110)" />
+<ellipse cx="242" cy="124" rx="7" ry="4" transform="rotate(65 242 124)" />
+<ellipse cx="250" cy="140" rx="7" ry="4" transform="rotate(75 250 140)" />
+<ellipse cx="256" cy="158" rx="7" ry="4" transform="rotate(84 256 158)" />
+<ellipse cx="259" cy="176" rx="7" ry="4" transform="rotate(92 259 176)" />
+<ellipse cx="257" cy="194" rx="7" ry="4" transform="rotate(104 257 194)" />
+<ellipse cx="250" cy="212" rx="7" ry="4" transform="rotate(118 250 212)" />
+<ellipse cx="239" cy="228" rx="7" ry="4" transform="rotate(132 239 228)" />
+<ellipse cx="224" cy="242" rx="7" ry="4" transform="rotate(146 224 242)" />
+<ellipse cx="206" cy="252" rx="7" ry="4" transform="rotate(160 206 252)" />
+<ellipse cx="186" cy="259" rx="7" ry="4" transform="rotate(172 186 259)" />
+<ellipse cx="166" cy="262" rx="7" ry="4" transform="rotate(180 166 262)" />
+<ellipse cx="146" cy="262" rx="7" ry="4" transform="rotate(185 146 262)" />
+<ellipse cx="126" cy="259" rx="7" ry="4" transform="rotate(192 126 259)" />
+<ellipse cx="106" cy="255" rx="7" ry="4" transform="rotate(196 106 255)" />
+<ellipse cx="86" cy="250" rx="7" ry="4" transform="rotate(198 86 250)" />
+</g>
+<g class="k2">
+<ellipse cx="232" cy="110" rx="7" ry="4" transform="rotate(55 232 110)" />
+<ellipse cx="242" cy="124" rx="7" ry="4" transform="rotate(65 242 124)" />
+<ellipse cx="250" cy="140" rx="7" ry="4" transform="rotate(75 250 140)" />
+<ellipse cx="256" cy="158" rx="7" ry="4" transform="rotate(84 256 158)" />
+<ellipse cx="259" cy="176" rx="7" ry="4" transform="rotate(92 259 176)" />
+<ellipse cx="257" cy="194" rx="7" ry="4" transform="rotate(104 257 194)" />
+<ellipse cx="250" cy="212" rx="7" ry="4" transform="rotate(118 250 212)" />
+<ellipse cx="239" cy="228" rx="7" ry="4" transform="rotate(132 239 228)" />
+<ellipse cx="224" cy="242" rx="7" ry="4" transform="rotate(146 224 242)" />
+<ellipse cx="206" cy="252" rx="7" ry="4" transform="rotate(160 206 252)" />
+<ellipse cx="186" cy="259" rx="7" ry="4" transform="rotate(172 186 259)" />
+<ellipse cx="166" cy="262" rx="7" ry="4" transform="rotate(180 166 262)" />
+<ellipse cx="146" cy="262" rx="7" ry="4" transform="rotate(185 146 262)" />
+<ellipse cx="126" cy="259" rx="7" ry="4" transform="rotate(192 126 259)" />
+<ellipse cx="106" cy="255" rx="7" ry="4" transform="rotate(196 106 255)" />
+<ellipse cx="86" cy="250" rx="7" ry="4" transform="rotate(198 86 250)" />
+</g>
+<path class="wod" d="M54 236L82 260L78 264L50 240Z" />
+<path class="k2" d="M54 236L82 260L78 264L50 240ZM66 250L78 248" />
+<circle class="wod" cx="52" cy="238" r="3" />
+<circle class="wod" cx="80" cy="262" r="3" />
+<circle class="k2" cx="52" cy="238" r="3" />
+<circle class="k2" cx="80" cy="262" r="3" />
+<path class="wg" d="M106 258L100 266L112 266Z" />
+<path class="k2" d="M106 256L100 266L112 266Z" />
+</g>
+
+
+<g transform="translate(300,0)">
+<path class="wgd" d="M30 56L150 64L270 56L268 248L158 256L142 256L32 248Z" />
+<path class="hx" d="M30 56L44 50L42 238L150 246L258 238L256 50L270 56L268 248L158 256L142 256L32 248Z" />
+<path class="k3" d="M30 56L42 52M258 52L270 56L268 248L160 253C154 259 146 259 140 253L32 248L30 56" />
+<path class="wo" d="M36 50L44 46L42 230L150 238L258 230L256 46L264 50L262 240L150 248L38 240Z" />
+<path class="wo" d="M150 58C122 40 76 38 44 46L42 230C76 222 122 224 150 238C178 224 224 222 258 230L256 46C224 38 178 40 150 58Z" />
+<path class="h1" d="M150 58C140 50 132 46 124 44L124 228C134 230 142 233 150 238Z" />
+<path class="h2" d="M150 58C160 50 168 46 176 44L176 228C166 230 158 233 150 238Z" />
+<path class="hx" d="M150 58L142 52L142 234L150 238L158 234L158 52Z" />
+<path class="k2" d="M150 58C122 40 76 38 44 46L42 230C76 222 122 224 150 238C178 224 224 222 258 230L256 46C224 38 178 40 150 58Z" />
+<line class="k2" x1="150" y1="58" x2="150" y2="238" />
+<path class="k1" d="M39 50L37 236L146 243M36 53L34 240L144 247M261 50L263 236L154 243M264 53L266 240L156 247" />
+<path class="k1" d="M46 234C78 227 120 229 148 241M254 234C222 227 180 229 152 241" />
+<path class="wgd" d="M147 238C146 250 138 258 134 268L142 263L147 268C150 258 153 248 153 238Z" />
+<path class="k2" d="M147 238C146 250 138 258 134 268L142 263L147 268C150 258 153 248 153 238" />
+<g>
+<path class="wg" d="M196 164C180 158 166 168 164 182C176 186 190 178 196 164Z" />
+<path class="wgd" d="M198 140C178 128 164 134 160 148C174 156 188 152 198 140Z" />
+<path class="wg" d="M202 154C218 148 236 156 242 172C226 178 210 170 202 154Z" />
+<path class="wgd" d="M206 96C190 82 176 84 170 96C182 106 196 104 206 96Z" />
+<path class="wg" d="M210 82C224 72 240 74 246 86C232 94 218 92 210 82Z" />
+<path class="h1" d="M198 140C178 142 168 145 160 148C174 156 188 152 198 140ZM202 154C216 160 230 166 242 172C226 178 210 170 202 154Z" />
+<path class="k2" d="M184 214C190 188 198 156 204 124C207 102 210 82 214 64" />
+<path class="k1" d="M184 214C178 220 172 222 168 224M184 214C184 222 182 226 180 228M184 214C190 220 196 223 200 224M180 218L174 225M188 218L193 226" />
+<path class="k2" d="M196 164C180 158 166 168 164 182C176 186 190 178 196 164ZM198 140C178 128 164 134 160 148C174 156 188 152 198 140ZM202 154C218 148 236 156 242 172C226 178 210 170 202 154ZM206 96C190 82 176 84 170 96C182 106 196 104 206 96ZM210 82C224 72 240 74 246 86C232 94 218 92 210 82Z" />
+<path class="k1" d="M196 164L168 179M198 140L164 146M202 154L238 170M206 96L174 95M210 82L242 85M180 143L174 137M186 142L180 150M218 161L224 155M224 164L218 170" />
+<g transform="translate(222,120)">
+<ellipse class="wod" cx="0" cy="-16" rx="6" ry="13" />
+<ellipse class="wod" cx="15" cy="-5" rx="6" ry="13" transform="rotate(72 15 -5)" />
+<ellipse class="wod" cx="9" cy="13" rx="6" ry="13" transform="rotate(144 9 13)" />
+<ellipse class="wod" cx="-9" cy="13" rx="6" ry="13" transform="rotate(216 -9 13)" />
+<ellipse class="wod" cx="-15" cy="-5" rx="6" ry="13" transform="rotate(288 -15 -5)" />
+<ellipse class="k1" cx="0" cy="-16" rx="6" ry="13" />
+<ellipse class="k1" cx="15" cy="-5" rx="6" ry="13" transform="rotate(72 15 -5)" />
+<ellipse class="k1" cx="9" cy="13" rx="6" ry="13" transform="rotate(144 9 13)" />
+<ellipse class="k1" cx="-9" cy="13" rx="6" ry="13" transform="rotate(216 -9 13)" />
+<ellipse class="k1" cx="-15" cy="-5" rx="6" ry="13" transform="rotate(288 -15 -5)" />
+<circle class="wbl" cx="0" cy="0" r="10" />
+<circle class="kb1" cx="0" cy="0" r="9" />
+<circle class="wb" cx="0" cy="0" r="4" />
+<path class="kb1" d="M0 -4L0 -11M4 -1L10 -4M2 3L7 9M-2 3L-7 9M-4 -1L-10 -4" />
+<circle class="k1" cx="0" cy="0" r="4" />
+</g>
+<path class="k1" d="M204 124C210 122 215 121 218 120M212 72C202 66 194 66 188 72" />
+<path class="wod" d="M188 72C180 70 176 76 180 82C186 82 190 78 188 72Z" />
+<path class="k1" d="M188 72C180 70 176 76 180 82C186 82 190 78 188 72Z" />
+</g>
+<g>
+<circle class="wo" cx="96" cy="126" r="22" />
+<circle class="wg" cx="96" cy="126" r="16" />
+<circle class="k2" cx="96" cy="126" r="22" />
+<circle class="k1" cx="96" cy="126" r="17" />
+<path class="k1" d="M96 109L96 143M79 126L113 126M84 114L108 138M108 114L84 138" />
+<circle class="wod" cx="96" cy="126" r="5" />
+<circle class="k1" cx="96" cy="126" r="5" />
+<circle class="kf" cx="90" cy="118" r="2" />
+<circle class="kf" cx="102" cy="118" r="2" />
+<circle class="kf" cx="90" cy="134" r="2" />
+<circle class="kf" cx="102" cy="134" r="2" />
+<path class="wg" d="M80 86C84 68 108 68 112 86C104 92 88 92 80 86Z" />
+<path class="wod" d="M88 84C90 72 102 72 104 84Z" />
+<path class="k1" d="M80 86C84 68 108 68 112 86C104 92 88 92 80 86ZM96 92L96 64M96 72L90 66M96 72L102 66" />
+<path class="wod" d="M68 188C62 174 70 162 76 162C82 162 86 174 78 188Z" />
+<path class="k1" d="M68 188C62 174 70 162 76 162C82 162 86 174 78 188ZM74 188L75 166" />
+<path class="wg" d="M116 186C110 176 116 164 124 166C130 168 128 180 116 186Z" />
+<path class="k1" d="M116 186C110 176 116 164 124 166C130 168 128 180 116 186ZM98 190L98 164M98 164L93 170M98 164L103 170" />
+<path class="k1" d="M58 204L134 204M66 210L126 210" />
+</g>
+</g>
+
+
+<g transform="translate(600,0)">
+<g class="wod">
+<rect x="48" y="246" width="16" height="16" rx="2" />
+<ellipse cx="56" cy="264" rx="12" ry="4" />
+<rect x="236" y="246" width="16" height="16" rx="2" />
+<ellipse cx="244" cy="264" rx="12" ry="4" />
+<rect x="142" y="252" width="16" height="14" rx="2" />
+<ellipse cx="150" cy="267" rx="12" ry="3" />
+</g>
+<g class="k2">
+<path d="M48 246L48 262L64 262L64 246M236 246L236 262L252 262L252 246M142 252L142 265L158 265L158 252" />
+<ellipse cx="56" cy="264" rx="12" ry="4" />
+<ellipse cx="244" cy="264" rx="12" ry="4" />
+<ellipse cx="150" cy="267" rx="12" ry="3" />
+</g>
+<path class="wod" d="M38 226C38 214 88 206 150 206C212 206 262 214 262 226L262 242C262 254 212 262 150 262C88 262 38 254 38 242Z" />
+<path class="hx" d="M150 224C212 224 262 218 262 226L262 242C262 254 212 262 150 262Z" />
+<path class="hv" d="M38 226C38 236 88 244 150 244C212 244 262 236 262 226L262 242C262 254 212 262 150 262C88 262 38 254 38 242Z" />
+<ellipse class="wo" cx="150" cy="224" rx="112" ry="18" />
+<ellipse class="k3" cx="150" cy="224" rx="112" ry="18" />
+<path class="k3" d="M38 224L38 242C38 254 88 262 150 262C212 262 262 254 262 242L262 224" />
+<ellipse class="k1" cx="150" cy="222" rx="98" ry="14" />
+<g transform="translate(74,218)">
+<ellipse class="wod" cx="0" cy="4" rx="13" ry="5" />
+<rect class="wod" x="-8" y="-12" width="16" height="16" />
+<ellipse class="wod" cx="0" cy="-14" rx="11" ry="5" />
+<path class="hx" d="M0 -12L8 -12L8 4L0 4Z" />
+<ellipse class="k2" cx="0" cy="4" rx="13" ry="5" />
+<path class="k2" d="M-8 4L-8 -12L8 -12L8 4" />
+<ellipse class="k2" cx="0" cy="-14" rx="11" ry="5" />
+<path class="k1" d="M-7 -16L-7 -11M-3 -18L-3 -10M1 -18L1 -10M5 -17L5 -11" />
+<path class="k2" d="M-8 -4C-20 -4 -24 6 -34 2C-40 0 -34 -8 -28 -2" />
+</g>
+<g transform="translate(226,218)">
+<ellipse class="wod" cx="0" cy="4" rx="13" ry="5" />
+<rect class="wod" x="-8" y="-12" width="16" height="16" />
+<ellipse class="wod" cx="0" cy="-14" rx="11" ry="5" />
+<path class="hx" d="M0 -12L8 -12L8 4L0 4Z" />
+<ellipse class="k2" cx="0" cy="4" rx="13" ry="5" />
+<path class="k2" d="M-8 4L-8 -12L8 -12L8 4" />
+<ellipse class="k2" cx="0" cy="-14" rx="11" ry="5" />
+<path class="k1" d="M-7 -16L-7 -11M-3 -18L-3 -10M1 -18L1 -10M5 -17L5 -11" />
+<path class="k2" d="M8 -4C20 -4 24 6 34 2C40 0 34 -8 28 -2" />
+</g>
+<path class="wod" d="M122 204L116 222L184 222L178 204Z" />
+<path class="hx" d="M150 204L178 204L184 222L150 222Z" />
+<path class="k2" d="M122 204L116 222L184 222L178 204" />
+<rect class="wod" x="142" y="38" width="16" height="24" />
+<rect class="hx" x="150" y="38" width="8" height="24" />
+<ellipse class="wod" cx="150" cy="34" rx="13" ry="4" />
+<path class="k2" d="M142 62L142 38L158 38L158 62M138 60L162 60" />
+<ellipse class="k2" cx="150" cy="34" rx="13" ry="4" />
+<path class="k1" d="M142 32L142 36M146 31L146 37M150 31L150 37M154 31L154 37M158 32L158 36M150 40L150 60" />
+<circle class="wod" cx="150" cy="136" r="76" />
+<path class="hx" d="M204 82A76 76 0 0 1 96 190A68 68 0 0 0 204 82Z" />
+<circle class="wo" cx="150" cy="136" r="64" />
+<path class="wg" d="M92 110A64 64 0 0 1 208 110A72 52 0 0 0 92 110Z" />
+<circle class="k3" cx="150" cy="136" r="76" />
+<circle class="k2" cx="150" cy="136" r="70" />
+<circle class="k2" cx="150" cy="136" r="64" />
+<path class="wo" d="M92 140A58 58 0 0 1 208 140L192 140A42 42 0 0 0 108 140Z" />
+<path class="k2" d="M92 140A58 58 0 0 1 208 140L192 140A42 42 0 0 0 108 140Z" />
+<g transform="translate(150,144)">
+<path class="k2" d="M0 -58L0 -47M-15 -56L-12 -46M-29 -50L-24 -41M-41 -41L-34 -34M-50 -29L-41 -24M15 -56L12 -46M29 -50L24 -41M41 -41L34 -34M50 -29L41 -24" />
+<path class="k1" d="M-7 -57L-6 -51M-22 -53L-20 -48M-35 -46L-32 -41M-46 -35L-41 -32M7 -57L6 -51M22 -53L20 -48M35 -46L32 -41M46 -35L41 -32" />
+</g>
+<rect class="wod" x="106" y="152" width="34" height="36" rx="3" />
+<rect class="wod" x="160" y="152" width="34" height="36" rx="3" />
+<rect class="hv" x="106" y="152" width="34" height="36" />
+<rect class="hv" x="160" y="152" width="34" height="36" />
+<rect class="hx" x="124" y="152" width="16" height="36" />
+<rect class="hx" x="178" y="152" width="16" height="36" />
+<rect class="k2" x="106" y="152" width="34" height="36" rx="3" />
+<rect class="k2" x="160" y="152" width="34" height="36" rx="3" />
+<path class="k2" d="M98 148L202 148M140 162L160 162M140 178L160 178" />
+<line class="k2" x1="142" y1="164" x2="164" y2="108" />
+<path class="kb" d="M164 108L171 90" />
+<path class="wb" d="M171 88L165 98L171 96L173 101Z" />
+<circle class="wbl" cx="150" cy="144" r="8" />
+<circle class="wb" cx="150" cy="144" r="4" />
+<circle class="k2" cx="150" cy="144" r="4" />
+</g>
+
+
+<g transform="translate(0,300)">
+<path class="wg" d="M40 34L94 34L148 122L116 122Z" />
+<path class="wg" d="M260 34L206 34L152 122L184 122Z" />
+<path class="wod" d="M58 34L78 34L140 122L126 122Z" />
+<path class="wod" d="M242 34L222 34L160 122L174 122Z" />
+<path class="wgd" d="M56 76L38 98L54 96L60 108L76 92Z" />
+<path class="wgd" d="M244 76L262 98L246 96L240 108L224 92Z" />
+<path class="h1" d="M40 34L58 34L126 122L116 122ZM222 34L206 34L152 122L160 122Z" />
+<path class="hx" d="M126 88L148 122L134 122L114 96ZM152 122L170 94L182 112L176 122Z" />
+<path class="k2" d="M56 76L38 98L54 96L60 108L74 94M244 76L262 98L246 96L240 108L226 94" />
+<path class="k2" d="M40 34L94 34L148 122L116 122ZM206 34L260 34L184 122L152 122L172 90" />
+<path class="k1" d="M58 34L126 122M78 34L140 122M242 34L174 122M222 34L160 122" />
+<rect class="wod" x="110" y="120" width="80" height="10" rx="4" />
+<path class="hx" d="M150 120L188 120L188 130L150 130Z" />
+<rect class="k2" x="110" y="120" width="80" height="10" rx="4" />
+<path class="k1" d="M118 125L182 125M122 120L122 130M178 120L178 130" />
+<path class="wod" d="M138 130L162 130L154 138L146 138Z" />
+<path class="k2" d="M138 130L162 130L154 138L146 138Z" />
+<circle class="k3" cx="150" cy="138" r="7" />
+<circle class="wod" cx="150" cy="202" r="66" />
+<path class="hx" d="M198 156A66 66 0 0 1 102 248A58 58 0 0 0 198 156Z" />
+<circle class="wo" cx="150" cy="202" r="56" />
+<path class="h1" d="M190 162A56 56 0 0 1 110 242A50 44 0 0 0 190 162Z" />
+<circle class="k3" cx="150" cy="202" r="66" />
+<circle class="k1" cx="150" cy="202" r="61" />
+<circle class="k2" cx="150" cy="202" r="56" />
+<g class="wg">
+<ellipse cx="104" cy="212" rx="4" ry="8" transform="rotate(-15 104 212)" />
+<ellipse cx="104" cy="192" rx="4" ry="8" transform="rotate(15 104 192)" />
+<ellipse cx="112" cy="174" rx="4" ry="8" transform="rotate(38 112 174)" />
+<ellipse cx="126" cy="160" rx="4" ry="8" transform="rotate(60 126 160)" />
+<ellipse cx="114" cy="230" rx="4" ry="8" transform="rotate(-40 114 230)" />
+<ellipse cx="130" cy="244" rx="4" ry="8" transform="rotate(-65 130 244)" />
+<ellipse cx="196" cy="212" rx="4" ry="8" transform="rotate(15 196 212)" />
+<ellipse cx="196" cy="192" rx="4" ry="8" transform="rotate(-15 196 192)" />
+<ellipse cx="188" cy="174" rx="4" ry="8" transform="rotate(-38 188 174)" />
+<ellipse cx="174" cy="160" rx="4" ry="8" transform="rotate(-60 174 160)" />
+<ellipse cx="186" cy="230" rx="4" ry="8" transform="rotate(40 186 230)" />
+<ellipse cx="170" cy="244" rx="4" ry="8" transform="rotate(65 170 244)" />
+</g>
+<path class="k1" d="M144 250C114 244 98 220 102 188C105 170 116 158 130 152M156 250C186 244 202 220 198 188C195 170 184 158 170 152M140 252L150 246L160 252" />
+<path class="k1" d="M104 220L100 206M103 200L106 186M109 180L116 168M120 164L132 156M118 236L110 224M136 246L124 240M196 220L200 206M197 200L194 186M191 180L184 168M180 164L168 156M182 236L190 224M164 246L176 240" />
+<g transform="translate(150,200)">
+<circle class="wbl" cx="0" cy="0" r="18" />
+<ellipse class="k1" cx="1" cy="1" rx="34" ry="12" />
+<ellipse class="k1" cx="1" cy="1" rx="34" ry="12" transform="rotate(60)" />
+<ellipse class="k1" cx="1" cy="1" rx="34" ry="12" transform="rotate(120)" />
+<ellipse class="kb" cx="0" cy="0" rx="34" ry="12" />
+<ellipse class="kb" cx="0" cy="0" rx="34" ry="12" transform="rotate(60)" />
+<ellipse class="kb" cx="0" cy="0" rx="34" ry="12" transform="rotate(120)" />
+<circle class="wb" cx="34" cy="0" r="3" />
+<circle class="wb" cx="-17" cy="-29" r="3" />
+<circle class="wb" cx="-17" cy="29" r="3" />
+<circle class="k1" cx="34" cy="0" r="3" />
+<circle class="k1" cx="-17" cy="-29" r="3" />
+<circle class="k1" cx="-17" cy="29" r="3" />
+<circle class="wb" cx="-2" cy="-2" r="4" />
+<circle class="wb" cx="3" cy="-1" r="4" />
+<circle class="wb" cx="0" cy="3" r="4" />
+<circle class="k1" cx="-2" cy="-2" r="4" />
+<circle class="k1" cx="3" cy="-1" r="4" />
+<circle class="k1" cx="0" cy="3" r="4" />
+</g>
+</g>
+
+
+<g transform="translate(300,300)">
+<circle class="k3" cx="150" cy="44" r="13" />
+<circle class="k1" cx="150" cy="44" r="9" />
+<rect class="wod" x="142" y="54" width="16" height="14" rx="2" />
+<rect class="k2" x="142" y="54" width="16" height="14" rx="2" />
+<path class="wod" d="M140 248L160 248L156 268L144 268Z" />
+<path class="k2" d="M140 248L160 248L156 268L144 268Z" />
+<circle class="k1" cx="150" cy="260" r="3" />
+<rect class="wod" x="44" y="146" width="16" height="24" rx="2" />
+<rect class="k2" x="44" y="146" width="16" height="24" rx="2" />
+<path class="k1" d="M44 152L58 152M44 158L58 158M44 164L58 164" />
+<rect class="wod" x="34" y="153" width="10" height="10" rx="2" />
+<rect class="k2" x="34" y="153" width="10" height="10" rx="2" />
+<rect class="wod" x="240" y="148" width="16" height="20" rx="2" />
+<rect class="k2" x="240" y="148" width="16" height="20" rx="2" />
+<circle class="wod" cx="261" cy="158" r="5" />
+<circle class="k2" cx="261" cy="158" r="5" />
+<circle class="wod" cx="150" cy="158" r="92" />
+<path class="hx" d="M216 94A92 92 0 0 1 84 222A82 82 0 0 0 216 94Z" />
+<circle class="wo" cx="150" cy="158" r="76" />
+<path class="h1" d="M96 104A76 76 0 0 1 204 104A72 56 0 0 0 96 104Z" />
+<circle class="k3" cx="150" cy="158" r="92" />
+<circle class="k1" cx="150" cy="158" r="87" />
+<circle class="k2" cx="150" cy="158" r="81" />
+<circle class="k2" cx="150" cy="158" r="75" />
+<circle class="k1" cx="150" cy="158" r="66" />
+<circle class="k1" cx="150" cy="158" r="42" />
+<circle class="k1" cx="150" cy="158" r="20" />
+<g transform="translate(150,158)">
+<path class="k2" d="M0 -75L0 -66M0 75L0 66M-75 0L-66 0M75 0L66 0M38 -65L33 -57M65 -38L57 -33M65 38L57 33M38 65L33 57M-38 65L-33 57M-65 38L-57 33M-65 -38L-57 -33M-38 -65L-33 -57" />
+<path class="k1" d="M19 -72L17 -67M53 -53L49 -49M72 -19L67 -17M72 19L67 17M53 53L49 49M19 72L17 67M-19 72L-17 67M-53 53L-49 49M-72 19L-67 17M-72 -19L-67 -17M-53 -53L-49 -49M-19 -72L-17 -67" />
+<path class="wg" d="M16 -38L0 0L38 -16L18 -18ZM38 16L0 0L16 38L18 18ZM-16 38L0 0L-38 16L-18 18ZM-38 -16L0 0L-16 -38L-18 -18Z" />
+<path class="k1" d="M0 0L16 -38L18 -18L38 -16ZM0 0L38 16L18 18L16 38ZM0 0L-16 38L-18 18L-38 16ZM0 0L-38 -16L-18 -18L-16 -38Z" />
+<polygon class="wod" points="0,0 11,-11 38,-38 7,-16" />
+<polygon class="hx" points="0,0 38,-38 16,-7" />
+<polygon class="wod" points="0,0 11,11 38,38 16,7" />
+<polygon class="hx" points="0,0 38,38 7,16" />
+<polygon class="wod" points="0,0 -11,11 -38,38 -7,16" />
+<polygon class="hx" points="0,0 -38,38 -16,7" />
+<polygon class="wod" points="0,0 -11,-11 -38,-38 -16,-7" />
+<polygon class="hx" points="0,0 -38,-38 -7,-16" />
+<path class="k1" d="M0 0L38 -38L16 -7L0 0L7 -16L38 -38M0 0L38 38L7 16L0 0L16 7L38 38M0 0L-38 38L-16 7L0 0L-7 16L-38 38M0 0L-38 -38L-7 -16L0 0L-16 -7L-38 -38" />
+<polygon class="kf" points="0,-62 10,-12 0,0" />
+<polygon class="wod" points="0,-62 -10,-12 0,0" />
+<polygon class="kf" points="62,0 12,10 0,0" />
+<polygon class="wod" points="62,0 12,-10 0,0" />
+<polygon class="kf" points="0,62 -10,12 0,0" />
+<polygon class="wod" points="0,62 10,12 0,0" />
+<polygon class="kf" points="-62,0 -12,-10 0,0" />
+<polygon class="wod" points="-62,0 -12,10 0,0" />
+<path class="k2" d="M0 -62L10 -12L62 0L10 12L0 62L-10 12L-62 0L-10 -12ZM0 -62L0 62M-62 0L62 0" />
+<g transform="rotate(32)">
+<polygon class="wod" points="0,64 -7,8 0,0" />
+<polygon class="hxd" points="0,64 7,8 0,0" />
+<path class="k2" d="M0 64L-7 8L0 0L7 8ZM-8 32L8 32" />
+<polygon class="wbl" points="0,-66 -8,-8 0,0" />
+<polygon class="wb" points="0,-66 8,-8 0,0" />
+<path class="k2" d="M0 -66L-8 -8L0 0L8 -8Z" />
+<line class="kb1" x1="0" y1="-64" x2="0" y2="-8" />
+</g>
+<circle class="wod" cx="0" cy="0" r="9" />
+<circle class="k2" cx="0" cy="0" r="9" />
+<circle class="wb" cx="0" cy="0" r="4" />
+<circle class="k1" cx="0" cy="0" r="4" />
+</g>
+</g>
+
+
+<g transform="translate(600,300)">
+<path class="wod" d="M36 250C36 242 78 238 128 238C178 238 220 242 220 250C220 258 178 264 128 264C78 264 36 258 36 250Z" />
+<path class="hx" d="M128 250L220 250C220 258 178 264 128 264Z" />
+<ellipse class="wo" cx="128" cy="248" rx="82" ry="10" />
+<path class="k3" d="M36 250C36 258 78 264 128 264C178 264 220 258 220 250" />
+<ellipse class="k2" cx="128" cy="248" rx="92" ry="12" />
+<ellipse class="k1" cx="128" cy="248" rx="76" ry="8" />
+<path class="k2" d="M36 250C30 246 32 238 40 242M220 250C226 246 224 238 216 242M62 261L56 268L68 268L68 262M194 261L200 268L188 268L188 262" />
+<polygon class="wg" points="58,176 92,154 164,154 198,176 198,242 164,252 92,252 58,242" />
+<polygon class="wo" points="92,176 164,176 164,252 92,252" />
+<polygon class="hv" points="58,176 92,176 92,252 58,242" />
+<polygon class="hx" points="164,176 198,176 198,242 164,252" />
+<polygon class="hh" points="58,176 92,154 164,154 198,176" />
+<path class="hxd" d="M74 202C96 208 160 208 182 202L180 238L158 244L98 244L76 238Z" />
+<path class="kf" d="M76 220L180 220L178 238L158 244L98 244L78 238Z" />
+<ellipse class="wbl" cx="128" cy="202" rx="53" ry="5" />
+<ellipse class="k2" cx="128" cy="202" rx="53" ry="5" />
+<ellipse class="kb1" cx="126" cy="202" rx="22" ry="2" />
+<path class="k3" d="M92 154L58 176L58 242L92 252L164 252L198 242L198 176L164 154" />
+<path class="k2" d="M58 176L92 176L164 176L198 176M92 154L92 176L92 252M164 154L164 176L164 252" />
+<path class="k1" d="M100 182L100 236M104 184L104 214M66 182L66 232" />
+<rect class="wod" x="98" y="136" width="60" height="18" rx="2" />
+<rect class="hx" x="132" y="136" width="26" height="18" />
+<rect class="k2" x="98" y="136" width="60" height="18" rx="2" />
+<line class="k1" x1="98" y1="145" x2="158" y2="145" />
+<g transform="translate(96,136) rotate(-132)">
+<path class="wod" d="M0 0L56 0L50 16L6 16Z" />
+<path class="hx" d="M28 0L56 0L50 16L28 16Z" />
+<path class="k2" d="M0 0L56 0L50 16L6 16Z" />
+<ellipse class="wod" cx="28" cy="18" rx="8" ry="3" />
+<ellipse class="k1" cx="28" cy="18" rx="8" ry="3" />
+</g>
+<circle class="wod" cx="96" cy="136" r="4" />
+<circle class="k2" cx="96" cy="136" r="4" />
+<path class="wo" d="M150 132C162 96 196 58 266 32C242 66 218 106 164 140Z" />
+<path class="wg" d="M158 124C178 96 212 62 266 32C248 56 226 88 172 130Z" />
+<path class="h1" d="M164 140C202 116 234 78 266 32C244 64 212 102 158 134Z" />
+<path class="k2" d="M122 198C144 152 192 86 266 32" />
+<path class="k2" d="M122 198L128 174L150 136L158 140L134 176Z" />
+<path class="k1" d="M150 132C156 112 168 92 184 76L176 90C190 72 208 56 228 44L220 56C236 44 252 36 266 32C252 52 238 72 222 90L230 78C214 98 196 116 178 130L184 120C174 130 166 136 158 140" />
+<path class="k1" d="M168 110L190 74M178 98L204 62M192 84L220 50M208 70L238 40M172 126L208 98M188 112L224 84M204 96L240 68" />
+<path class="wb" d="M122 198C118 190 122 182 127 178C129 184 127 192 122 198Z" />
+<circle class="wb" cx="121" cy="201" r="3" />
+<path class="kb1" d="M114 202C118 205 126 205 130 202" />
+</g>
+
+
+<g transform="translate(0,600)">
+<path class="wo" d="M30 244Q96 238 164 244Q220 248 270 242L270 268L30 268Z" />
+<path class="hh" d="M30 244L270 244L270 256L30 256Z" />
+<path class="hx" d="M30 256L270 256L270 268L30 268Z" />
+<path class="wg" d="M34 244C38 234 48 236 50 244ZM148 244C152 236 162 236 164 244Z" />
+<path class="k2" d="M30 244Q96 238 164 244Q220 248 270 242" />
+<path class="k1" d="M30 256Q110 252 190 257Q234 259 270 255M36 244L34 238M40 244L41 236M44 244L47 239" />
+<path class="wo" d="M70 44L98 44L124 242L44 242L48 212L120 212L116 182L52 182L56 152L112 152L108 124L60 124L64 96L104 96L100 68L67 68Z" />
+<rect class="wod" x="66" y="38" width="36" height="8" />
+<circle class="wod" cx="78" cy="34" r="4" />
+<circle class="wod" cx="90" cy="34" r="4" />
+<path class="k2" d="M66 38L102 38L102 46L66 46Z" />
+<circle class="k2" cx="78" cy="34" r="4" />
+<circle class="k2" cx="90" cy="34" r="4" />
+<path class="k3" d="M44 242L70 46M124 242L98 46" />
+<path class="k2" d="M56 242L76 46M112 242L92 46M67 68L101 68M58 96L110 96M60 124L108 124M56 152L112 152M52 182L116 182M48 212L120 212" />
+<path class="k1" d="M58 96L58 90L110 90L110 96M70 46L101 68M98 46L67 68M67 68L104 96M101 68L64 96M64 96L108 124M104 96L60 124M60 124L112 152M108 124L56 152M56 152L116 182M112 152L52 182M52 182L120 212M116 182L48 212M48 212L124 242M120 212L44 242" />
+<line class="k2" x1="84" y1="38" x2="84" y2="242" />
+<rect class="kf" x="80" y="106" width="8" height="12" rx="2" />
+<rect class="wod" x="164" y="236" width="98" height="8" />
+<rect class="k2" x="164" y="236" width="98" height="8" />
+<rect class="wod" x="132" y="220" width="12" height="24" />
+<rect class="k2" x="132" y="220" width="12" height="24" />
+<path class="k2" d="M128 228L148 228M138 158L138 220M138 244L138 268" />
+<circle class="wb" cx="149" cy="224" r="5" />
+<circle class="k1" cx="149" cy="224" r="5" />
+<line class="k1" x1="149" y1="224" x2="152" y2="221" />
+<path class="k3" d="M170 236L198 154L222 236" />
+<path class="k1" d="M178 212L215 212M186 188L208 188M178 212L208 188M215 212L186 188" />
+<rect class="wod" x="228" y="206" width="24" height="30" rx="2" />
+<rect class="hx" x="240" y="206" width="12" height="30" />
+<rect class="k2" x="228" y="206" width="24" height="30" rx="2" />
+<path class="wod" d="M148 128L246 168L242 178L144 138Z" />
+<path class="h1" d="M146 133L244 173L242 178L144 138Z" />
+<path class="k2" d="M148 128L246 168L242 178L144 138Z" />
+<circle class="wod" cx="198" cy="154" r="5" />
+<circle class="k2" cx="198" cy="154" r="5" />
+<path class="wod" d="M152 118L140 116C134 132 134 152 140 170L148 164C146 148 148 132 152 118Z" />
+<path class="hx" d="M146 117L140 116C134 132 134 152 140 170L144 167Z" />
+<path class="k2" d="M152 118L140 116C134 132 134 152 140 170L148 164C146 148 148 132 152 118Z" />
+<path class="wod" d="M240 218L264 196C270 206 268 224 256 232L238 224Z" />
+<path class="hxd" d="M248 210L264 196C270 206 268 224 256 232L244 226Z" />
+<path class="k2" d="M240 218L264 196C270 206 268 224 256 232L238 224Z" />
+<line class="k3" x1="244" y1="174" x2="254" y2="206" />
+<circle class="kf" cx="240" cy="220" r="3" />
+<circle class="kf" cx="254" cy="206" r="3" />
+</g>
+
+
+<g transform="translate(300,600)">
+<path class="wg" d="M62 72L92 44L126 62L162 38L198 58L236 44L250 74Z" />
+<path class="k1" d="M62 72L92 44L126 62L162 38L198 58L236 44L250 74M92 44L104 68M162 38L150 66M198 58L208 72" />
+<path class="wbl" d="M66 72L234 72L224 98Q150 116 76 98Z" />
+<path class="hh" d="M66 72L234 72L224 98Q150 116 76 98Z" />
+<line class="k1" x1="66" y1="72" x2="234" y2="72" />
+<path class="wo" d="M72 86Q150 116 228 86L218 96L194 232Q150 244 106 232L82 96Z" />
+<path class="hv" d="M134 106Q180 108 218 96L194 232Q168 240 144 238Z" />
+<path class="hx" d="M178 104L218 96L194 232L168 237ZM82 96Q150 124 218 96L216 108Q150 134 84 108Z" />
+<path class="k2" d="M72 86Q150 116 228 86M78 94Q150 124 222 94M106 232Q150 244 194 232" />
+<path class="k1" d="M98 104L114 233M116 110L126 236M134 113L138 238M166 113L162 238M184 110L174 236M202 104L186 233M88 136Q150 158 212 136M96 172Q150 190 204 172M102 206Q150 220 198 206" />
+<rect class="kf" x="134" y="108" width="8" height="8" />
+<rect class="kf" x="146" y="109" width="8" height="8" />
+<rect class="kf" x="158" y="108" width="8" height="8" />
+<path class="wbl" d="M132 114L168 114L186 234L114 234Z" />
+<path class="wb" d="M135 114L142 114L134 230L122 230ZM147 115L153 115L156 232L144 232ZM158 114L165 114L178 230L166 230Z" />
+<path class="kb1" d="M138 116L128 228M150 116L150 230M162 116L172 228M142 140L138 216M158 140L162 216" />
+<path class="k1" d="M134 114L120 228M166 114L180 228" />
+<path class="wbl" d="M98 236L202 236L222 268L78 268Z" />
+<path class="wb" d="M118 242C136 248 164 248 182 242L198 268L102 268Z" />
+<path class="kb" d="M118 252Q150 258 182 252M108 262Q150 268 192 262" />
+<path class="k1" d="M112 234C112 226 124 224 128 230C132 222 146 222 150 230C154 222 168 222 172 230C176 224 188 226 188 234M106 240C114 236 124 238 130 242M170 242C176 238 186 236 194 240" />
+<path class="wod" d="M30 48L68 62L84 96L108 236L82 266L30 266Z" />
+<path class="wg" d="M30 48L68 62L76 82L54 112L74 148L50 186L30 176Z" />
+<path class="h1" d="M48 64L84 96L108 236L82 266L58 214L72 170L54 126Z" />
+<path class="hx" d="M72 92L84 96L108 236L82 266L74 232L86 190L72 144Z" />
+<path class="k2" d="M30 48L68 62L84 96L108 236L82 266" />
+<path class="k1" d="M44 76L68 98L58 134L78 172L64 218L82 254M34 118L58 134M36 180L64 196" />
+<path class="wod" d="M270 48L232 62L216 96L192 236L218 266L270 266Z" />
+<path class="wg" d="M270 48L232 62L224 82L246 112L226 148L250 186L270 176Z" />
+<path class="h2" d="M252 64L216 96L192 236L218 266L242 214L228 170L246 126Z" />
+<path class="hx" d="M216 96L192 236L218 266L234 220L218 168L230 124Z" />
+<path class="k2" d="M270 48L232 62L216 96L192 236L218 266" />
+<path class="k1" d="M256 76L232 98L242 134L222 172L236 218L218 254M266 118L242 134M264 180L236 196" />
+<path class="wgd" d="M42 48L48 34L54 48ZM54 54L60 40L66 54ZM236 54L242 38L248 54ZM250 50L256 34L262 50Z" />
+<path class="k1" d="M42 48L48 34L54 48M54 54L60 40L66 54M236 54L242 38L248 54M250 50L256 34L262 50" />
+</g>
+
+
+<g transform="translate(600,600)">
+<path class="wg" d="M30 250Q118 236 270 248L270 268L30 268Z" />
+<path class="wo" d="M30 256Q118 244 270 256L270 268L30 268Z" />
+<path class="h1" d="M30 256Q118 244 270 256L270 268L30 268Z" />
+<path class="hx" d="M174 246L260 247L252 253L168 251Z" />
+<path class="k2" d="M30 250Q118 236 270 248" />
+<path class="k1" d="M30 260Q120 250 270 260M52 248L50 240M56 247L58 239M60 247L64 241M146 243L144 236M150 243L153 236" />
+<rect class="wod" x="104" y="240" width="28" height="6" rx="1" />
+<rect class="k2" x="104" y="240" width="28" height="6" rx="1" />
+<polygon class="wo" points="111,240 115,122 121,122 125,240" />
+<polygon class="hv" points="118,240 118,122 121,122 125,240" />
+<polygon class="hx" points="120,240 120,122 121,122 125,240" />
+<path class="k2" d="M111 240L115 122L121 122L125 240Z" />
+<path class="k1" d="M114 156L122 156M113 190L123 190M112 220L124 220M116 240L116 231C116 229 120 229 120 231L120 240" />
+<rect class="wod" x="112" y="112" width="20" height="11" rx="3" />
+<rect class="hx" x="120" y="112" width="12" height="11" />
+<rect class="k2" x="112" y="112" width="20" height="11" rx="3" />
+<g transform="translate(118,118)">
+<use href="#bl" />
+<use href="#bl" transform="rotate(120)" />
+<use href="#bl" transform="rotate(240)" />
+<circle class="wod" cx="0" cy="0" r="7" />
+<path class="hx" d="M4 -5A7 7 0 0 1 -4 5A5 5 0 0 0 4 -5Z" />
+<circle class="k2" cx="0" cy="0" r="7" />
+<circle class="kf" cx="-2" cy="-2" r="1" />
+</g>
+<path class="k2" d="M198 232L198 245M238 228L238 246M214 218L210 245M232 214L242 246M192 245L204 245M232 246L248 246" />
+<polygon class="wod" points="166,234 266,226 266,232 166,240" />
+<polygon class="wo" points="178,194 256,188 266,226 166,234" />
+<polygon class="wg" points="180,197 254,191 262,223 170,230" />
+<polygon class="hx" points="180,197 254,191 262,223 170,230" />
+<polygon class="wb" points="180,197 198,196 196,207 177,208" />
+<polygon class="wbl" points="198,196 217,194 216,205 196,207" />
+<polygon class="wbl" points="177,208 196,207 193,218 174,219" />
+<path class="k2" d="M178 194L256 188L266 226L166 234ZM166 234L166 240L266 232L266 226" />
+<polygon class="k1" points="180,197 254,191 262,223 170,230" />
+<path class="k1" d="M198 196L191 228M217 194L215 227M236 192L238 225M177 208L257 202M174 219L259 212" />
+<path class="kb1" d="M183 200L194 199M181 204L190 203" />
+</g>
+</svg>

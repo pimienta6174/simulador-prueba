@@ -1,0 +1,761 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1618 1000" width="1618" height="1000">
+  <defs>
+    <clipPath id="plate-clip">
+      <rect x="40" y="40" width="1538" height="920" />
+    </clipPath>
+    <clipPath id="c-ball">
+      <circle cx="0" cy="0" r="15" />
+    </clipPath>
+    <clipPath id="c-u235">
+      <circle cx="0" cy="0" r="115" />
+    </clipPath>
+    <clipPath id="c-ba">
+      <circle cx="0" cy="0" r="85" />
+    </clipPath>
+    <clipPath id="c-kr">
+      <circle cx="0" cy="0" r="70" />
+    </clipPath>
+    <clipPath id="c-neut">
+      <circle cx="0" cy="0" r="12" />
+    </clipPath>
+
+
+    <pattern id="p-h45" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#3B2A1A" stroke-width="1" stroke-opacity="0.48" />
+    </pattern>
+    <pattern id="p-hm45" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#3B2A1A" stroke-width="1" stroke-opacity="0.52" />
+    </pattern>
+    <pattern id="p-cross" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path d="M0 0 L5 5 M5 0 L0 5" stroke="#3B2A1A" stroke-width="1" stroke-opacity="0.45" fill="none" />
+    </pattern>
+    <pattern id="p-horz" width="12" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="2" x2="12" y2="2" stroke="#3B2A1A" stroke-width="1" stroke-opacity="0.32" />
+    </pattern>
+    <pattern id="p-vert" width="4" height="12" patternUnits="userSpaceOnUse">
+      <line x1="2" y1="0" x2="2" y2="12" stroke="#3B2A1A" stroke-width="1" stroke-opacity="0.34" />
+    </pattern>
+    <pattern id="p-dots" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#3B2A1A" fill-opacity="0.38" />
+      <circle cx="6" cy="5" r="1" fill="#3B2A1A" fill-opacity="0.28" />
+      <circle cx="3" cy="7" r="1" fill="#3B2A1A" fill-opacity="0.22" />
+    </pattern>
+    <pattern id="p-dense" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 0 L4 4 M4 0 L0 4 M0 2 L4 2" stroke="#3B2A1A" stroke-width="1" stroke-opacity="0.62" fill="none" />
+    </pattern>
+
+
+    <g id="ball-etch">
+      <g clip-path="url(#c-ball)">
+        <path d="M-15 4 Q-2 15 15 -4 L16 16 L-16 16 Z" fill="url(#p-h45)" />
+        <path d="M-11 10 Q3 16 15 -1 L16 16 L-16 16 Z" fill="url(#p-cross)" />
+        <path d="M-14 2 Q-3 10 12 -9 M-13 6 Q0 13 14 -5 M-10 10 Q3 15 15 -1 M-6 13 Q6 16 14 4 M-11 -4 Q-4 4 7 -12 M6 -13 Q13 -3 8 12 M2 -11 Q10 -1 4 14 M-3 -8 Q6 2 -1 14" stroke="#3B2A1A" stroke-width="1" stroke-opacity="0.68" fill="none" />
+        <circle cx="-5" cy="-5" r="5" fill="#EFE6D2" fill-opacity="0.55" />
+        <circle cx="-3" cy="-3" r="8" fill="url(#p-dots)" opacity="0.5" />
+      </g>
+      <path d="M-11 -10 A15 15 0 0 1 12 -9 A15 15 0 0 1 -10 11 A15 15 0 0 1 -11 -10 Z" fill="none" stroke="#3B2A1A" stroke-width="1" />
+      <path d="M12 -9 A15 15 0 0 1 -10 11 A16 16 0 0 0 13 -7 Z" fill="#3B2A1A" />
+    </g>
+
+
+    <g id="no1">
+      <circle cx="0" cy="0" r="15" fill="#EFE6D2" />
+      <circle cx="1" cy="1" r="14" fill="#D9B23A" fill-opacity="0.34" />
+      <circle cx="2" cy="2" r="14" fill="url(#p-horz)" opacity="0.55" />
+      <use href="#ball-etch" />
+    </g>
+    <g id="no2">
+      <circle cx="0" cy="0" r="15" fill="#EFE6D2" />
+      <circle cx="1" cy="1" r="14" fill="#C9A86A" fill-opacity="0.48" />
+      <circle cx="0" cy="0" r="15" fill="url(#p-h45)" opacity="0.72" />
+      <use href="#ball-etch" />
+    </g>
+    <g id="no3">
+      <circle cx="0" cy="0" r="15" fill="#EFE6D2" />
+      <circle cx="0" cy="0" r="15" fill="#C9A86A" fill-opacity="0.62" />
+      <circle cx="0" cy="0" r="15" fill="url(#p-cross)" opacity="0.88" />
+      <circle cx="3" cy="3" r="13" fill="url(#p-dense)" opacity="0.65" />
+      <use href="#ball-etch" />
+    </g>
+    <g id="ns1">
+      <circle cx="0" cy="0" r="15" fill="#EFE6D2" />
+      <circle cx="1" cy="1" r="14" fill="#8A9A72" fill-opacity="0.38" />
+      <circle cx="0" cy="0" r="15" fill="url(#p-vert)" opacity="0.55" />
+      <use href="#ball-etch" />
+    </g>
+    <g id="ns2">
+      <circle cx="0" cy="0" r="15" fill="#EFE6D2" />
+      <circle cx="1" cy="1" r="14" fill="#8A9A72" fill-opacity="0.52" />
+      <circle cx="0" cy="0" r="15" fill="url(#p-hm45)" opacity="0.75" />
+      <use href="#ball-etch" />
+    </g>
+    <g id="ns3">
+      <circle cx="0" cy="0" r="15" fill="#EFE6D2" />
+      <circle cx="0" cy="0" r="15" fill="#8A9A72" fill-opacity="0.62" />
+      <circle cx="0" cy="0" r="15" fill="url(#p-dense)" opacity="0.82" />
+      <use href="#ball-etch" />
+    </g>
+
+
+    <g id="neutron">
+      <circle cx="0" cy="0" r="22" fill="#6FD3FF" fill-opacity="0.16" />
+      <circle cx="0" cy="0" r="17" fill="#6FD3FF" fill-opacity="0.26" />
+      <circle cx="0" cy="0" r="12" fill="#1C8FD8" />
+      <g clip-path="url(#c-neut)">
+        <circle cx="-3" cy="-3" r="9" fill="#6FD3FF" />
+        <circle cx="-5" cy="-5" r="4" fill="#EFE6D2" fill-opacity="0.88" />
+        <path d="M-12 4 Q0 12 11 -5 L13 13 L-13 13 Z" fill="#1C8FD8" fill-opacity="0.85" />
+        <path d="M-11 5 Q1 12 11 -4 M-9 8 Q3 13 12 0 M-6 11 Q5 13 11 4 M4 -11 Q11 -2 6 11" stroke="#3B2A1A" stroke-width="1" stroke-opacity="0.62" fill="none" />
+        <circle cx="2" cy="3" r="11" fill="url(#p-h45)" opacity="0.45" />
+      </g>
+      <circle cx="0" cy="0" r="12" fill="none" stroke="#3B2A1A" stroke-width="1" />
+      <path d="M9 -8 A12 12 0 0 1 -8 9 A13 13 0 0 0 10 -6 Z" fill="#3B2A1A" />
+    </g>
+
+
+    <g id="u235-cluster">
+      <use href="#no2" x="100" y="0" />
+      <use href="#ns3" x="97" y="24" />
+      <use href="#no3" x="89" y="46" />
+      <use href="#ns3" x="75" y="66" />
+      <use href="#no3" x="57" y="82" />
+      <use href="#ns3" x="35" y="94" />
+      <use href="#no3" x="12" y="99" />
+      <use href="#ns2" x="-12" y="99" />
+      <use href="#no2" x="-35" y="94" />
+      <use href="#ns2" x="-57" y="82" />
+      <use href="#no2" x="-75" y="66" />
+      <use href="#ns2" x="-89" y="46" />
+      <use href="#no1" x="-97" y="24" />
+      <use href="#ns1" x="-100" y="0" />
+      <use href="#no1" x="-97" y="-24" />
+      <use href="#ns1" x="-89" y="-46" />
+      <use href="#no1" x="-75" y="-66" />
+      <use href="#ns1" x="-57" y="-82" />
+      <use href="#no1" x="-35" y="-94" />
+      <use href="#ns1" x="-12" y="-99" />
+      <use href="#no1" x="12" y="-99" />
+      <use href="#ns2" x="35" y="-94" />
+      <use href="#no2" x="57" y="-82" />
+      <use href="#ns2" x="75" y="-66" />
+      <use href="#no2" x="89" y="-46" />
+      <use href="#ns2" x="97" y="-24" />
+
+
+      <use href="#ns3" x="78" y="11" />
+      <use href="#no3" x="71" y="34" />
+      <use href="#ns3" x="58" y="54" />
+      <use href="#no3" x="39" y="69" />
+      <use href="#ns3" x="17" y="77" />
+      <use href="#no2" x="-6" y="79" />
+      <use href="#ns2" x="-29" y="73" />
+      <use href="#no2" x="-49" y="62" />
+      <use href="#ns2" x="-65" y="45" />
+      <use href="#no1" x="-75" y="24" />
+      <use href="#ns1" x="-79" y="0" />
+      <use href="#no1" x="-75" y="-24" />
+      <use href="#ns1" x="-65" y="-45" />
+      <use href="#no1" x="-49" y="-62" />
+      <use href="#ns1" x="-29" y="-73" />
+      <use href="#no1" x="-6" y="-79" />
+      <use href="#ns1" x="17" y="-77" />
+      <use href="#no2" x="39" y="-69" />
+      <use href="#ns2" x="58" y="-54" />
+      <use href="#no2" x="71" y="-34" />
+      <use href="#ns2" x="78" y="-12" />
+      <use href="#no3" x="64" y="44" />
+
+
+      <use href="#no3" x="58" y="0" />
+      <use href="#ns3" x="54" y="21" />
+      <use href="#no3" x="43" y="39" />
+      <use href="#ns3" x="27" y="51" />
+      <use href="#no2" x="8" y="57" />
+      <use href="#ns2" x="-13" y="57" />
+      <use href="#no2" x="-32" y="48" />
+      <use href="#ns2" x="-47" y="34" />
+      <use href="#no1" x="-56" y="15" />
+      <use href="#ns1" x="-57" y="-6" />
+      <use href="#no1" x="-51" y="-26" />
+      <use href="#ns1" x="-39" y="-43" />
+      <use href="#no1" x="-22" y="-54" />
+      <use href="#ns1" x="-2" y="-58" />
+      <use href="#no2" x="19" y="-55" />
+      <use href="#ns2" x="37" y="-45" />
+      <use href="#no2" x="51" y="-28" />
+
+
+      <use href="#ns3" x="38" y="5" />
+      <use href="#no3" x="33" y="19" />
+      <use href="#ns2" x="21" y="32" />
+      <use href="#no2" x="6" y="38" />
+      <use href="#ns2" x="-11" y="36" />
+      <use href="#no2" x="-26" y="28" />
+      <use href="#ns1" x="-36" y="13" />
+      <use href="#no1" x="-38" y="-4" />
+      <use href="#ns1" x="-32" y="-20" />
+      <use href="#no1" x="-20" y="-32" />
+      <use href="#ns1" x="-4" y="-38" />
+      <use href="#no2" x="13" y="-36" />
+      <use href="#ns2" x="28" y="-26" />
+      <use href="#no2" x="36" y="-11" />
+
+
+      <use href="#no2" x="19" y="0" />
+      <use href="#ns2" x="14" y="13" />
+      <use href="#no2" x="0" y="19" />
+      <use href="#ns1" x="-13" y="14" />
+      <use href="#no1" x="-19" y="0" />
+      <use href="#ns1" x="-14" y="-13" />
+      <use href="#no1" x="0" y="-19" />
+      <use href="#ns2" x="13" y="-14" />
+
+
+      <use href="#no1" x="-5" y="-4" />
+      <use href="#ns2" x="6" y="3" />
+      <use href="#no2" x="-2" y="6" />
+    </g>
+
+
+    <g id="u235-shade" clip-path="url(#c-u235)">
+      <path d="M-98 58 Q18 112 92 -68 L120 120 L-120 120 Z" fill="url(#p-h45)" opacity="0.65" />
+      <path d="M-70 92 Q42 115 106 -30 L120 120 L-120 120 Z" fill="url(#p-cross)" opacity="0.72" />
+      <path d="M-32 108 Q68 112 112 12 L120 120 L-120 120 Z" fill="url(#p-dense)" opacity="0.68" />
+      <path d="M-92 64 Q16 116 96 -58 M-82 78 Q28 118 104 -42 M-68 90 Q40 120 109 -24 M-52 100 Q54 120 113 -6 M-34 108 Q68 118 114 14 M-12 113 Q80 114 112 34 M72 -88 Q116 -10 74 88 M54 -96 Q104 -14 56 98 M34 -102 Q90 -18 36 106" stroke="#3B2A1A" stroke-width="1" stroke-opacity="0.48" fill="none" />
+    </g>
+
+
+    <g id="u235-full">
+      <circle cx="6" cy="8" r="115" fill="url(#p-dots)" opacity="0.55" />
+      <use href="#u235-cluster" />
+      <use href="#u235-shade" />
+    </g>
+
+
+    <g id="ink-arrow">
+      <path d="M0 -1 L46 -2 L44 -7 L62 0 L44 7 L46 2 L0 1 Z" fill="#3B2A1A" />
+      <line x1="-14" y1="0" x2="-4" y2="0" stroke="#3B2A1A" stroke-width="1" stroke-dasharray="3 3" />
+    </g>
+
+
+    <g id="gamma-wave">
+      <path d="M0 0 Q6 -11 12 0 T24 0 T36 0 T48 0 T60 0 T72 0" fill="none" stroke="#6FD3FF" stroke-width="6" stroke-opacity="0.42" stroke-linecap="round" />
+      <path d="M0 0 Q6 -11 12 0 T24 0 T36 0 T48 0 T60 0 T72 0" fill="none" stroke="#1C8FD8" stroke-width="2" stroke-linecap="round" />
+      <path d="M0 0 Q6 -11 12 0 T24 0 T36 0 T48 0 T60 0 T72 0" fill="none" stroke="#3B2A1A" stroke-width="1" stroke-opacity="0.5" stroke-dasharray="2 3" />
+      <path d="M70 -5 L82 0 L70 5 L73 0 Z" fill="#1C8FD8" stroke="#3B2A1A" stroke-width="1" />
+    </g>
+  </defs>
+
+
+  
+  <rect x="0" y="0" width="1618" height="1000" fill="#EFE6D2" />
+  <rect x="0" y="0" width="1618" height="1000" fill="url(#p-horz)" opacity="0.24" />
+  <rect x="0" y="0" width="1618" height="1000" fill="url(#p-dots)" opacity="0.32" />
+
+
+  
+  <g opacity="0.42">
+    <ellipse cx="148" cy="112" rx="95" ry="58" fill="#C9A86A" fill-opacity="0.18" />
+    <ellipse cx="148" cy="112" rx="95" ry="58" fill="url(#p-dots)" opacity="0.45" />
+    <circle cx="215" cy="88" r="14" fill="#C9A86A" fill-opacity="0.22" />
+    <circle cx="96" cy="154" r="9" fill="#3B2A1A" fill-opacity="0.08" />
+    <ellipse cx="1450" cy="96" rx="110" ry="52" fill="#C9A86A" fill-opacity="0.16" />
+    <ellipse cx="1450" cy="96" rx="110" ry="52" fill="url(#p-dots)" opacity="0.4" />
+    <ellipse cx="132" cy="885" rx="105" ry="62" fill="#C9A86A" fill-opacity="0.18" />
+    <ellipse cx="132" cy="885" rx="105" ry="62" fill="url(#p-h45)" opacity="0.22" />
+    <circle cx="242" cy="912" r="11" fill="#C9A86A" fill-opacity="0.24" />
+    <ellipse cx="1465" cy="905" rx="115" ry="54" fill="#C9A86A" fill-opacity="0.17" />
+    <ellipse cx="1465" cy="905" rx="115" ry="54" fill="url(#p-dots)" opacity="0.42" />
+    <ellipse cx="565" cy="130" rx="74" ry="38" fill="#C9A86A" fill-opacity="0.12" />
+    <ellipse cx="565" cy="130" rx="74" ry="38" fill="url(#p-dots)" opacity="0.3" />
+    <ellipse cx="470" cy="850" rx="86" ry="44" fill="#C9A86A" fill-opacity="0.13" />
+    <ellipse cx="470" cy="850" rx="86" ry="44" fill="url(#p-dots)" opacity="0.32" />
+    <circle cx="1235" cy="138" r="16" fill="#C9A86A" fill-opacity="0.18" />
+    <circle cx="1258" cy="152" r="7" fill="#3B2A1A" fill-opacity="0.07" />
+    <circle cx="885" cy="112" r="10" fill="#C9A86A" fill-opacity="0.16" />
+    <circle cx="385" cy="212" r="8" fill="#C9A86A" fill-opacity="0.15" />
+  </g>
+
+
+  
+  <g stroke="#3B2A1A" stroke-width="1" stroke-opacity="0.08" fill="none">
+    <path d="M100 40 V960 M200 40 V960 M300 40 V960 M400 40 V960 M500 40 V960 M600 40 V960 M700 40 V960 M800 40 V960 M900 40 V960 M1100 40 V960 M1200 40 V960 M1300 40 V960 M1400 40 V960 M1500 40 V960" />
+    <path d="M40 100 H1578 M40 200 H1578 M40 300 H1578 M40 400 H1578 M40 600 H1578 M40 700 H1578 M40 800 H1578 M40 900 H1578" />
+    <line x1="1000" y1="40" x2="1000" y2="960" stroke-opacity="0.15" stroke-dasharray="5 5" />
+    <line x1="40" y1="485" x2="1578" y2="485" stroke-opacity="0.14" stroke-dasharray="5 5" />
+  </g>
+
+
+  
+  <g clip-path="url(#plate-clip)">
+
+
+    
+    <g transform="translate(1000 485)">
+      <circle cx="0" cy="0" r="145" fill="#D9B23A" fill-opacity="0.12" />
+      <circle cx="0" cy="0" r="110" fill="#C9A86A" fill-opacity="0.18" />
+      <circle cx="0" cy="0" r="76" fill="#D9B23A" fill-opacity="0.26" />
+      <circle cx="0" cy="0" r="118" fill="url(#p-dots)" opacity="0.48" />
+      <circle cx="0" cy="0" r="46" fill="#6FD3FF" fill-opacity="0.22" />
+      <circle cx="0" cy="0" r="24" fill="#EFE6D2" fill-opacity="0.82" />
+
+
+      
+      <g stroke="#C9A86A" stroke-width="2" stroke-opacity="0.55">
+        <path d="M-135 0 L135 0 M0 -135 L0 135 M-96 -96 L96 96 M-96 96 L96 -96 M-125 -52 L125 52 M-125 52 L125 -52 M-52 -125 L52 125 M-52 125 L52 -125" />
+      </g>
+      <g stroke="#3B2A1A" stroke-width="1" stroke-opacity="0.62">
+        <path d="M18 0 L148 0 M-18 0 L-128 0 M0 -18 L0 -142 M0 18 L0 142" />
+        <path d="M13 -13 L108 -108 M-13 13 L-102 102 M13 13 L108 108 M-13 -13 L-102 -102" />
+        <path d="M22 -9 L132 -55 M-22 9 L-115 48 M22 9 L132 55 M-22 -9 L-115 -48" />
+        <path d="M9 -22 L55 -132 M-9 22 L-48 118 M9 22 L55 132 M-9 -22 L-48 -118" />
+        <path d="M26 -4 L96 -16 M-26 4 L-92 15 M26 4 L96 16 M-26 -4 L-92 -15" />
+        <path d="M4 -26 L16 -96 M-4 26 L-15 96 M4 26 L16 96 M-4 -26 L-16 -96" />
+        <path d="M21 -15 L88 -62 M-21 15 L-86 60 M21 15 L88 62 M-21 -15 L-86 -60" />
+        <path d="M15 -21 L62 -88 M-15 21 L-60 86 M15 21 L62 88 M-15 -21 L-60 -86" />
+      </g>
+      <circle cx="0" cy="0" r="34" fill="none" stroke="#3B2A1A" stroke-width="1" stroke-dasharray="2 4" stroke-opacity="0.55" />
+      <circle cx="0" cy="0" r="62" fill="none" stroke="#3B2A1A" stroke-width="1" stroke-dasharray="1 5" stroke-opacity="0.45" />
+      <circle cx="0" cy="0" r="10" fill="#D9B23A" fill-opacity="0.7" />
+      <circle cx="0" cy="0" r="5" fill="#6FD3FF" fill-opacity="0.9" />
+    </g>
+
+
+    
+    <g transform="translate(1000 485) rotate(-132) translate(52 0)">
+      <use href="#gamma-wave" />
+    </g>
+    <g transform="translate(1000 485) rotate(-96) translate(56 0)">
+      <use href="#gamma-wave" />
+    </g>
+    <g transform="translate(1000 485) rotate(132) translate(52 0)">
+      <use href="#gamma-wave" />
+    </g>
+
+
+    
+    <g stroke="#3B2A1A" stroke-width="1" fill="none">
+      <path d="M1014 448 L1062 322" stroke-dasharray="4 3" stroke-opacity="0.7" />
+      <path d="M1006 444 L1048 334" stroke-opacity="0.42" />
+      <path d="M1022 454 L1074 328" stroke-opacity="0.42" />
+
+
+      <path d="M1014 522 L1066 658" stroke-dasharray="4 3" stroke-opacity="0.7" />
+      <path d="M1006 526 L1052 648" stroke-opacity="0.42" />
+      <path d="M1022 516 L1078 652" stroke-opacity="0.42" />
+    </g>
+
+
+    
+    <g>
+      <path d="M44 485 L112 485" stroke="#6FD3FF" stroke-width="7" stroke-opacity="0.32" stroke-linecap="round" />
+      <path d="M52 485 L113 485" stroke="#1C8FD8" stroke-width="2" />
+      <path d="M46 481 L108 483 M46 489 L108 487" stroke="#3B2A1A" stroke-width="1" stroke-opacity="0.55" stroke-dasharray="5 3" />
+      <path d="M140 485 L216 485" stroke="#1C8FD8" stroke-width="1" stroke-dasharray="4 3" />
+      <path d="M142 485 L212 485" stroke="#3B2A1A" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.7" />
+      <path d="M204 480 L220 485 L204 490 L208 485 Z" fill="#3B2A1A" />
+      <use href="#neutron" x="125" y="485" />
+    </g>
+
+
+    
+    <g transform="translate(340 485)">
+      <use href="#u235-full" />
+    </g>
+
+
+    
+    <g transform="translate(476 485)">
+      <use href="#ink-arrow" />
+    </g>
+
+
+    
+    <g transform="translate(690 485)">
+      
+      <path d="M-126 0 C-126 -62 -82 -90 -44 -74 C-16 -62 -10 -46 0 -46 C10 -46 16 -62 44 -74 C82 -90 126 -62 126 0 C126 62 82 90 44 74 C16 62 10 46 0 46 C-10 46 -16 62 -44 74 C-82 90 -126 62 -126 0 Z" transform="translate(6 8)" fill="url(#p-dots)" opacity="0.55" />
+
+
+      
+      <g stroke="#3B2A1A" stroke-width="1" fill="none" stroke-opacity="0.62">
+        <path d="M-136 -36 A82 82 0 0 0 -136 36" />
+        <path d="M-143 -26 A88 88 0 0 0 -143 26" stroke-dasharray="3 3" />
+        <path d="M136 -36 A82 82 0 0 1 136 36" />
+        <path d="M143 -26 A88 88 0 0 1 143 26" stroke-dasharray="3 3" />
+        <path d="M-18 -64 Q0 -50 18 -64 M-14 -72 Q0 -60 14 -72" stroke-dasharray="2 3" />
+        <path d="M-18 64 Q0 50 18 64 M-14 72 Q0 60 14 72" stroke-dasharray="2 3" />
+      </g>
+
+
+      
+      <use href="#no1" x="-16" y="-34" />
+      <use href="#ns1" x="0" y="-31" />
+      <use href="#no2" x="16" y="-34" />
+      <use href="#ns2" x="-16" y="34" />
+      <use href="#no3" x="0" y="31" />
+      <use href="#ns3" x="16" y="34" />
+      <use href="#no1" x="-18" y="-13" />
+      <use href="#ns2" x="18" y="-13" />
+      <use href="#ns2" x="-18" y="13" />
+      <use href="#no3" x="18" y="13" />
+      <use href="#no2" x="-8" y="0" />
+      <use href="#ns2" x="8" y="0" />
+
+
+      
+      <use href="#ns1" x="-36" y="-56" />
+      <use href="#no1" x="-57" y="-64" />
+      <use href="#ns1" x="-80" y="-61" />
+      <use href="#no1" x="-100" y="-49" />
+      <use href="#ns1" x="-113" y="-30" />
+      <use href="#no1" x="-118" y="-8" />
+      <use href="#ns1" x="-116" y="15" />
+      <use href="#no2" x="-106" y="36" />
+      <use href="#ns2" x="-89" y="53" />
+      <use href="#no2" x="-67" y="63" />
+      <use href="#ns3" x="-44" y="60" />
+      <use href="#no3" x="-29" y="47" />
+      <use href="#ns1" x="-29" y="-43" />
+
+
+      <use href="#no1" x="-44" y="-38" />
+      <use href="#ns1" x="-63" y="-44" />
+      <use href="#no1" x="-83" y="-39" />
+      <use href="#ns1" x="-96" y="-23" />
+      <use href="#no1" x="-99" y="-3" />
+      <use href="#ns2" x="-94" y="18" />
+      <use href="#no2" x="-80" y="34" />
+      <use href="#ns2" x="-60" y="42" />
+      <use href="#no3" x="-41" y="36" />
+      <use href="#ns2" x="-33" y="19" />
+      <use href="#no1" x="-33" y="-19" />
+      <use href="#ns2" x="-31" y="0" />
+
+
+      <use href="#ns1" x="-52" y="-21" />
+      <use href="#no1" x="-71" y="-24" />
+      <use href="#ns1" x="-81" y="-9" />
+      <use href="#no2" x="-78" y="10" />
+      <use href="#ns2" x="-65" y="23" />
+      <use href="#no2" x="-48" y="19" />
+      <use href="#ns1" x="-45" y="-2" />
+      <use href="#no1" x="-63" y="-6" />
+      <use href="#ns2" x="-60" y="8" />
+      <use href="#no1" x="-71" y="-43" />
+      <use href="#ns2" x="-72" y="44" />
+      <use href="#no2" x="-92" y="29" />
+      <use href="#ns1" x="-91" y="-33" />
+      <use href="#no1" x="-58" y="-1" />
+
+
+      
+      <use href="#no1" x="36" y="-56" />
+      <use href="#ns1" x="57" y="-64" />
+      <use href="#no2" x="80" y="-61" />
+      <use href="#ns2" x="100" y="-49" />
+      <use href="#no2" x="113" y="-30" />
+      <use href="#ns3" x="118" y="-8" />
+      <use href="#no3" x="116" y="15" />
+      <use href="#ns3" x="106" y="36" />
+      <use href="#no3" x="89" y="53" />
+      <use href="#ns3" x="67" y="63" />
+      <use href="#no3" x="44" y="60" />
+      <use href="#ns3" x="29" y="47" />
+      <use href="#no1" x="29" y="-43" />
+
+
+      <use href="#ns1" x="44" y="-38" />
+      <use href="#no1" x="63" y="-44" />
+      <use href="#ns2" x="83" y="-39" />
+      <use href="#no2" x="96" y="-23" />
+      <use href="#ns3" x="99" y="-3" />
+      <use href="#no3" x="94" y="18" />
+      <use href="#ns3" x="80" y="34" />
+      <use href="#no3" x="60" y="42" />
+      <use href="#ns3" x="41" y="36" />
+      <use href="#no2" x="33" y="19" />
+      <use href="#ns1" x="33" y="-19" />
+      <use href="#no2" x="31" y="0" />
+
+
+      <use href="#no1" x="52" y="-21" />
+      <use href="#ns2" x="71" y="-24" />
+      <use href="#no2" x="81" y="-9" />
+      <use href="#ns3" x="78" y="10" />
+      <use href="#no3" x="65" y="23" />
+      <use href="#ns2" x="48" y="19" />
+      <use href="#no2" x="45" y="-2" />
+      <use href="#ns2" x="63" y="-6" />
+      <use href="#no3" x="60" y="8" />
+      <use href="#ns2" x="71" y="-43" />
+      <use href="#no3" x="72" y="44" />
+      <use href="#ns3" x="92" y="29" />
+      <use href="#no2" x="91" y="-33" />
+      <use href="#ns2" x="58" y="-1" />
+
+
+      
+      <path d="M-116 32 Q-64 82 -20 42 Q0 28 20 44 Q68 84 122 -22 L126 76 L-122 76 Z" fill="url(#p-cross)" opacity="0.52" />
+      <path d="M-106 46 Q-62 76 -26 48 M-92 58 Q-56 78 -32 56 M26 48 Q68 80 116 14 M36 58 Q78 80 120 28 M0 -44 Q-5 0 0 44 M-7 -40 Q-12 0 -7 40 M7 -40 Q12 0 7 40" stroke="#3B2A1A" stroke-width="1" stroke-opacity="0.55" fill="none" />
+    </g>
+
+
+    
+    <g transform="translate(856 485)">
+      <use href="#ink-arrow" />
+    </g>
+
+
+    
+    <g transform="translate(1095 235)">
+      <circle cx="5" cy="7" r="85" fill="url(#p-dots)" opacity="0.52" />
+      
+      <use href="#no2" x="70" y="0" />
+      <use href="#ns3" x="67" y="22" />
+      <use href="#no3" x="57" y="41" />
+      <use href="#ns3" x="41" y="57" />
+      <use href="#no3" x="22" y="67" />
+      <use href="#ns3" x="0" y="70" />
+      <use href="#no2" x="-22" y="67" />
+      <use href="#ns2" x="-41" y="57" />
+      <use href="#no2" x="-57" y="41" />
+      <use href="#ns1" x="-67" y="22" />
+      <use href="#no1" x="-70" y="0" />
+      <use href="#ns1" x="-67" y="-22" />
+      <use href="#no1" x="-57" y="-41" />
+      <use href="#ns1" x="-41" y="-57" />
+      <use href="#no1" x="-22" y="-67" />
+      <use href="#ns1" x="0" y="-70" />
+      <use href="#no1" x="22" y="-67" />
+      <use href="#ns2" x="41" y="-57" />
+      <use href="#no2" x="57" y="-41" />
+      <use href="#ns2" x="67" y="-22" />
+      
+      <use href="#ns3" x="49" y="5" />
+      <use href="#no3" x="43" y="24" />
+      <use href="#ns3" x="29" y="40" />
+      <use href="#no3" x="10" y="48" />
+      <use href="#ns2" x="-10" y="48" />
+      <use href="#no2" x="-29" y="40" />
+      <use href="#ns2" x="-43" y="24" />
+      <use href="#no1" x="-49" y="5" />
+      <use href="#ns1" x="-47" y="-15" />
+      <use href="#no1" x="-36" y="-33" />
+      <use href="#ns1" x="-19" y="-45" />
+      <use href="#no1" x="1" y="-49" />
+      <use href="#ns2" x="21" y="-44" />
+      <use href="#no2" x="38" y="-31" />
+      <use href="#ns2" x="47" y="-13" />
+      
+      <use href="#no3" x="28" y="0" />
+      <use href="#ns3" x="23" y="16" />
+      <use href="#no2" x="9" y="27" />
+      <use href="#ns2" x="-9" y="27" />
+      <use href="#no2" x="-23" y="16" />
+      <use href="#ns1" x="-28" y="0" />
+      <use href="#no1" x="-23" y="-16" />
+      <use href="#ns1" x="-9" y="-27" />
+      <use href="#no1" x="9" y="-27" />
+      <use href="#ns2" x="23" y="-16" />
+      
+      <use href="#no2" x="12" y="4" />
+      <use href="#ns2" x="4" y="13" />
+      <use href="#no2" x="-9" y="10" />
+      <use href="#ns1" x="-12" y="-3" />
+      <use href="#no1" x="-3" y="-12" />
+      <use href="#ns2" x="9" y="-9" />
+      <use href="#no1" x="0" y="0" />
+
+
+      
+      <g clip-path="url(#c-ba)">
+        <path d="M-72 44 Q14 84 68 -48 L90 90 L-90 90 Z" fill="url(#p-h45)" opacity="0.62" />
+        <path d="M-48 68 Q34 86 80 -18 L90 90 L-90 90 Z" fill="url(#p-cross)" opacity="0.72" />
+        <path d="M-66 50 Q14 86 72 -42 M-54 62 Q26 88 78 -26 M-38 74 Q40 88 82 -8 M-18 81 Q54 86 83 12 M52 -64 Q84 -8 54 66" stroke="#3B2A1A" stroke-width="1" stroke-opacity="0.5" fill="none" />
+      </g>
+    </g>
+
+
+    
+    <g transform="translate(1134 142) rotate(-69)">
+      <use href="#ink-arrow" />
+    </g>
+
+
+    
+    <g transform="translate(1095 735)">
+      <circle cx="5" cy="7" r="70" fill="url(#p-dots)" opacity="0.52" />
+      
+      <use href="#ns2" x="55" y="0" />
+      <use href="#no3" x="51" y="21" />
+      <use href="#ns3" x="39" y="39" />
+      <use href="#no3" x="21" y="51" />
+      <use href="#ns3" x="0" y="55" />
+      <use href="#no2" x="-21" y="51" />
+      <use href="#ns2" x="-39" y="39" />
+      <use href="#no2" x="-51" y="21" />
+      <use href="#ns1" x="-55" y="0" />
+      <use href="#no1" x="-51" y="-21" />
+      <use href="#ns1" x="-39" y="-39" />
+      <use href="#no1" x="-21" y="-51" />
+      <use href="#ns1" x="0" y="-55" />
+      <use href="#no1" x="21" y="-51" />
+      <use href="#ns2" x="39" y="-39" />
+      <use href="#no2" x="51" y="-21" />
+      
+      <use href="#no3" x="36" y="5" />
+      <use href="#ns3" x="29" y="21" />
+      <use href="#no3" x="15" y="33" />
+      <use href="#ns2" x="-4" y="36" />
+      <use href="#no2" x="-21" y="29" />
+      <use href="#ns2" x="-33" y="15" />
+      <use href="#no1" x="-36" y="-4" />
+      <use href="#ns1" x="-29" y="-21" />
+      <use href="#no1" x="-15" y="-33" />
+      <use href="#ns1" x="4" y="-36" />
+      <use href="#no2" x="21" y="-29" />
+      <use href="#ns2" x="33" y="-15" />
+      
+      <use href="#ns3" x="18" y="2" />
+      <use href="#no2" x="10" y="15" />
+      <use href="#ns2" x="-6" y="17" />
+      <use href="#no1" x="-17" y="6" />
+      <use href="#ns1" x="-15" y="-10" />
+      <use href="#no1" x="0" y="-18" />
+      <use href="#ns2" x="14" y="-11" />
+      
+      <use href="#no1" x="-4" y="-3" />
+      <use href="#ns2" x="5" y="3" />
+      <use href="#no2" x="-1" y="5" />
+
+
+      
+      <g clip-path="url(#c-kr)">
+        <path d="M-58 36 Q12 68 56 -38 L75 75 L-75 75 Z" fill="url(#p-h45)" opacity="0.62" />
+        <path d="M-38 56 Q28 70 66 -14 L75 75 L-75 75 Z" fill="url(#p-cross)" opacity="0.72" />
+        <path d="M-52 42 Q12 70 60 -34 M-42 52 Q22 72 65 -18 M-28 61 Q34 72 68 -2 M42 -52 Q68 -6 44 54" stroke="#3B2A1A" stroke-width="1" stroke-opacity="0.5" fill="none" />
+      </g>
+    </g>
+
+
+    
+    <g transform="translate(1129 814) rotate(69)">
+      <use href="#ink-arrow" />
+    </g>
+
+
+    
+
+
+    
+    <g>
+      <path d="M1042 463 L1291 334" stroke="#6FD3FF" stroke-width="6" stroke-opacity="0.3" stroke-linecap="round" />
+      <path d="M1036 466 L1292 333" stroke="#1C8FD8" stroke-width="2" />
+      <path d="M1046 457 L1286 332 M1050 464 L1290 339" stroke="#3B2A1A" stroke-width="1" stroke-opacity="0.52" stroke-dasharray="6 4" />
+      <path d="M1315 321 L1408 273" stroke="#1C8FD8" stroke-width="1" stroke-dasharray="4 3" />
+      <path d="M1317 320 L1405 275" stroke="#3B2A1A" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.7" />
+      <path d="M1396 274 L1413 271 L1401 283 L1402 277 Z" fill="#3B2A1A" />
+      <use href="#neutron" x="1302" y="328" />
+    </g>
+
+
+    
+    <g>
+      <path d="M1048 485 L1312 485" stroke="#6FD3FF" stroke-width="6" stroke-opacity="0.3" stroke-linecap="round" />
+      <path d="M1040 485 L1313 485" stroke="#1C8FD8" stroke-width="2" />
+      <path d="M1050 481 L1308 483 M1050 489 L1308 487" stroke="#3B2A1A" stroke-width="1" stroke-opacity="0.52" stroke-dasharray="6 4" />
+      <path d="M1339 485 L1426 485" stroke="#1C8FD8" stroke-width="1" stroke-dasharray="4 3" />
+      <path d="M1341 485 L1422 485" stroke="#3B2A1A" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.7" />
+      <path d="M1414 480 L1430 485 L1414 490 L1418 485 Z" fill="#3B2A1A" />
+      <use href="#neutron" x="1325" y="485" />
+    </g>
+
+
+    
+    <g>
+      <path d="M1042 507 L1291 636" stroke="#6FD3FF" stroke-width="6" stroke-opacity="0.3" stroke-linecap="round" />
+      <path d="M1036 504 L1292 637" stroke="#1C8FD8" stroke-width="2" />
+      <path d="M1050 506 L1290 631 M1046 513 L1286 638" stroke="#3B2A1A" stroke-width="1" stroke-opacity="0.52" stroke-dasharray="6 4" />
+      <path d="M1315 649 L1408 697" stroke="#1C8FD8" stroke-width="1" stroke-dasharray="4 3" />
+      <path d="M1317 650 L1405 695" stroke="#3B2A1A" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.7" />
+      <path d="M1401 687 L1413 699 L1396 696 L1402 693 Z" fill="#3B2A1A" />
+      <use href="#neutron" x="1302" y="642" />
+    </g>
+
+
+    
+    <g transform="translate(1520 215)">
+      <circle cx="6" cy="8" r="115" fill="url(#p-dots)" opacity="0.55" />
+      <g transform="rotate(18)">
+        <use href="#u235-cluster" />
+      </g>
+      <use href="#u235-shade" />
+    </g>
+
+
+    <g transform="translate(1550 485)">
+      <circle cx="6" cy="8" r="115" fill="url(#p-dots)" opacity="0.55" />
+      <g transform="rotate(-24)">
+        <use href="#u235-cluster" />
+      </g>
+      <use href="#u235-shade" />
+    </g>
+
+
+    <g transform="translate(1520 755)">
+      <circle cx="6" cy="8" r="115" fill="url(#p-dots)" opacity="0.55" />
+      <g transform="rotate(32)">
+        <use href="#u235-cluster" />
+      </g>
+      <use href="#u235-shade" />
+    </g>
+
+
+  </g>
+
+
+  
+  <g fill="none" stroke="#3B2A1A">
+    
+    <path d="M28 28 H1590 V972 H28 Z M40 40 V960 H1578 V40 Z" fill="url(#p-h45)" fill-rule="evenodd" stroke="none" opacity="0.38" />
+    <rect x="28" y="28" width="1562" height="944" stroke-width="3" />
+    <rect x="34" y="34" width="1550" height="932" stroke-width="1" stroke-opacity="0.55" />
+    <rect x="40" y="40" width="1538" height="920" stroke-width="1" />
+
+
+    
+    <rect x="24" y="24" width="16" height="16" fill="#EFE6D2" stroke-width="2" />
+    <rect x="28" y="28" width="8" height="8" fill="url(#p-cross)" stroke-width="1" />
+
+
+    <rect x="1578" y="24" width="16" height="16" fill="#EFE6D2" stroke-width="2" />
+    <rect x="1582" y="28" width="8" height="8" fill="url(#p-cross)" stroke-width="1" />
+
+
+    <rect x="24" y="960" width="16" height="16" fill="#EFE6D2" stroke-width="2" />
+    <rect x="28" y="964" width="8" height="8" fill="url(#p-cross)" stroke-width="1" />
+
+
+    <rect x="1578" y="960" width="16" height="16" fill="#EFE6D2" stroke-width="2" />
+    <rect x="1582" y="964" width="8" height="8" fill="url(#p-cross)" stroke-width="1" />
+  </g>
+
+
+  
+  <g transform="translate(809 912)">
+    
+    <path d="M-112 -20 L-98 -26 H98 L112 -20 V20 L98 26 H-98 L-112 20 Z" transform="translate(3 4)" fill="url(#p-cross)" opacity="0.58" />
+    
+    <path d="M-126 0 C-126 -14 -116 -18 -108 -14 L-108 14 C-116 18 -126 14 -126 0 Z" fill="#C9A86A" fill-opacity="0.28" stroke="#3B2A1A" stroke-width="1" />
+    <path d="M-126 0 C-126 -14 -116 -18 -108 -14 L-108 14 C-116 18 -126 14 -126 0 Z" fill="url(#p-hm45)" opacity="0.6" />
+    <path d="M126 0 C126 -14 116 -18 108 -14 L108 14 C116 18 126 14 126 0 Z" fill="#C9A86A" fill-opacity="0.28" stroke="#3B2A1A" stroke-width="1" />
+    <path d="M126 0 C126 -14 116 -18 108 -14 L108 14 C116 18 126 14 126 0 Z" fill="url(#p-hm45)" opacity="0.6" />
+    <path d="M-120 -6 C-115 -10 -111 -6 -113 0 C-115 6 -115 10 -120 6 M120 -6 C115 -10 111 -6 113 0 C115 6 115 10 120 6" fill="none" stroke="#3B2A1A" stroke-width="1" />
+
+
+    
+    <path d="M-110 -18 L-96 -24 H96 L110 -18 V18 L96 24 H-96 L-110 18 Z" fill="#EFE6D2" stroke="#3B2A1A" stroke-width="2" />
+    <path d="M-110 -18 L-96 -24 H96 L110 -18 V18 L96 24 H-96 L-110 18 Z M-104 -14 V14 L-93 19 H93 L104 14 V-14 L93 -19 H-93 Z" fill="url(#p-horz)" fill-rule="evenodd" opacity="0.45" />
+    <path d="M-104 -14 L-93 -19 H93 L104 -14 V14 L93 19 H-93 L-104 14 Z" fill="none" stroke="#3B2A1A" stroke-width="1" />
+  </g>
+</svg>

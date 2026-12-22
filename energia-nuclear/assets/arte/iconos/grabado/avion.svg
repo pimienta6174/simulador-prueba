@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+<defs>
+<style>
+.s3,.s2,.s1{fill:none;stroke:#3B2A1A;stroke-linecap:round;stroke-linejoin:round}
+.s3{stroke-width:3}
+.s2{stroke-width:2}
+.s1{stroke-width:1}
+.ink{fill:#3B2A1A}
+.wo{fill:#C9A86A;fill-opacity:0.35}
+.wo2{fill:#C9A86A;fill-opacity:0.48}
+.wg{fill:#8A9A72;fill-opacity:0.35}
+.wg2{fill:#8A9A72;fill-opacity:0.48}
+.wb{fill:#1C8FD8;fill-opacity:0.38}
+</style>
+<pattern id="p40" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+<path d="M-1 3H7" class="s1" />
+</pattern>
+<pattern id="pm40" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)">
+<path d="M-1 3H7" class="s1" />
+</pattern>
+<pattern id="px" width="12" height="10" patternUnits="userSpaceOnUse">
+<path d="M-12-10L24 20M0-10L24 10M-12 0L12 20M-12 20L24-10M-12 10L12-10M0 20L24 0" class="s1" />
+</pattern>
+<pattern id="pxd" width="6" height="5" patternUnits="userSpaceOnUse">
+<path d="M-6-5L12 10M0-5L12 5M-6 0L6 10M-6 10L12-5M-6 5L6-5M0 10L12 0" class="s1" />
+</pattern>
+<pattern id="ph" width="8" height="5" patternUnits="userSpaceOnUse">
+<path d="M-1 2H9" class="s1" />
+</pattern>
+<pattern id="pv" width="5" height="8" patternUnits="userSpaceOnUse">
+<path d="M2-1V9" class="s1" />
+</pattern>
+<radialGradient id="cb1" cx="150" cy="154" r="96" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#1C8FD8" stop-opacity="0.82" />
+<stop offset="55%" stop-color="#1C8FD8" stop-opacity="0.46" />
+<stop offset="100%" stop-color="#1C8FD8" stop-opacity="0.24" />
+</radialGradient>
+<radialGradient id="cb2" cx="150" cy="158" r="64" gradientUnits="userSpaceOnUse">
+<stop offset="0%" stop-color="#1C8FD8" stop-opacity="0.72" />
+<stop offset="60%" stop-color="#1C8FD8" stop-opacity="0.28" />
+<stop offset="100%" stop-color="#1C8FD8" stop-opacity="0" />
+</radialGradient>
+</defs>
+<g transform="translate(0,0)">
+<path d="M210 134L244 80L262 80L252 136Z" class="wg2" />
+<path d="M210 134L244 80L262 80L252 136Z" fill="url(#p40)" />
+<path d="M248 80L262 80L252 136L238 135Z" fill="url(#px)" />
+<path d="M36 152C40 144 56 132 76 132H206C226 132 248 136 264 139V143C246 152 220 162 196 162H167L158 156C144 153 132 153 122 156L128 162H74C52 162 38 158 36 152Z" class="wo" />
+<path d="M36 152C38 158 52 162 74 162H128L122 156C132 153 144 153 158 156L167 162H196C220 162 246 152 264 143L258 145C236 150 212 151 196 151H42Z" class="wg" />
+<path d="M40 150H252C236 156 216 162 196 162H167L158 156C144 153 132 153 122 156L128 162H74C54 162 42 158 37 154Z" fill="url(#ph)" />
+<path d="M48 156H123L128 162H74C58 162 48 160 42 157ZM162 158H230C218 161 206 162 196 162H167Z" fill="url(#px)" />
+<path d="M234 143L258 154L264 152L248 141Z" class="wg2" />
+<path d="M234 143L258 154L264 152L248 141Z" fill="url(#pxd)" />
+<path d="M114 165C122 163 128 163 133 164L156 180L162 182V186L150 188C138 190 122 189 114 185Z" class="wg2" />
+<path d="M114 165C122 163 128 163 133 164L156 180L162 182V186L150 188C138 190 122 189 114 185Z" fill="url(#ph)" />
+<path d="M114 176H156L162 182V186L150 188C138 190 122 189 114 185Z" fill="url(#pxd)" />
+<ellipse cx="114" cy="175" rx="4" ry="10" class="ink" />
+<path d="M122 156C132 153 144 153 158 156L194 198L198 192L202 204H188Z" class="wg2" />
+<path d="M122 156C132 153 144 153 158 156L194 198L198 192L202 204H188Z" fill="url(#p40)" />
+<path d="M122 156L188 204H196L134 155Z" fill="url(#px)" />
+<path d="M48 143L60 138L65 144L49 146Z" class="ink" />
+<path d="M88 144V146M95 144V146M102 144V146M109 144V146M116 144V146M123 144V146M130 144V146M137 144V146M144 144V146M151 144V146M158 144V146M165 144V146M172 144V146M179 144V146M186 144V146M193 144V146M200 144V146" class="s3" />
+<path d="M46 145C48 150 48 156 46 160M74 139H80V154H74ZM208 139H214V154H208ZM68 148H226M248 80L238 135M224 112H256M132 156L192 201M146 156L194 198M124 164V188M148 175V188" class="s1" />
+<path d="M234 143L258 154L264 152L248 141ZM114 165C117 165 118 185 114 185C110 185 110 165 114 165Z" class="s2" />
+<path d="M210 134L244 80L262 80L252 136M36 152C40 144 56 132 76 132H206C226 132 248 136 264 139V143C246 152 220 162 196 162H167M128 162H74C52 162 38 158 36 152ZM122 156C132 153 144 153 158 156L194 198L198 192L202 204H188L122 156ZM133 164C128 163 122 163 114 165V185C122 189 138 190 150 188L162 186V182L156 180" class="s3" />
+</g>
+</svg>

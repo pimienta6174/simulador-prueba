@@ -1,0 +1,449 @@
+/* PEELcourse_004 · Piel «lámina de atlas» (estilo Expedición Botánica) sobre curso.css + nuclear.css.
+   Misma diagramación TvetLABS; solo cambia la piel: papel envejecido, tinta sepia, filete doble de atlas
+   y el azul Cherenkov como único color intenso. Se activa con <body class="atlas">. */
+.atlas {
+  --tinta: #3B2A1A;
+  --tinta-2: #6B5236;
+  --papel: #EFE6D2;
+  --papel-2: #E6DAC0;
+  --hoja: #F7F1E2;
+  --linea: #CDBB98;
+  --oro: #B8862F;
+  --oro-claro: #D9B23A;
+  --oro-suave: #F1E2B8;
+  --ocre: #C9A86A;
+  --salvia: #8A9A72;
+  --salvia-suave: #E4E4CF;
+  --lila-suave: #EFE6D2;
+  --menta-suave: #E4E4CF;
+  --cielo-suave: #E3EBE6;
+  --paramo-suave: #E4E4CF;
+  --cherenkov-suave: #DCEBEF;
+  --radio: 3px;
+  --radio-g: 4px;
+  --sombra: none;
+  --sombra-suave: none;
+  --filete: 0 0 0 1px var(--tinta), inset 0 0 0 4px var(--hoja), inset 0 0 0 5px var(--tinta);
+}
+body.atlas {
+  background-color: var(--papel);
+  background-image:
+    radial-gradient(ellipse at 12% 8%, rgba(160, 120, 60, .10), transparent 42%),
+    radial-gradient(ellipse at 88% 62%, rgba(160, 120, 60, .08), transparent 38%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .18 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23f)'/%3E%3C/svg%3E");
+  background-size: auto, auto, 240px 240px;
+  background-attachment: fixed, fixed, scroll;
+  color: var(--tinta);
+}
+/* Títulos de grabado: serif fino, versalitas en los antetítulos, filete en vez de barra de color */
+.atlas h1, .atlas h2, .atlas h3 { font-weight: 500; font-variation-settings: "SOFT" 0, "WONK" 0, "opsz" 72; letter-spacing: 0; }
+.atlas h1 { font-weight: 400; }
+.atlas .antetitulo { font-weight: 400; letter-spacing: .22em; color: var(--tinta-2); font-variant: small-caps; text-transform: lowercase; font-size: 15px; }
+.atlas .antetitulo::before { width: 34px; height: 0; border-top: 1px solid var(--tinta); border-bottom: 1px solid var(--tinta); padding-top: 2px; background: none; border-radius: 0; }
+.atlas a { text-decoration-color: var(--ocre); text-decoration-thickness: 1px; }
+.atlas .txt-oro { color: var(--oro); }
+
+/* Barra y pie */
+.atlas .barra { background: rgba(239, 230, 210, .95); border-bottom: 0; box-shadow: 0 1px 0 var(--tinta), 0 4px 0 -2px var(--papel), 0 4px 0 -1px var(--tinta); }
+.atlas .pie { border-top: 0; box-shadow: 0 -1px 0 var(--tinta), 0 -4px 0 -2px var(--papel), 0 -4px 0 -1px var(--tinta); }
+
+/* Portada: número de lámina en azul Cherenkov con contorno de tinta, como numeración de atlas */
+.atlas .portada .numero { color: var(--cherenkov); -webkit-text-stroke: 0; font-weight: 400; font-style: italic; font-variation-settings: "SOFT" 0, "WONK" 1; text-shadow: 3px 3px 0 var(--oro-suave); }
+.atlas .portada .ficha li { background: transparent; border: 1px solid var(--tinta); border-radius: 2px; box-shadow: inset 0 0 0 2px var(--papel), inset 0 0 0 3px var(--linea); }
+
+/* Cajas: hoja más clara con filete doble de atlas, sin sombras de historieta */
+.atlas .lamina, .atlas .su-turno, .atlas .juego, .atlas .tbit-dice .globo {
+  background: var(--hoja); border: 0; border-radius: var(--radio-g); box-shadow: var(--filete);
+}
+.atlas .lamina { padding: var(--s4) calc(var(--s4) + 3px); }
+@media (min-width: 768px) { .atlas .lamina { padding: var(--s5); } }
+.atlas .tbit-dice .globo::after { background: var(--hoja); border-color: var(--tinta); border-width: 1px; }
+.atlas .icono-bloque { filter: sepia(.55) saturate(.8); }
+.atlas .dato { font-weight: 400; color: var(--cherenkov); font-style: italic; }
+.atlas .seccion + .seccion { border-top: 0; }
+.atlas .seccion + .seccion::before { content: ""; position: absolute; left: 50%; top: -1px; width: min(55%, 340px); height: 6px; transform: translateX(-50%); border-top: 1px solid var(--tinta); border-bottom: 1px solid var(--tinta); opacity: .55; }
+
+/* Lámina ilustrada: grabado montado sobre cartón con filete doble y pie en cursiva */
+.atlas .lamina-arte { background: var(--hoja); border: 0; border-radius: 2px; box-shadow: var(--filete); padding: 8px; }
+.atlas .lamina-arte .lienzo { background: var(--papel-2); }
+.atlas .lamina-arte .lienzo.pendiente { background: repeating-linear-gradient(135deg, var(--papel-2) 0 13px, var(--hoja) 13px 26px); }
+.atlas .lamina-arte .lienzo.pendiente::after { background: var(--hoja); border: 1px solid var(--tinta); border-radius: 2px; }
+.atlas .lamina-arte figcaption { background: transparent; border-top: 1px solid var(--linea); font-style: italic; font-family: var(--display); font-size: 16px; padding: 10px 8px 4px; }
+
+/* Botones: sello de tinta */
+.atlas .boton { background: var(--tinta); color: var(--hoja); border: 1px solid var(--tinta); border-radius: 2px; box-shadow: inset 0 0 0 3px var(--tinta), inset 0 0 0 4px var(--ocre); font-weight: 400; letter-spacing: .04em; }
+.atlas .boton:hover { transform: none; box-shadow: inset 0 0 0 3px var(--tinta), inset 0 0 0 4px var(--oro-claro); }
+.atlas .boton.claro { background: transparent; color: var(--tinta); box-shadow: inset 0 0 0 3px var(--papel), inset 0 0 0 4px var(--tinta); }
+
+/* Video: marco de proyección de linterna mágica */
+.atlas .video .pantalla { border: 0; border-radius: 2px; box-shadow: var(--filete); background: repeating-linear-gradient(-45deg, var(--papel-2) 0 2px, var(--hoja) 2px 9px); }
+.atlas .video .pantalla .play { background: var(--cherenkov); border: 1px solid var(--tinta); box-shadow: 0 0 0 4px var(--hoja), 0 0 0 5px var(--tinta); color: #fff; }
+
+/* Juegos y simulaciones: misma lógica, piel de atlas */
+.atlas .juego .juego-cabeza { background: transparent; border-bottom: 1px solid var(--linea); }
+.atlas .juego .juego-cabeza::before { background-color: var(--oro-suave); border-width: 1px; }
+.atlas .juego .para-ganar { background: transparent; border: 1px solid var(--linea); border-radius: 2px; }
+.atlas .juego .para-ganar b { color: var(--oro); }
+.atlas .tabla { border: 1px solid var(--tinta); border-radius: 2px; background: var(--hoja); }
+.atlas .tabla th { background: var(--papel-2); }
+.atlas .linea-tiempo { border-left: 1px solid var(--tinta); }
+.atlas .linea-tiempo li::before { border-width: 1px; background: var(--cherenkov); box-shadow: 0 0 0 3px var(--papel), 0 0 0 4px var(--tinta); }
+.atlas .sm-mandos label { background: var(--hoja); border: 1px solid var(--tinta); border-radius: 2px; }
+
+/* Botón flotante de T-bit: medallón de atlas */
+.atlas .tbit-fab { background: var(--hoja); border: 1px solid var(--tinta); box-shadow: 0 0 0 4px var(--papel), 0 0 0 5px var(--tinta), 0 6px 14px rgba(59, 42, 26, .2); }
+
+/* Resultado de aprendizaje y criterios: cartela de atlas con rótulo en versalitas */
+.atlas .ra { background: var(--hoja); border: 0; border-radius: 2px; box-shadow: var(--filete); padding-top: 44px; }
+.atlas .ra::after { filter: sepia(.5); }
+.atlas .ra .etq { background: transparent; color: var(--tinta-2); border: 0; border-bottom: 1px solid var(--tinta); border-radius: 0; left: 21px; top: 14px; padding: 0 0 3px; font-weight: 400; letter-spacing: .2em; }
+.atlas .ra p.ra-t { font-style: italic; }
+.atlas .criterios li::before { border-width: 1px; border-radius: 50%; background: var(--hoja); box-shadow: inset 0 0 0 3px var(--hoja), inset 0 0 0 4px var(--linea); }
+.atlas .criterios li.hecho::before { background-color: var(--cherenkov); }
+.atlas .glosario div, .atlas details.mas { border: 0; border-radius: 2px; box-shadow: var(--filete); background: var(--hoja); }
+.atlas .antetitulo { font-size: 13px; text-transform: uppercase; font-variant: normal; letter-spacing: .24em; }
+.atlas .portada .ficha li img { filter: sepia(.6) saturate(.8); }
+@media (max-width: 600px) { .atlas .antetitulo { letter-spacing: .14em; align-items: flex-start; } .atlas .antetitulo::before { flex: none; margin-top: .55em; } }
+.atlas .icono-bloque[src*="grabado/"] { width: 89px; height: 89px; filter: none; margin-bottom: var(--s2); }
+
+/* Juegos: misma mecánica; trazo fino de atlas y color virado a sepia mientras llega su arte grabado */
+.atlas .juego .hj-globo, .atlas .juego .g3-msg { border-width: 1px; background: var(--hoja); }
+.atlas .juego .sm-carta, .atlas .juego .dz-carta.frente { border-width: 1px; border-radius: 3px; box-shadow: 0 0 0 3px var(--hoja), 0 0 0 4px var(--tinta); background: var(--hoja); }
+.atlas .juego .hj-rotulo { box-shadow: none; }
+.atlas .juego img[src*="arte/iconos/"]:not([src*="grabado/"]), .atlas .juego img[src*="arte/juegos/"],
+.atlas .juego .par button, .atlas .juego .dz-carta.atras, .atlas .juego .dz-lado img { filter: sepia(.75) saturate(.55) brightness(1.02); }
+.atlas .juego .par button { box-shadow: none; }
+.atlas .juego .par-re, .atlas .juego li { border-width: 1px; background: var(--hoja); }
+
+/* ===== Ejercicio con ficha didáctica y escena a pantalla completa ===== */
+.juego.ej .juego-cuerpo { display: none; }
+.ej-ficha { padding: var(--s4); display: grid; gap: var(--s3); }
+@media (min-width: 900px) { .ej-ficha { grid-template-columns: 1fr 1fr; column-gap: var(--s5); padding: var(--s4) var(--s5) var(--s5); } .ej-ficha .ej-pasos, .ej-ficha .ej-abrir-fila { grid-column: 1 / -1; } }
+.ej-bloque h4 { font-family: var(--display); font-weight: 500; font-size: 18px; margin: 0 0 var(--s1); display: flex; align-items: center; gap: var(--s2); }
+.ej-bloque h4::before { content: ""; flex: none; width: 34px; height: 34px; background: center/contain no-repeat; }
+.ej-para h4::before { background-image: url(../arte/iconos/grabado/brujula.svg); }
+.ej-aprende h4::before { background-image: url(../arte/iconos/grabado/libro.svg); }
+.ej-pasos h4::before { background-image: url(../arte/iconos/grabado/tintero.svg); }
+.ej-ganar h4::before { background-image: url(../arte/iconos/grabado/medalla.svg); }
+.ej-bloque p { margin: 0; }
+.ej-pasos ol { margin: var(--s2) 0 0; padding: 0; list-style: none; counter-reset: paso; display: grid; gap: var(--s2); }
+.ej-pasos li { counter-increment: paso; display: grid; grid-template-columns: 34px 1fr; gap: var(--s3); align-items: baseline; }
+.ej-pasos li::before { content: counter(paso, upper-roman); font-family: var(--display); font-style: italic; font-size: 18px; color: var(--cherenkov); text-align: right; }
+.ej-abrir-fila { display: flex; align-items: center; gap: var(--s4); flex-wrap: wrap; padding-top: var(--s2); }
+.ej-dur { display: inline-flex; align-items: center; gap: var(--s2); margin-left: auto; font-family: var(--display); font-style: italic; font-size: 16px; color: var(--tinta); white-space: nowrap; }
+.ej-dur img { width: 30px; height: 30px; }
+.ej-dur + .estrellas { margin-left: var(--s3); }
+.en-escena .ej-dur { display: none; }
+.ej-volver, .ej-barra, .ej-recuerde { display: none; }
+
+html.escena-abierta, html.escena-abierta body { overflow: hidden; }
+.juego.ej.en-escena { position: fixed; inset: 0; z-index: 90; margin: 0; border-radius: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden;
+  background-color: var(--papel); box-shadow: none; }
+.en-escena .juego-cabeza { flex: none; padding: 8px max(13px, env(safe-area-inset-right)) 8px max(13px, env(safe-area-inset-left)); gap: var(--s2); border-bottom: 1px solid var(--tinta); box-shadow: 0 3px 0 -2px var(--tinta); flex-wrap: wrap; }
+.en-escena .juego-cabeza::before { display: none; }
+.en-escena .juego-cabeza h3 { font-size: clamp(16px, 4.2vw, 21px); min-width: 0; }
+.en-escena .ej-barra { display: flex; gap: var(--s2); margin-left: auto; }
+.ej-barra button { font: inherit; font-size: 14px; border: 1px solid var(--tinta); background: var(--hoja); color: var(--tinta); border-radius: 2px; padding: 6px 10px; min-height: 36px; cursor: pointer; box-shadow: inset 0 0 0 2px var(--hoja), inset 0 0 0 3px var(--linea); }
+.ej-barra .ej-cerrar { background: var(--tinta); color: var(--hoja); box-shadow: none; }
+.en-escena .ej-recuerde { display: block; flex: none; margin: 0; padding: 6px 13px; text-align: center; font-family: var(--display); font-style: italic; font-size: 15px; background: var(--hoja); border-bottom: 1px solid var(--linea); }
+.en-escena .ej-ficha { display: none; }
+.en-escena.ver-ficha .ej-ficha { display: grid; position: absolute; left: 0; right: 0; bottom: 0; top: var(--alto-cab, 60px); z-index: 5; overflow: auto; background: var(--papel); align-content: start; }
+.en-escena.ver-ficha .ej-abrir-fila { display: none; }
+.en-escena .ej-volver { display: inline-flex; justify-self: start; }
+.juego.ej.en-escena .juego-cuerpo { display: flex; flex-direction: column; justify-content: center; flex: 1; min-height: 0; overflow: hidden; padding: var(--s3) var(--s3) calc(var(--s3) + env(safe-area-inset-bottom)); width: 100%; max-width: 980px; margin: 0 auto; }
+.en-escena .juego-cuerpo > .estado { flex: none; margin-top: 6px; min-height: 0; text-align: center; font-size: 14px; }
+
+/* Secuencia en escena: pasos hechos arriba en rejilla compacta, tarjetas abajo */
+.en-escena .sm-secuencia { display: flex; flex-direction: column; min-height: 0; gap: 8px; }
+.en-escena .sm-secuencia > .sm-rotulo { margin: 0; text-align: center; }
+.en-escena .sm-secuencia > .nota { display: none; }
+.en-escena .sm-hecho { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; counter-reset: h; }
+.en-escena .sm-hecho li { counter-increment: h; border: 1px solid var(--tinta); border-radius: 2px; background: var(--cherenkov-suave); padding: 4px 6px; font-size: 12px; line-height: 1.2; }
+.en-escena .sm-hecho li::before { content: counter(h) ". "; color: var(--cherenkov); font-family: var(--display); font-style: italic; }
+.en-escena .sm-hecho li b { font-weight: 400; }
+.en-escena .sm-hecho li span { display: none; }
+@media (min-width: 700px) { .en-escena .sm-hecho { grid-template-columns: repeat(6, minmax(0, 1fr)); } .en-escena .sm-hecho li span { display: block; color: var(--tinta-2); } }
+.en-escena .sm-mazo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 700px) { .en-escena .sm-mazo { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.en-escena .sm-carta { display: flex; align-items: center; gap: 8px; text-align: left; min-height: 52px; padding: 6px 8px; font-size: clamp(13px, 3.6vw, 16px); line-height: 1.2; width: 100%; }
+.en-escena .sm-carta img { width: 40px; height: 40px; flex: none; }
+.en-escena .sm-fin { display: grid; gap: 8px; justify-items: center; }
+.en-escena .sm-fin .hj-tbit img { width: 54px; }
+.en-escena .sm-fin .hj-globo { font-size: 14px; }
+
+/* Desliza en escena: la mesa se ajusta al alto disponible */
+.en-escena .dz-mesa { height: clamp(150px, 34dvh, 260px); }
+.en-escena .g3-msg { font-size: 14px; margin-top: 8px; }
+.en-escena .g3-pie { margin-top: 6px; }
+
+/* Parejas en escena: el tablero se mide por el alto para que las doce cartas quepan */
+.en-escena .par { grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(100%, calc((100dvh - 230px) * .75)); max-width: none; }
+@media (min-aspect-ratio: 4/5) { .en-escena .par { grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100%, calc((100dvh - 230px) * 1.333)); } }
+.en-escena .par-pie { width: 100%; justify-content: center; }
+
+/* Reverso de las cartas: hoja de atlas con el átomo grabado */
+.atlas .juego .par button { background: var(--hoja) url(../arte/iconos/grabado/nuclear.svg) center/55% no-repeat; box-shadow: inset 0 0 0 3px var(--hoja), inset 0 0 0 4px var(--tinta); border-radius: 3px; filter: none; }
+.atlas .juego .par button.ab { background: var(--hoja); box-shadow: inset 0 0 0 1px var(--tinta), inset 0 0 0 4px var(--hoja), inset 0 0 0 5px var(--tinta); }
+.atlas .juego .par button.fn { background: var(--oro-suave); }
+.atlas .juego .par button.ok { background: var(--cherenkov-suave); }
+.atlas .juego .dz-carta.atras { background: var(--hoja) url(../arte/iconos/grabado/nuclear.svg) center/30% no-repeat; box-shadow: inset 0 0 0 3px var(--hoja), inset 0 0 0 4px var(--tinta); filter: none; border-radius: 4px; }
+.atlas .juego .dz-carta.frente { border-radius: 4px; background-image: none; }
+.atlas .juego .dz-carta.frente::before { border: 1px solid var(--linea); border-radius: 2px; }
+
+/* Referencias del módulo (APA 7, orden alfabético) */
+.referencias { text-align: left; margin-top: var(--s5); border-top: 1px solid var(--tinta); padding-top: var(--s4); }
+.referencias h3 { font-size: 21px; }
+.referencias ol { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); font-size: 15px; }
+.referencias li { padding-left: 2.2em; text-indent: -2.2em; overflow-wrap: anywhere; }
+.en-escena .par { width: min(100%, calc((100dvh - var(--alto-cab, 110px) - 90px) * .75)); }
+@media (min-aspect-ratio: 4/5) { .en-escena .par { width: min(100%, calc((100dvh - var(--alto-cab, 110px) - 90px) * 1.333)); } }
+@media (max-width: 420px) {
+  .en-escena .juego-cabeza { padding-top: 6px; padding-bottom: 6px; }
+  .en-escena .juego-cabeza h3 { font-size: 15px; line-height: 1.2; flex: 1 1 100%; }
+  .en-escena .juego-cabeza .estrellas { order: 2; }
+  .en-escena .ej-barra { order: 3; }
+  .ej-barra button { font-size: 13px; padding: 4px 8px; min-height: 32px; }
+  .en-escena .ej-recuerde { font-size: 13px; padding: 4px 10px; }
+}
+@media (max-height: 700px) { .en-escena .sm-fin .hj-globo { font-size: 13px; } .en-escena .sm-fin .hj-tbit img { width: 40px; } .en-escena .sm-hecho li { padding: 2px 5px; } }
+
+/* T-bit en el atlas: nota al margen con medallón, no globo de historieta */
+.atlas .hj-tbit { grid-template-columns: 56px 1fr !important; gap: 13px; align-items: start; }
+.atlas .hj-tbit > img { order: 0 !important; width: 56px !important; margin: 0 !important; filter: none; border-radius: 50%; background: var(--hoja); box-shadow: 0 0 0 1px var(--tinta), 0 0 0 4px var(--papel), 0 0 0 5px var(--tinta); }
+.atlas .hj-globo, .atlas .hj-tbit.bien .hj-globo, .atlas .hj-tbit.aun .hj-globo { order: 1 !important; background: var(--hoja) !important; border: 0 !important; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--tinta), inset 0 0 0 4px var(--hoja), inset 0 0 0 5px var(--linea) !important; padding: 12px 16px !important; margin: 0 !important; min-height: 0; }
+.atlas .hj-globo::after { display: none !important; }
+.atlas .hj-quien, .atlas .hj-tbit.bien .hj-quien, .atlas .hj-tbit.aun .hj-quien { position: static; transform: none; background: none; color: var(--tinta-2); padding: 0; margin-bottom: 4px; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; }
+.atlas .hj-tbit.bien .hj-quien { color: #3E6B3A; } .atlas .hj-tbit.aun .hj-quien { color: #9A4A2A; }
+.atlas .hj-dice { font-size: 16px; }
+.en-escena .sm-hecho li { padding: 3px 6px !important; }
+.en-escena .sm-hecho li::before { position: static; width: auto; height: auto; border-radius: 0; background: none; display: inline; font-size: inherit; color: var(--cherenkov); }
+.en-escena .sm-fin { justify-items: stretch; }
+.en-escena .sm-fin .boton { justify-self: center; }
+.en-escena .sm-fin .hj-tbit { grid-template-columns: 44px 1fr !important; }
+.en-escena .sm-fin .hj-tbit > img { width: 44px !important; }
+.en-escena .sm-fin .hj-dice, .en-escena .hj-dice { font-size: 14px; line-height: 1.4; }
+.en-escena .sm-tbit { margin: 0; }
+
+/* Restos heredados reemplazados por el lenguaje de lámina */
+.atlas .ra::after { background-image: url(../arte/iconos/grabado/brujula.svg); filter: none; width: 60px; height: 60px; top: -26px; }
+.atlas .juego .juego-cabeza::before { background: var(--hoja) url(../arte/iconos/grabado/galvanometro.svg) center/26px no-repeat; border: 1px solid var(--tinta); box-shadow: inset 0 0 0 2px var(--hoja), inset 0 0 0 3px var(--tinta); }
+.atlas .juego .dz-lado span, .atlas .juego.hj .dz-lado span { background: var(--hoja) !important; color: var(--tinta) !important; border: 1px solid var(--tinta) !important; border-radius: 1px !important; box-shadow: inset 0 0 0 3px var(--hoja), inset 0 0 0 4px var(--tinta) !important; font-family: var(--display); font-style: italic; padding: 6px 14px; transform: none !important; }
+.atlas .juego .dz-lado.i span::first-letter, .atlas .juego .dz-lado.d span { letter-spacing: .01em; }
+.atlas .juego .g3-msg { background: transparent; border: 0; border-top: 1px solid var(--tinta); border-bottom: 1px solid var(--tinta); border-radius: 0; font-style: italic; text-align: center; box-shadow: none; }
+.atlas .estrella path { fill: var(--hoja); stroke: var(--tinta); stroke-width: 1.6; }
+.atlas .estrella.plata path { fill: #c9c1ad; }
+.atlas .estrella.oro path { fill: #c99a3e; }
+.atlas .capa-premio { background: rgba(58, 42, 24, .55); }
+.atlas .capa-premio .caja { background: var(--hoja); border: 1px solid var(--tinta); border-radius: 2px; box-shadow: inset 0 0 0 5px var(--hoja), inset 0 0 0 6px var(--tinta), 0 18px 40px rgba(40, 28, 12, .35); font-family: var(--display); }
+.en-escena .dz-mesa { width: min(86%, 460px); margin-inline: auto; }
+/* Criterios de evaluación junto al RA y en cada ejercicio */
+.crit-n { display: inline-block; font-family: var(--display); font-style: italic; color: var(--cherenkov); margin-right: 4px; white-space: nowrap; }
+.atlas .ra .crit-tit { font-family: var(--display); font-weight: 500; font-size: 18px; margin: var(--s4) 0 0; padding-top: var(--s3); border-top: 1px solid var(--linea); }
+.atlas .ra .criterios li { background: transparent; border: 0; border-bottom: 1px dotted var(--linea); border-radius: 0; box-shadow: none; padding: 6px 0; font-style: normal; }
+.atlas .ra .criterios li.hecho { background: transparent; }
+.atlas .ra .nota-evaluacion { font-size: 15px; font-style: italic; }
+/* Criterio y Para ganar: par de cartelas iguales, con aire (Andrés 18-dic 6:50 p. m.) */
+.ej-criterio, .ej-ganar { border-top: 1px solid var(--linea); padding-top: var(--s4); margin-top: var(--s3); }
+.ej-criterio p, .ej-ganar p { line-height: 1.6; }
+.ej-criterio .crit-n { display: block; margin: 0 0 var(--s1); }
+.ej-abrir-fila { margin-top: var(--s3); }
+@media (min-width: 900px) {
+  .ej-criterio:not(:has(+ .ej-ganar)), .ej-ganar:not(.ej-criterio + .ej-ganar) { grid-column: 1 / -1; }
+}
+.ej-criterio h4::before { background-image: url(../arte/iconos/grabado/galvanometro.svg); }
+/* Cierre: tres ideas iguales y cuenta de estrellas como cartelas de lámina */
+.atlas .cierre .rejilla.tres .lamina, .atlas .cierre .rejilla.tres .lamina:nth-child(2) { background: var(--hoja); }
+.atlas .cierre .rejilla.tres .lamina::before { content: "Idea " counter(idea, upper-roman); background: transparent; border: 0; border-bottom: 1px solid var(--tinta); border-radius: 0; left: 21px; top: 14px; padding: 0 0 3px; font-family: var(--display); font-style: italic; font-size: 15px; color: var(--cherenkov); letter-spacing: .04em; }
+.atlas .cierre .rejilla.tres .lamina .ico { filter: none; }
+.atlas .hj-cuenta { gap: var(--s3); }
+.atlas .hj-cuenta span { background: var(--hoja); border: 1px solid var(--tinta); border-radius: 2px; box-shadow: inset 0 0 0 3px var(--hoja), inset 0 0 0 4px var(--tinta); padding: 8px 18px 8px 10px; font-family: var(--display); font-style: italic; font-size: 16px; }
+.atlas .hj-cuenta span img { width: 34px; height: 34px; }
+.atlas .hj-cuenta span b { font-style: normal; font-weight: 500; color: var(--cherenkov); font-size: 21px; margin-left: 4px; }
+.atlas .cierre .rejilla.tres .lamina { padding-top: 21px; }
+.atlas .cierre .rejilla.tres .lamina::before { position: static; display: inline-block; margin-bottom: 8px; }
+.atlas .video .pantalla-real { border-radius: 2px; box-shadow: var(--filete); background: var(--tinta); }
+@media (max-width: 600px) {
+  .juego.ej .juego-cabeza { flex-wrap: wrap; row-gap: var(--s2); }
+  .juego.ej .juego-cabeza .estrellas { margin-left: auto; }
+  .juego.ej .juego-cabeza .ej-dur { order: 3; flex-basis: 100%; margin-left: 0; font-size: 15px; }
+}
+/* Generador de mano en piel de atlas y a una pantalla (m02) */
+.atlas .sm-gen-vista { background: var(--hoja); border: 1px solid var(--tinta); border-radius: 2px; box-shadow: inset 0 0 0 3px var(--hoja), inset 0 0 0 4px var(--linea); }
+.atlas .g-estator { fill: var(--papel); stroke: var(--tinta); stroke-width: 6; stroke-dasharray: 10 7; }
+.atlas .g-n { fill: #C9A86A; stroke: var(--tinta); stroke-width: 2; } .atlas .g-s { fill: var(--cherenkov); stroke: var(--tinta); stroke-width: 2; }
+.atlas .g-l { fill: var(--tinta); font-family: var(--display); } .atlas .g-s + .g-l, .atlas .g-l:last-of-type { fill: #fff; }
+.atlas .g-eje { fill: var(--tinta); }
+.atlas .b-vidrio { stroke: var(--tinta); stroke-width: 2.5; }
+.atlas .b-rosca { fill: #C9A86A; stroke: var(--tinta); stroke-width: 2; }
+.atlas .sm-medidor { background: var(--hoja); border: 1px solid var(--tinta); border-radius: 2px; }
+.atlas .sm-medidor i { border-radius: 0; border: 1px solid var(--tinta); }
+.atlas .sm-medidor u { background: rgba(138, 154, 114, .45); outline: 1px solid var(--tinta); }
+.sm-check { justify-content: flex-start; }
+.sm-check input { display: inline-block !important; width: 22px !important; margin: 0 !important; flex: none; }
+.en-escena .sm-gen { display: grid; gap: 10px; min-height: 0; height: 100%; grid-template-rows: minmax(0, 1fr) auto; }
+.en-escena .sm-gen-vista { min-height: 0; padding: 10px; gap: 10px; height: 100%; }
+.en-escena .sm-gen-vista svg { max-height: 100%; }
+.en-escena .sm-rotor { height: 100%; max-height: 100%; width: auto; max-width: 100%; }
+.en-escena .sm-bombillo { max-width: 90px; height: 100%; display: flex; align-items: center; }
+.en-escena .sm-bombillo svg { max-height: 100%; }
+.en-escena .sm-gen .sm-mandos { margin: 0; gap: 6px; }
+.en-escena .sm-gen .sm-mandos label { padding: 4px 10px; font-size: 14px; }
+.en-escena .sm-gen .sm-mandos input[type=range] { height: 26px; margin-top: 2px; }
+.en-escena .sm-gen .sm-medidor { padding: 4px 10px; }
+.en-escena .sm-gen .sm-medidor b { font-size: 24px; line-height: 1.1; }
+.en-escena .sm-gen .sm-medidor small { font-size: 12px; }
+@media (min-aspect-ratio: 5/4) {
+  .en-escena .sm-gen { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr); align-items: center; }
+  .en-escena .sm-gen-vista { height: auto; max-height: 100%; aspect-ratio: 1.45; }
+}
+.en-escena .sm-gen-vista { overflow: hidden; }
+/* Palabra nuclear (m03): colores del atlas y a una pantalla */
+.atlas .pa-f span { border-radius: 2px; background: var(--hoja); font-family: var(--display); }
+.atlas .pa-f span.v, .atlas .pa-k button.v { background: var(--cherenkov); border-color: var(--tinta); color: #fff; }
+.atlas .pa-f span.a, .atlas .pa-k button.a { background: #C9A86A; border-color: var(--tinta); color: var(--tinta); }
+.atlas .pa-f span.g, .atlas .pa-k button.g { background: #8C8273; border-color: var(--tinta); color: #fff; }
+.atlas .pa-k button { border-radius: 2px; background: var(--hoja); border-width: 1px; }
+.en-escena .pa-pista { margin: 0 0 4px; font-size: 15px; line-height: 1.25; }
+.en-escena .pa-g { gap: clamp(3px, .7vh, 6px); margin: 2px auto; }
+.en-escena .pa-f { gap: clamp(3px, .7vh, 6px); grid-template-columns: repeat(5, clamp(28px, min(11vw, 5.4vh), 52px)); }
+.en-escena .pa-f span { font-size: clamp(16px, 3.2vh, 26px); }
+.en-escena .pa-k { margin-top: clamp(4px, 1vh, 10px); gap: 4px; }
+.en-escena .pa-k button { min-height: clamp(30px, 5.4vh, 46px); }
+.en-escena .g3-msg { font-size: 13px; line-height: 1.25; margin-top: 4px; }
+/* Reacción en cadena (m03): lámina de atlas y a una pantalla */
+.atlas .sm-reac canvas { background: var(--hoja); border: 1px solid var(--tinta); border-radius: 2px; box-shadow: inset 0 0 0 3px var(--hoja), inset 0 0 0 4px var(--linea); }
+.atlas .sm-indic { background: var(--hoja); border: 1px solid var(--tinta); border-radius: 2px; }
+.atlas .sm-retos li.hecho { color: var(--cherenkov); }
+.en-escena .sm-reac { display: grid; gap: 8px; height: 100%; min-height: 0; grid-template-rows: minmax(0, 1fr) auto auto auto auto; }
+.en-escena .sm-reac canvas { height: 100%; width: auto; max-width: 100%; min-height: 0; justify-self: center; }
+.en-escena .sm-reac-panel { margin: 0; gap: 6px; }
+.en-escena .sm-indic { padding: 3px 8px; }
+.en-escena .sm-indic span { font-size: 12px; }
+.en-escena .sm-indic b { font-size: 19px; line-height: 1.15; }
+.en-escena .sm-reac .sm-mandos { margin: 0; gap: 6px; }
+.en-escena .sm-reac .sm-mandos label { padding: 3px 10px; font-size: 13px; }
+.en-escena .sm-reac .sm-mandos input[type=range] { height: 24px; margin-top: 0; }
+.en-escena .sm-reac .acciones { margin: 0; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.en-escena .sm-reac .acciones .boton { padding: 6px 14px; min-height: 40px; }
+.en-escena .sm-retos { margin: 0; font-size: 13px; line-height: 1.25; }
+.en-escena .sm-retos li { margin-bottom: 2px; }
+@media (min-aspect-ratio: 5/4) {
+  .en-escena .sm-reac { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; align-content: center; column-gap: 14px; }
+  .en-escena .sm-reac canvas { grid-column: 1; grid-row: 1 / -1; height: auto; width: 100%; max-height: 100%; align-self: center; }
+  .en-escena .sm-reac > :not(canvas) { grid-column: 2; }
+  .en-escena .sm-reac .sm-mandos { grid-template-columns: 1fr; }
+}
+/* Blindaje y dosímetro (m04): piel de atlas y a una pantalla */
+.atlas .sm-blin-pista { background: var(--hoja); border: 1px solid var(--tinta); border-radius: 2px; box-shadow: inset 0 0 0 3px var(--hoja), inset 0 0 0 4px var(--linea); }
+.atlas .sm-fuente-r { background: var(--tinta); color: var(--hoja); font-family: var(--display); }
+.atlas .sm-blin-pista.frena::after { background: var(--tinta-2); border-color: var(--hoja); border-radius: 1px; }
+.atlas .sm-carta { background: var(--hoja); border-width: 1px; border-radius: 2px; box-shadow: 2px 2px 0 var(--tinta); }
+.atlas .sm-fuente { background: var(--hoja); border-width: 1px; border-radius: 2px; }
+.atlas .sm-fuente.fija { background: var(--paramo-suave); }
+.atlas .sm-paso button { border-width: 1px; background: var(--hoja); font-weight: 400; }
+.atlas .sm-dosis-tablero { background: var(--hoja); border: 1px solid var(--tinta); border-radius: 2px; box-shadow: var(--filete); position: static; }
+.atlas .sm-regla { background: linear-gradient(to top, var(--paramo-suave), var(--hoja) 45%, rgba(201, 168, 106, .45)); border-left-width: 2px; }
+.atlas .sm-aguja { border-width: 2px; }
+.en-escena .sm-blin > p { margin: 0 0 6px; }
+.en-escena .sm-blin-pista { height: 44px; margin: 6px 0; }
+.en-escena .sm-mazo { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+.en-escena .sm-carta { padding: 6px 10px; }
+.en-escena .sm-carta img { width: 30px; height: 30px; }
+.en-escena .sm-blin .tbit-dice, .en-escena .sm-blin .burbuja { margin: 8px 0; }
+.en-escena .sm-dosis { gap: 8px; height: 100%; min-height: 0; grid-template-rows: auto minmax(0, 1fr); }
+.en-escena .sm-dosis-lista { gap: 4px; }
+.en-escena .sm-fuente { grid-template-columns: 30px 1fr auto; gap: 8px; padding: 3px 8px; }
+.en-escena .sm-fuente img { width: 30px; height: 30px; }
+.en-escena .sm-fuente b { font-size: 14px; line-height: 1.2; }
+.en-escena .sm-fuente small { font-size: 11.5px; line-height: 1.2; }
+.en-escena .sm-paso button { width: 34px; height: 34px; font-size: 18px; }
+.en-escena .sm-dosis-tablero { padding: 8px 12px; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto 1fr; column-gap: 12px; min-height: 0; }
+.en-escena .sm-dosis-tablero .sm-rotulo { grid-column: 1; margin: 0; font-size: 12px; }
+.en-escena .sm-dosis-tablero .dato { grid-column: 1; font-size: 34px; line-height: 1.1; }
+.en-escena .sm-dosis-tablero .nota { grid-column: 1; margin: 0; font-size: 12px; }
+.en-escena .sm-regla { grid-column: 2; grid-row: 1 / -1; height: auto; min-height: 150px; margin: 8px 0 8px 10px; }
+.en-escena .sm-marca small { font-size: 11px; }
+@media (min-aspect-ratio: 5/4) {
+  .en-escena .sm-dosis { grid-template-columns: 1.618fr 1fr; grid-template-rows: minmax(0, 1fr); align-items: stretch; }
+  .en-escena .sm-dosis-lista { align-content: center; }
+  .en-escena .sm-dosis-tablero { grid-template-columns: 1fr; grid-template-rows: auto auto auto minmax(0, 1fr); }
+  .en-escena .sm-regla { grid-column: 1; grid-row: auto; }
+}
+@media (max-aspect-ratio: 5/4) {
+  .en-escena .sm-dosis-tablero { grid-template-columns: 96px 1fr; }
+  .en-escena .sm-dosis-tablero .sm-rotulo { letter-spacing: .04em; }
+  .en-escena .sm-regla { min-height: 190px; }
+  .en-escena .sm-marca small { font-size: 10.5px; line-height: 1.1; }
+}
+@media (max-aspect-ratio: 5/4) and (max-height: 700px) {
+  .en-escena .sm-fuente { padding: 2px 6px; gap: 6px; grid-template-columns: 26px 1fr auto; }
+  .en-escena .sm-fuente img { width: 26px; height: 26px; }
+  .en-escena .sm-fuente b { font-size: 13px; }
+  .en-escena .sm-fijo { font-size: 11px; }
+  .en-escena .sm-paso { gap: 3px; }
+  .en-escena .sm-paso button { width: 30px; height: 30px; font-size: 16px; }
+  .en-escena .sm-regla { min-height: 150px; margin: 6px 0 6px 8px; }
+  .en-escena .sm-dosis-tablero { padding: 6px 10px; }
+}
+/* Sala de control (m05): piel de atlas y a una pantalla */
+.sm-leyenda { display: flex; gap: 16px; justify-content: center; margin: 0; font-size: 12px; color: #C9D2EA; grid-column: 1 / -1; }
+.sm-leyenda span::before { content: ""; display: inline-block; width: 22px; height: 0; border-top: 3px solid #6FD3FF; vertical-align: middle; margin-right: 6px; }
+.sm-leyenda .l-dem::before { border-top: 2px dashed #F4C34D; }
+.atlas .sm-leyenda { color: var(--tinta); }
+.atlas .sm-leyenda .l-pot::before { border-top-color: var(--cherenkov); }
+.atlas .sm-leyenda .l-dem::before { border-top-color: var(--tinta-2); }
+.atlas .sm-sala-pantalla { background: var(--papel-2); border: 1px solid var(--tinta); border-radius: 2px; box-shadow: var(--filete); }
+.atlas .sm-gauge { background: var(--hoja); color: var(--tinta); border: 1px solid var(--tinta); border-radius: 2px; }
+.atlas .sm-gauge span, .atlas .sm-gauge small { color: var(--tinta-2); }
+.atlas .sm-gauge b { color: var(--cherenkov); font-weight: 400; }
+.atlas .sm-gauge i { background: var(--papel-2); border: 1px solid var(--linea); border-radius: 0; }
+.atlas .sm-gauge em { background: var(--cherenkov); }
+.atlas .sm-gauge u { background: var(--tinta); }
+.atlas .sm-gauge u.lim { background: #A8432F; }
+.atlas .sm-sala canvas { background: var(--hoja); border: 1px solid var(--tinta); border-radius: 2px; }
+.atlas .sm-alarma { background: #F2D9C9; border: 1px solid #A8432F; border-radius: 2px; color: var(--tinta); }
+.en-escena .sm-sala { display: grid; gap: 8px; height: 100%; min-height: 0; grid-template-rows: minmax(0, 1fr) auto auto auto; }
+.en-escena .sm-sala-pantalla { min-height: 0; padding: 8px; gap: 6px; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr) auto; }
+.en-escena .sm-sala-pantalla canvas { grid-column: 1 / -1; height: 100%; width: 100%; min-height: 0; }
+.en-escena .sm-gauge { padding: 4px 8px; min-width: 0; }
+.en-escena .sm-gauge span, .en-escena .sm-gauge small { font-size: 11px; line-height: 1.2; }
+.en-escena .sm-gauge b { font-size: 21px; line-height: 1.15; }
+.en-escena .sm-gauge i { height: 7px; margin: 3px 0; }
+.en-escena .sm-sala .sm-mandos { margin: 0; gap: 6px; }
+.en-escena .sm-sala .sm-mandos label { padding: 3px 10px; font-size: 13px; }
+.en-escena .sm-sala .sm-mandos input[type=range] { height: 24px; margin-top: 0; }
+.en-escena .sm-sala .acciones { margin: 0; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.en-escena .sm-sala .acciones .boton { padding: 6px 14px; min-height: 40px; }
+.en-escena .sm-alarma { margin: 0; padding: 4px 10px; font-size: 13px; }
+@media (max-width: 480px) { .en-escena .sm-gauge:not([data-g="p"]) small { display: none; } }
+.en-escena .sm-sala-pantalla canvas { object-fit: contain; }
+.atlas .sm-sala .boton.coral { background: #A8432F; border-color: #A8432F; color: #fff; }
+
+/* ===== Matriz 2040 (m07) y equivalencias (m06) en escena: todo en una pantalla ===== */
+.en-escena .sm-matriz { height: 100%; min-height: 0; gap: 8px; align-content: start; grid-template-columns: 1fr; }
+.en-escena .sm-matriz .sm-mandos { grid-template-columns: 1fr 1fr; gap: 6px; margin: 0; }
+.en-escena .sm-matriz .sm-mandos label { padding: 3px 8px; font-size: 13px; line-height: 1.2; }
+.en-escena .sm-matriz .sm-mandos input[type=range] { height: 22px; margin-top: 0; }
+.en-escena .sm-matriz-res { grid-template-columns: minmax(70px, 24%) 1fr; gap: 6px 10px; align-items: center; }
+.en-escena .sm-matriz-res .sm-torta { grid-row: 1 / span 3; width: 100%; margin: 0; box-shadow: 2px 2px 0 var(--tinta); }
+.en-escena .sm-matriz-res .nota { display: none; }
+.en-escena .sm-matriz .sm-indic { padding: 3px 8px; }
+.en-escena .sm-matriz .sm-indic span, .en-escena .sm-matriz .sm-indic small { font-size: 11.5px; line-height: 1.25; }
+.en-escena .sm-matriz .sm-indic b { font-size: 18px; line-height: 1.15; }
+@media (min-aspect-ratio: 5/4) {
+  .en-escena .sm-matriz { grid-template-columns: 1.618fr 1fr; }
+  .en-escena .sm-matriz-res { grid-template-columns: 1fr; }
+  .en-escena .sm-matriz-res .sm-torta { grid-row: auto; width: min(150px, 22vh); margin: 0 auto; }
+}
+.en-escena .sm-equi { display: grid; gap: 8px; align-content: start; }
+.en-escena .sm-equi label { margin: 0; padding: 4px 10px; }
+.en-escena .sm-equi input { height: 26px; }
+.en-escena .sm-equi .sm-equi-r { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.en-escena .sm-equi .lamina { padding: 8px; }
+.en-escena .sm-equi .ico { width: clamp(34px, 9vh, 72px); height: clamp(34px, 9vh, 72px); }
+.en-escena .sm-equi .sm-rotulo { font-size: 11px; margin: 2px 0; }
+.en-escena .sm-equi .dato { font-size: clamp(18px, 7cqi, 40px); line-height: 1.1; }
+.en-escena .sm-equi .dato small { display: block; font-size: 12px; }
+.en-escena .sm-equi .cifra-fuente { font-size: 11px; margin: 0; line-height: 1.3; }
+.atlas .sm-equi label { background: var(--hoja); border: 1px solid var(--tinta); border-radius: 2px; }
+.en-escena .sm-equi label { display: block; }

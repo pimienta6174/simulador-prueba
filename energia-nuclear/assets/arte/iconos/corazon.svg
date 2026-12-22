@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <clipPath id="heartClip">
+      <path d="M128 214
+               C128 214, 38 158, 38 96
+               C38 62, 66 40, 96 40
+               C113 40, 122 49, 128 60
+               C134 49, 143 40, 160 40
+               C190 40, 218 62, 218 96
+               C218 158, 128 214, 128 214 Z" />
+    </clipPath>
+  </defs>
+
+
+  
+  <path d="M128 214
+           C128 214, 38 158, 38 96
+           C38 62, 66 40, 96 40
+           C113 40, 122 49, 128 60
+           C134 49, 143 40, 160 40
+           C190 40, 218 62, 218 96
+           C218 158, 128 214, 128 214 Z" fill="#F2735A" />
+
+
+  
+  <g clip-path="url(#heartClip)">
+    
+    <path d="M188 46 C206 88, 184 148, 128 192 C110 206, 94 212, 74 214 L230 226 L230 46 Z" fill="#D65742" />
+    
+    <path d="M56 102 C54 74, 72 54, 96 54" fill="none" stroke="#F8A391" stroke-width="14" stroke-linecap="round" />
+    <circle cx="64" cy="120" r="7" fill="#F8A391" />
+  </g>
+
+
+  
+  <path d="M128 214
+           C128 214, 38 158, 38 96
+           C38 62, 66 40, 96 40
+           C113 40, 122 49, 128 60
+           C134 49, 143 40, 160 40
+           C190 40, 218 62, 218 96
+           C218 158, 128 214, 128 214 Z" fill="none" stroke="#202749" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+</svg>
