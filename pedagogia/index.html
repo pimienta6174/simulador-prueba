@@ -2379,8 +2379,8 @@ body.atlas::after { content: ''; position: fixed; left: 50%; top: 50%; width: mi
   </div>
 </footer>
 <style>.pr-mod a:not([href]){cursor:default}</style><script>
-// Muestra: solo el módulo 11 está incluido; los demás no abren.
-document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(/^m\d\d\.html/.test(h)&&h.indexOf('m11.html')!==0){a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.title='Disponible en el diplomado completo';}});
+// Muestra: solo el módulo 2 está incluido; los demás no abren.
+document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(/^m\d\d\.html/.test(h)&&h.indexOf('m02.html')!==0){a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.title='Disponible en el diplomado completo';}});
 </script></body>
 </html>
 <script>(function(){document.querySelectorAll("video[data-b64]").forEach(function(v){var d=document.getElementById(v.dataset.b64);if(!d)return;var b=atob(d.textContent.trim()),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);v.src=URL.createObjectURL(new Blob([u],{type:"video/mp4"}));v.querySelectorAll("track[data-vtt]").forEach(function(t){var x=document.getElementById(t.dataset.vtt);if(x)t.src=URL.createObjectURL(new Blob([x.textContent.trim()+"\n"],{type:"text/vtt"}));});});})();</script>
