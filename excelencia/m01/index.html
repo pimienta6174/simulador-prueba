@@ -1359,8 +1359,14 @@ html body .cal-esp .cal-fila:has(.cal-mano) .cal-ctl{margin-bottom:20px}
 }
 </style><style id="tab-ej">
 @media (min-width:768px) and (min-height:700px){
-.pract .cm-fig{width:240px!important;height:240px!important}
-.pract .cm-fig img{width:100%!important;height:100%!important}
+.pract .sit-chat:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:16px;align-items:stretch}
+.pract .sit-chat .chat-msg{flex-direction:column!important;align-items:flex-start!important;justify-content:flex-end;gap:10px;margin:0!important}
+.pract .sit-chat .cm-fig{width:min(100%,300px)!important;height:auto!important;aspect-ratio:1}
+.pract .sit-chat .cm-fig img{width:100%!important;height:100%!important}
+.pract .sit-chat .opciones{grid-template-columns:1fr!important;align-content:center;margin:0!important}
+.pract .sit-chat>div[aria-live]{grid-column:1/-1}
+.pract .arme{align-items:stretch!important}
+.pract .arme .tel{align-self:stretch!important;display:flex;flex-direction:column}
 .pract .op-par{width:100%!important;max-width:620px!important}
 .pract .op-par img{width:100%!important;height:auto!important}
 .pract .guia.pp-jairo .pj{width:80px!important;flex:none}
