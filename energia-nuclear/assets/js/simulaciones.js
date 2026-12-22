@@ -99,6 +99,7 @@
   A.juego('reaccion', function (c, d, api) {
     var box = h('div', 'sm-reac');
     box.innerHTML = '<canvas width="640" height="400" aria-label="Simulación de reacción en cadena: puntos ocres son núcleos de uranio 235, grises de uranio 238 y los neutrones son puntos azules"></canvas>' +
+      '<p class="sm-reac-nota">En un reactor hay muchísimos más núcleos de los que caben en la pantalla: por eso entra combustible nuevo por la derecha. Un núcleo partido no vuelve: deja dos fragmentos.</p>' +
       '<div class="sm-reac-panel"><div class="sm-indic"><span>Neutrones</span><b data-o="n">0</b></div><div class="sm-indic"><span>Fisiones</span><b data-o="f">0</b></div><div class="sm-indic estado-reac"><span>La reacción</span><b data-o="e">quieta</b></div></div>' +
       '<div class="sm-mandos dos">' +
       '<label>Uranio 235 en el combustible <output data-o="u">4</output> %<input type="range" min="1" max="20" value="4" data-k="u"></label>' +
@@ -115,12 +116,13 @@
     retos.forEach(function (x) { ol.appendChild(h('li', '', x.t)).dataset.k = x.k; });
     var nuc = [], neu = [], flash = [], fis = 0, tEst = 0, picos = 0, ultimo = performance.now(), vivo = false;
     function val(k) { return +box.querySelector('[data-k="' + k + '"]').value; }
-    function poblar() {
-      nuc = []; var u = val('u') / 100;
-      for (var y = 22; y < H; y += 26) for (var x = 22; x < W; x += 26) nuc.push({ x: x + (Math.random() - 0.5) * 6, y: y + (Math.random() - 0.5) * 6, f: Math.random() < u * 3.2 ? 1 : 0, t: 0 });
-    }
+    /* Un núcleo partido no se rearma: deja dos fragmentos que se apagan. El combustible nuevo entra por la derecha
+       (en un reactor hay muchísimos más núcleos de los que caben en la pantalla). */
+    var PASO = 26, FLUJO = 70, avance = 0;
+    function columna(x) { var u = val('u') / 100; for (var y = 22; y < H; y += PASO) nuc.push({ x: x + (Math.random() - 0.5) * 6, y: y + (Math.random() - 0.5) * 6, f: Math.random() < u * 3.2 ? 1 : 0, t: 0 }); }
+    function poblar() { nuc = []; avance = 0; for (var x = 22; x < W + PASO; x += PASO) columna(x); }
     function lanzar(x, y) { var a = Math.random() * Math.PI * 2; neu.push({ x: x, y: y, vx: Math.cos(a) * 150, vy: Math.sin(a) * 150, vida: 0 }); }
-    box.querySelectorAll('input').forEach(function (i) { i.addEventListener('input', function () { box.querySelector('[data-o="u"]').textContent = val('u'); box.querySelector('[data-o="b"]').textContent = val('b'); if (i.dataset.k === 'u') { var u = val('u') / 100; nuc.forEach(function (n) { if (!n.t) n.f = Math.random() < u * 3.2 ? 1 : 0; }); } }); });
+    box.querySelectorAll('input').forEach(function (i) { i.addEventListener('input', function () { box.querySelector('[data-o="u"]').textContent = val('u'); box.querySelector('[data-o="b"]').textContent = val('b');  }); });
     box.querySelector('[data-a="disparo"]').addEventListener('click', function () { for (var i = 0; i < 3; i++) lanzar(W / 2, H / 2); vivo = true; picos = 0; });
     box.querySelector('[data-a="reinicio"]').addEventListener('click', function () { neu = []; fis = 0; tEst = 0; vivo = false; poblar(); });
     function reto(k) {
@@ -138,23 +140,32 @@
         if (n.x < 0 || n.y < 0 || n.x > W || n.y > H) { neu.splice(i, 1); continue; }
         if (Math.random() < absor * dt * 1.6) { neu.splice(i, 1); continue; }
         for (var j = 0; j < nuc.length; j++) {
-          var m = nuc[j]; if (m.t || !m.f) continue;
+          var m = nuc[j]; if (!m.f) continue;
           if (Math.abs(m.x - n.x) < 8 && Math.abs(m.y - n.y) < 8) {
-            m.t = 2.2; fis++; flash.push({ x: m.x, y: m.y, r: 4 });
+            m.f = 0; m.t = 4; m.a = Math.random() * 6.3; fis++; flash.push({ x: m.x, y: m.y, r: 4 });
             var k = Math.random() < 0.5 ? 2 : 3; for (var q = 0; q < k; q++) nuevos.push([m.x, m.y]);
             neu.splice(i, 1); break;
           }
         }
       }
       nuevos.forEach(function (p) { if (neu.length < 600) lanzar(p[0], p[1]); });
-      nuc.forEach(function (m) { if (m.t) { m.t -= dt; if (m.t <= 0) m.t = 0; } });
+      nuc.forEach(function (m) { m.x -= FLUJO * dt; if (m.t) { m.t -= dt; if (m.t <= 0) { m.t = 0; m.fuera = 1; } } });
+      nuc = nuc.filter(function (m) { return m.x > -8 && !m.fuera; });
+      avance += FLUJO * dt; if (avance >= PASO) { avance -= PASO; columna(W + PASO - avance); }
       /* dibujo */
       var AT = !!document.querySelector('.atlas');
       if (AT) cx.clearRect(0, 0, W, H); else { cx.fillStyle = '#0B1530'; cx.fillRect(0, 0, W, H); }
       nuc.forEach(function (m) {
+        if (m.t) { /* dos fragmentos que se separan y se apagan */
+          var k = 1 - m.t / 4, d = 3 + 5 * Math.min(1, k * 3), ox = Math.cos(m.a) * d, oy = Math.sin(m.a) * d;
+          cx.fillStyle = AT ? 'rgba(122,96,64,' + (m.t / 4 * 0.9) + ')' : 'rgba(244,195,77,' + (m.t / 4 * 0.8) + ')';
+          cx.beginPath(); cx.arc(m.x + ox, m.y + oy, 3.4, 0, 6.3); cx.fill();
+          cx.beginPath(); cx.arc(m.x - ox, m.y - oy, 2.8, 0, 6.3); cx.fill();
+          return;
+        }
         cx.beginPath(); cx.arc(m.x, m.y, m.f ? 6 : 4.5, 0, 6.3);
-        cx.fillStyle = m.t ? (AT ? 'rgba(201,168,106,.22)' : 'rgba(244,195,77,.18)') : (m.f ? (AT ? '#C9A86A' : '#F2A33A') : (AT ? '#A79E8E' : '#6B7393')); cx.fill();
-        if (AT && !m.t) { cx.lineWidth = 1; cx.strokeStyle = '#3B2A1A'; cx.stroke(); }
+        cx.fillStyle = m.f ? (AT ? '#C9A86A' : '#F2A33A') : (AT ? '#A79E8E' : '#6B7393'); cx.fill();
+        if (AT) { cx.lineWidth = 1; cx.strokeStyle = '#3B2A1A'; cx.stroke(); }
       });
       var nb = val('b'); cx.fillStyle = AT ? 'rgba(59,42,26,.55)' : 'rgba(200,210,235,.85)';
       for (var bx = 1; bx <= 4; bx++) cx.fillRect(bx * W / 5 - 5, 0, 10, H * nb / 100);
@@ -164,7 +175,7 @@
       var N = neu.length, e = 'quieta';
       if (vivo) {
         if (N === 0) { e = 'se apagó'; vivo = false; if (fis > 0) reto('apaga'); }
-        else if (N > 400) { e = 'crece sin control'; picos++; if (picos > 20) reto('crece'); }
+        else if (N > 200) { e = 'crece sin control'; picos++; if (picos > 20) reto('crece'); }
         else if (N >= 20 && N <= 120) { e = 'estable'; tEst += dt; if (tEst >= 8) reto('estable'); }
         else { e = N < 20 ? 'débil' : 'creciendo'; tEst = Math.max(0, tEst - dt * 2); }
       }
