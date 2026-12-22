@@ -1140,6 +1140,25 @@ html body .msj3 .msj3-bt button[aria-pressed=true]{border-color:#7FE0D6!importan
 html body .cal-esp input[type=range]{accent-color:#13A89E!important}
 html body .msj3 .msj3-bt button span{background:#fff!important;color:#1F2649!important}
 html body .msj3 .msj3-bt button[aria-pressed=true] span{background:#FACC15!important}
+</style><style id="revision-css">
+/* La marca de agua no asoma entre el personaje y su globo: la fila del globo tapa el fondo */
+html body .dice{position:relative;isolation:isolate}
+html body .dice::before{content:"";position:absolute;inset:-6px -4px;background:#fff;z-index:-1;border-radius:8px}
+/* Manito de las tarjetas de los ejes: un solo círculo, centrado en la lámina */
+html body .eje-mano{width:58px!important;height:58px!important;border:2.5px solid #1F2649!important;box-shadow:4px 4px 0 #1F2649!important;top:34%!important;z-index:3}
+html body .eje-mano>.mano{position:static!important;border:0!important;background:none!important;width:auto!important;height:auto!important;box-shadow:none!important}
+html body .eje-mano>.mano::after{display:none}
+html body .eje-mano svg{width:34px!important;height:34px!important}
+/* Manitos que asomaban por la esquina del espacio: adentro y sobre lo que se toca */
+html body .gd .gd-mano{right:22%!important;top:50px!important;z-index:3}
+html body .pf2-enf{position:relative}
+html body .pf2-enf .pf2-mano{left:22%!important;right:auto!important;top:22%!important;bottom:auto!important;width:58px!important;height:58px!important;border:2.5px solid #1F2649!important;box-shadow:4px 4px 0 #1F2649!important;z-index:4}
+html body .pf2-enf .pf2-mano svg{width:34px!important;height:34px!important}
+/* Recorrido del curso: el nombre del módulo va al lado de su número, aunque sea largo */
+html body .parada .pt{flex:1 1 0;min-width:0}
+html body .parada .pn{flex:none}
+/* Viñetas de diálogo de la historieta: el mismo gris claro en todos los módulos */
+html body .vin.b{background:#F1F3F7!important}
 </style></head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
