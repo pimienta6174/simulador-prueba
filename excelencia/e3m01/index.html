@@ -1160,6 +1160,8 @@ html body .cal-esp .cal-fila:has(.cal-mano) .cal-ctl{margin-bottom:20px}
 html body .ej-mano{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:#fff;border:2.5px solid #1F2649;box-shadow:3px 3px 0 #1F2649;display:grid;place-items:center;color:#1F2649;pointer-events:none;z-index:6;animation:ejm 1.2s ease-in-out infinite}
 html body .ej-mano svg{width:28px;height:28px}
 html body .ej-tocado>.ej-mano{display:none}
+html body .ej-aire{padding-right:54px!important}
+@media (max-width:400px){html body .ej-mano{width:40px;height:40px;margin:-20px 0 0 -20px}html body .ej-mano svg{width:23px;height:23px}}
 @keyframes ejm{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
 @media (prefers-reduced-motion:reduce){html body .ej-mano{animation:none}}
 /* Personaje al lado de su globo: arriba, a la altura del globo, no al fondo */
@@ -1862,11 +1864,12 @@ function arma(c){if(c.querySelector(':scope>.ej-mano')||c.parentElement&&c.paren
  function pon(){if(c.classList.contains('ej-tocado'))return;if(tiene(c)){h.style.display='none';return}var L=tgts();if(!L.length){h.style.display='none';return}h.style.display='';
   var a=c.getBoundingClientRect();if(!a.width)return;
   var R=[],w=document.createTreeWalker(c,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){if(!n.textContent.trim()||n.parentElement.closest('.ej-mano'))continue;var rg=document.createRange();rg.selectNodeContents(n);[].forEach.call(rg.getClientRects(),function(q){if(q.width>1)R.push(q)})}
-  function costo(x,y){if(x-24<a.left-4||x+24>a.right+4)return 1e9;var s=0;for(var i=0;i<R.length;i++){var q=R[i],ox=Math.min(q.right,x+20)-Math.max(q.left,x-20),oy=Math.min(q.bottom,y+20)-Math.max(q.top,y-20);if(ox>1&&oy>1)s+=ox*oy}return s}
-  var X=0,Y=0,mejor=1e12;
+  function costo(x,y){if(x-24<a.left-4||x+24>a.right+4)return 1e9;var s=0;for(var i=0;i<R.length;i++){var q=R[i],ox=Math.min(q.right,x+20)-Math.max(q.left,x-20),oy=Math.min(q.bottom,y+27)-Math.max(q.top,y-20);if(ox>1&&oy>1)s+=ox*oy}return s}
+  var X=0,Y=0,mejor=1e12,jb=0;
   for(var j=0;j<L.length&&mejor>0.5;j++){var b=L[j].getBoundingClientRect(),tr=b.left;R.forEach(function(q){if(q.top>=b.top-1&&q.bottom<=b.bottom+1&&q.left>=b.left-1&&q.right<=b.right+1)tr=Math.max(tr,q.right)});
    var cy=b.top+b.height/2,C=[[b.left+b.width/2,cy],[(tr+b.right)/2,cy],[b.right-14,cy],[b.right+28,cy],[b.right-4,cy],[b.right+4,cy],[b.right-22,b.bottom+4],[b.left+b.width/2,b.bottom+4],[b.right,b.bottom],[b.right,b.top]];
-   for(var k=0;k<C.length;k++){var v=costo(C[k][0],C[k][1])+j*5;if(v<mejor-0.5){mejor=v;X=C[k][0];Y=C[k][1]}if(v===0)break}}
+   for(var k=0;k<C.length;k++){var v=costo(C[k][0],C[k][1])+j*5;if(v<mejor-0.5){mejor=v;X=C[k][0];Y=C[k][1];jb=j}if(v===0)break}}
+  if(mejor>0.5&&!c.querySelector('.ej-aire')){L[jb].classList.add('ej-aire');return pon()}
   h.style.left=(X-a.left)+'px';h.style.top=(Y-a.top)+'px'}
  function toca(e){if(e.target.closest&&e.target.closest(Q)&&!malo(e.target.closest(Q))){c.classList.add('ej-tocado')}}
  c.addEventListener('click',toca,true);c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')toca(e)},true);
