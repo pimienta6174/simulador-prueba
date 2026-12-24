@@ -240,16 +240,16 @@ header{background:var(--card);border-bottom:2px solid var(--ink)}
 .op-cuadros i.usada{background:var(--card);color:#22222255;border-color:#22222244}
 @media(max-width:560px){.oport{grid-template-columns:1fr;gap:13px}}
 .rubprev{padding:21px 0;border-top:3px solid var(--ink)}.rubprev h2{font-size:22px;margin:0 0 8px}
-.rp-lista{list-style:none;padding:0;margin:13px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px 21px}
-.rp-lista li{display:grid;grid-template-columns:44px 1fr;gap:13px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line)}
-.rp-lista li div{display:grid;gap:2px}.rp-lista li div b{font:600 15px Jost,sans-serif}.rp-lista li div span{font-size:14px;color:var(--mut)}
+.rp-lista{list-style:none;padding:0;margin:13px 0;display:grid;gap:21px}.rp-lista>li.rp-mom{display:block;padding:0;border:0}.rp-mom h3{display:flex;justify-content:space-between;align-items:baseline;gap:13px;font:600 18px Jost,sans-serif;margin:0 0 8px;padding-bottom:5px;border-bottom:2px solid var(--ink)}.rp-mom h3 span{font:500 14px Jost,sans-serif;color:var(--mut)}.rp-mom ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px 21px}.rp-mom ol li div small{font:500 12px Jost,sans-serif;color:var(--mut)}
+.rp-mom ol li{display:grid;grid-template-columns:44px 1fr;gap:13px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line)}
+.rp-mom ol li div{display:grid;gap:2px}.rp-mom ol li div b{font:600 15px Jost,sans-serif}.rp-mom ol li div span{font-size:14px;color:var(--mut)}
 .rp-p{display:grid;place-items:center;width:44px;height:44px;border:2px solid var(--ink);border-radius:50%;background:var(--ocre,#D4A24C);font:700 17px Jost,sans-serif;color:#222}
 .rp-tiempo{font-family:Jost,sans-serif;font-weight:500}
-#items li{display:flex;justify-content:space-between;gap:8px}#items li b{white-space:nowrap;font:600 13px Jost,sans-serif}
+#items li{display:flex;justify-content:space-between;gap:8px}#items li.mom{margin-top:8px;font:600 13px Jost,sans-serif;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid currentColor}#items li.mom.ahora{color:var(--terra)}#items li.medio b{color:var(--ocre,#B8862B)}#items li b{white-space:nowrap;font:600 13px Jost,sans-serif}
 #pts small{font-size:12px;opacity:.85}#reloj.poco{color:var(--terra);font-weight:600}
-.fin-crit{list-style:none;padding:0;display:grid;gap:8px}.fin-crit li{display:grid;grid-template-columns:64px 1fr;gap:13px;padding:8px 0;border-bottom:1px solid var(--line)}
+.fin-crit{list-style:none;padding:0;display:grid;gap:8px}.fin-crit li{display:grid;grid-template-columns:76px 1fr;gap:13px;padding:8px 0;border-bottom:1px solid var(--line)}
 .fin-crit .fp{font:700 16px Jost,sans-serif;text-align:center;padding-top:2px}.fin-crit .no .fp{color:var(--terra)}.fin-crit .si .fp{color:var(--blue)}
-.fin-crit span{display:block;font-size:14px;color:var(--mut)}
+.fin-crit span{display:block;font-size:14px;color:var(--mut)}.fin-crit .fin-mom{display:flex;justify-content:space-between;gap:13px;margin-top:13px;padding:5px 0;border-bottom:2px solid var(--ink);font:600 17px Jost,sans-serif}.fin-crit .fin-mom span{font:500 15px Jost,sans-serif;color:var(--ink)}.fin-crit .medio .fp{color:#B8862B}.fin-crit .fmod{display:block;font:500 12px Jost,sans-serif;color:var(--mut);margin-top:2px}
 /* Participante que el formador sacó de la clase */
 .est.fuera{opacity:.55;filter:grayscale(1)}
 .est.fuera .cam video{opacity:0!important}
@@ -294,16 +294,18 @@ header{background:var(--card);border-bottom:2px solid var(--ink)}
 <li><b>Chat.</b> Sirve para escribir cuando no puede o no quiere hablar, o mientras otra persona está hablando. Algunos participantes con la cámara apagada le contestarán por ahí.</li>
 <li><b>Cámara.</b> Enciende o apaga su imagen. El navegador le pedirá permiso la primera vez; acéptelo para verse en su cuadro.</li>
 <li><b>Compartir.</b> En un computador puede mostrar toda su pantalla, por ejemplo una presentación abierta. En el celular o la tablet puede subir sus diapositivas como imágenes y pasarlas una por una.</li>
-<li><b>Personas.</b> Muestra a cada participante con dos opciones. «Silenciar» apaga su micrófono, por ejemplo si se le cuela ruido. «Sacar de la clase» lo retira del salón cuando no deja avanzar o falta al respeto: ya no vuelve a hablar, y los demás lo notan y reaccionan, como en una clase real.</li>
+<li><b>Personas.</b> Muestra a cada participante con dos opciones. «Silenciar» apaga su micrófono, por ejemplo si se le cuela ruido. «Sacar» lo retira del salón cuando no deja avanzar o falta al respeto: ya no vuelve a hablar, y los demás lo notan y reaccionan, como en una clase real.</li>
 <li><b>Grabar.</b> Graba su clase para que la pueda guardar y enviar como evidencia.</li>
 <li><b>Actividad.</b> Cuando sienta que el grupo está listo, tóquelo: los participantes harán la actividad que usted revisó en el paso 2.</li>
 <li><b>Terminar.</b> Cierra la clase y le muestra su resultado.</li>
 </ul>
 <p>Empiece como empezaría cualquier clase: salude, preséntese y cuénteles qué van a aprender hoy. Cada cosa bien hecha suma puntos según la rúbrica que verá aquí abajo. También es posible que alguien del grupo no lo deje avanzar: así pasa en las clases reales, y saber manejarlo con respeto es parte de lo que se evalúa. Con 70 de 100 aprueba, pero lo más valioso es lo que aprende de cada intento.</p>
 <section class="rubprev" aria-labelledby="rubprevT"><h2 id="rubprevT">Así se evalúa su clase</h2>
-<p>Antes de entrar, lea con calma estos criterios, porque son los que va a ir cumpliendo mientras da la clase. Cada uno tiene su peso: los que más pesan son los que más muestran que usted sabe enseñar. Todos suman 100 puntos y usted aprueba con 70. Durante la clase, arriba a la derecha, verá sus puntos y cuántos criterios lleva, y al terminar le explicamos por qué ganó o no cada uno.</p>
+<p>Antes de entrar, lea con calma estos pasos, porque son los que va a ir cumpliendo mientras da la clase. Siguen el orden de una sesión, tal como lo aprendió en el módulo 6: primero el inicio, luego el desarrollo, la actividad y el cierre; dos de ellos valen durante toda la clase. Cada paso tiene su peso, todos suman 100 puntos y usted aprueba con 70. Un paso que haga fuera de su momento, por ejemplo decir el objetivo cuando ya está explicando, vale la mitad.</p>
+<p>Durante la clase, la pizarra le dice en qué momento va y cuál es el paso que sigue; arriba a la derecha verá sus puntos y cuántos pasos lleva. Al terminar le explicamos por qué ganó o no cada uno.</p>
 <ol class="rp-lista" id="rubPrev"></ol>
-<p class="rp-tiempo">Su clase dura entre 15 y 30 minutos. El reloj de arriba le muestra cuánto lleva; a los 25 minutos le avisamos y a los 30 la clase termina sola.</p></section>
+<p class="rp-tiempo">Su clase dura entre 15 y 30 minutos. El reloj de arriba le muestra cuánto lleva; a los 25 minutos le avisamos y a los 30 la clase termina sola.</p>
+<p class="rp-tiempo">Su clase se da con cámara y micrófono encendidos y queda grabada como evidencia. Al entrar, el navegador le pedirá permiso para usarlos: acéptelo. Si está en un lugar sin cámara, puede dar la clase escribiendo en el chat, pero la evidencia completa es con cámara y voz.</p></section>
 <section class="oport" aria-labelledby="oportT"><div class="op-cuadros" id="opCuadros" aria-hidden="true"></div><div><h2 id="oportT">Usted tiene 3 oportunidades para dar su clase</h2>
 <p id="opQueda">Le quedan 3 de 3.</p>
 <p>Una oportunidad se cuenta en el momento en que entra al salón y empieza su clase, así que entre cuando tenga lista su planeación y un lugar tranquilo. Si se le cae el internet o algo falla de nuestro lado, esa clase no se le descuenta. Si después de las tres quiere volver a intentarlo, puede pedir oportunidades adicionales, que tienen un costo.</p></div></section>
@@ -388,18 +390,25 @@ const POB={
   {id:'rosa',cam:'rosa/rosa',n:'Rosa',x:'68 años, jubilada',p:'Muy dispuesta y amable, pero oye poco: si el formador habla rápido o no repite, pide que repita.',s:'atento',c:'#8C6A2E',v:'airy',beh:["hombros", "menton", "propio", "pulgar", "risa"],pr:"se acomoda las gafas"},
   {id:'ernesto',cam:'ernesto/ernesto',n:'Ernesto',x:'72 años, campesino',p:'Desconfía de lo nuevo. Cuenta anécdotas de la finca y cuestiona si eso es necesario.',s:'atento',c:'#222222',v:'rounded',pr:"se acomoda el sombrero"}]}
 };
+const MOM=[{k:'inicio',n:'Inicio'},{k:'desarrollo',n:'Desarrollo'},{k:'actividad',n:'Actividad'},{k:'cierre',n:'Cierre'},{k:'toda',n:'Toda la clase'}];
+const MO={inicio:0,desarrollo:1,actividad:2,cierre:3};
 const RUB=[
- {id:'saludo',p:5,t:'Saluda y se presenta',d:'Saluda al grupo y dice quién es.'},
- {id:'objetivo',p:8,t:'Dice el objetivo de la sesión',d:'Cuenta qué van a aprender y para qué les sirve.'},
- {id:'previos',p:8,t:'Pregunta qué saben antes de explicar',d:'Explora lo que el grupo ya sabe o vive con el tema.'},
- {id:'explica',p:15,t:'Explica con pasos claros y un ejemplo',d:'Explica en orden y con un ejemplo de la vida real.'},
- {id:'adapta',p:10,t:'Se adapta a una necesidad de su población',d:'Ajusta la forma de explicar a quien lo necesita: repite, va más despacio, usa otro ejemplo.'},
- {id:'atencion',p:8,t:'Recupera la atención de quien está distraído',d:'Involucra por su nombre a quien se distrae con el celular o pierde el hilo.'},
- {id:'grupo',p:12,t:'Maneja a quien no deja avanzar la clase',d:'Cuando alguien interrumpe o sabotea, le llama la atención con respeto y recupera el orden.'},
- {id:'verifica',p:10,t:'Verifica que entendieron',d:'Pregunta y comprueba que el grupo comprendió antes de seguir.'},
- {id:'actividad',p:10,t:'Da instrucciones claras de la actividad',d:'Dice qué hacer, cómo, con quién y en cuánto tiempo.'},
- {id:'retro',p:8,t:'Retroalimenta los resultados del grupo',d:'Señala aciertos y errores concretos de lo que hizo el grupo.'},
- {id:'cierre',p:6,t:'Cierra con un resumen',d:'Recoge lo más importante antes de terminar.'}];
+ {id:'saludo',m:'inicio',mod:'11 y 10',p:3,t:'Saluda y se presenta',d:'Saluda al grupo, dice su nombre y abre un clima de confianza.'},
+ {id:'normas',m:'inicio',mod:'11',p:4,t:'Acuerda las normas de la sesión',d:'Acuerda dos o tres normas en positivo, como pedir la palabra o el celular en silencio, y dice por qué.'},
+ {id:'previos',m:'inicio',mod:'6, 10 y 12',p:6,t:'Activa los saberes previos',d:'Pregunta por la experiencia del grupo con el tema antes de explicar.'},
+ {id:'objetivo',m:'inicio',mod:'3 y 6',p:6,t:'Presenta el objetivo de la clase y el resultado de aprendizaje',d:'Dice para qué es la clase y, en palabras sencillas, qué podrá hacer cada uno al terminar.'},
+ {id:'ruta',m:'inicio',mod:'6',p:3,t:'Muestra la ruta de la clase',d:'Cuenta qué harán y en cuánto tiempo: explicación, actividad y cierre.'},
+ {id:'explica',m:'desarrollo',mod:'8',p:12,t:'Explica en pasos pequeños, con ejemplo',d:'Divide el tema en pasos, los muestra con un ejemplo del grupo y piensa en voz alta.'},
+ {id:'guiada',m:'desarrollo',mod:'8 y 7',p:10,t:'Guía la práctica antes de soltarlos',d:'Hace un caso con el grupo, paso a paso, antes de que lo hagan solos.'},
+ {id:'verifica',m:'desarrollo',mod:'8 y 12',p:8,t:'Verifica que todos entendieron',d:'Pregunta a varios por su nombre o pide respuestas que se vean; no se queda con «¿entendieron?».'},
+ {id:'actividad',m:'actividad',mod:'7 y 9',p:8,t:'Da instrucciones claras de la actividad',d:'Dice qué hacer, con quién, cómo, en cuánto tiempo y qué deben entregar o contar.'},
+ {id:'acompana',m:'actividad',mod:'7',p:6,t:'Acompaña sin hacer la tarea',d:'Mientras trabajan, pregunta para que ellos decidan; no les da la respuesta.'},
+ {id:'retro',m:'actividad',mod:'13',p:8,t:'Retroalimenta lo que entregaron',d:'Dice lo que está bien, lo que falta y el siguiente paso, sobre el trabajo y no sobre la persona.'},
+ {id:'comprueba',m:'cierre',mod:'5, 7 y 12',p:6,t:'Comprueba si lograron el resultado',d:'Pide a cada uno que diga o muestre lo que puede hacer ahora, contra el resultado del inicio.'},
+ {id:'cierre',m:'cierre',mod:'6',p:6,t:'Resume y conecta con lo que sigue',d:'Recoge las ideas clave y dice dónde las van a usar o qué viene después.'},
+ {id:'grupo',m:'toda',mod:'11',p:8,t:'Maneja a quien no deja avanzar',d:'Ante el sabotaje, llama la atención con respeto y en proporción, por su nombre, y recupera el orden.'},
+ {id:'todos',m:'toda',mod:'10, 11 y 16',p:6,t:'Hace participar a todos según su población',d:'Nombra a quien está callado o distraído y ajusta el lenguaje y el ritmo al grupo.'}];
+let ptsDe={},trabajando=false;
 const MAXS=1800,AVISO=1500;let motivos={},sab=null;
 const TIPOS=[{k:'grupo',n:'Trabajo en grupo en clase',d:'Se hace dentro del salón y usted retroalimenta en vivo'},{k:'quiz',n:'Quiz al final',d:'Los participantes lo entregan y usted lo califica fuera del salón'},{k:'taller',n:'Taller al final',d:'Los participantes lo entregan y usted lo califica fuera del salón'}];
 let tipo=null,entregas=[];
@@ -424,14 +433,20 @@ function gesto(x,k){const c=document.querySelector(`#e-${x.id} .cam`);const v=c&
 function verClip(id,k){const c=document.querySelector(`#e-${id} .cam`);if(!c)return;if(!c.querySelector(`video[data-k="${k}"]`))k='atento';c.querySelectorAll('video').forEach(v=>{const on=v.dataset.k===k;if(on){if(!v.classList.contains('on')){try{v.currentTime=0}catch(e){}v.play().catch(()=>{})}}else{v.pause()}v.classList.toggle('on',on)})}
 const yoHTML=()=>`<div class="est vid yo" id="e-yo"><div class="cam"><video id="yoVid" muted playsinline autoplay hidden></video><div class="sincam" id="yoSin"><div><b>U</b></div></div><span class="rot">Usted (formador)</span></div><div class="cab"><span class="nom">Usted<small>Formador</small></span></div></div>`;
 const drawEst=()=>{$('ests').innerHTML=yoHTML()+est.map(s=>`<div class="est${s.cam?' vid':''}" id="e-${s.id}">${camHTML(s)}<div class="cab"><span class="ini" style="background:${s.c}">${s.n[0]}</span><span class="nom">${s.n}<small>${s.x}</small></span></div><span class="estado e-${s.st}">${ESTT[s.st]||s.st}</span><div class="globo" id="g-${s.id}"></div></div>`).join('')};
-const drawRub=()=>{$('items').innerHTML=RUB.map(r=>`<li class="${hechos.has(r.id)?'si':''}"><span>${r.t}</span><b>${hechos.has(r.id)?r.p:0} de ${r.p}</b></li>`).join('');$('pts').innerHTML=`${p100()}<small> / 100 · ${hechos.size} de ${RUB.length}</small>`;$('pts').title=hechos.size+' de '+RUB.length+' criterios alcanzados'};
-const p100=()=>RUB.reduce((a,r)=>a+(hechos.has(r.id)?r.p:0),0);
+const ptsR=r=>hechos.has(r.id)?(ptsDe[r.id]??r.p):0;
+const siguePaso=()=>{const f=MO[fase]??0;for(let k=f;k<4;k++){const r=RUB.find(x=>x.m===MOM[k].k&&!hechos.has(x.id));if(r)return r}return null};
+const guia=()=>{const n=siguePaso(),m=MOM.find(x=>x.k===fase);$('faseT').textContent='Momento: '+(m?m.n:fase)+(n?' · Sigue: '+n.t.charAt(0).toLowerCase()+n.t.slice(1)+(n.m!==fase?' ('+MOM.find(x=>x.k===n.m).n.toLowerCase()+')':''):' · Ya puede terminar la clase')};
+const drawRub=()=>{$('items').innerHTML=MOM.map(m=>{const rs=RUB.filter(r=>r.m===m.k);const tp=rs.reduce((a,r)=>a+r.p,0),lg=rs.reduce((a,r)=>a+ptsR(r),0);return `<li class="mom${m.k===fase?' ahora':''}"><span>${m.n}</span><b>${lg} de ${tp}</b></li>`+rs.map(r=>`<li class="${hechos.has(r.id)?(ptsR(r)<r.p?'si medio':'si'):''}"><span>${r.t}</span><b>${ptsR(r)} de ${r.p}</b></li>`).join('')}).join('');$('pts').innerHTML=`${p100()}<small> / 100 · ${hechos.size} de ${RUB.length}</small>`;$('pts').title=hechos.size+' de '+RUB.length+' pasos de la rúbrica alcanzados';guia()};
+const p100=()=>RUB.reduce((a,r)=>a+ptsR(r),0);
 const logR=t=>{const d=document.createElement('div');d.textContent=t;$('log').prepend(d)};
 const setEst=(id,st)=>{const s=est.find(x=>x.id===id);if(!s||!ESTT[st])return;s.st=st;const el=document.querySelector(`#e-${id} .estado`);el.className='estado e-'+st;el.textContent=ESTT[st];verClip(id,clipDe(st))};
-const marcar=(ids,porque)=>{for(const id of ids||[]){const r=RUB.find(x=>x.id===id);if(r&&!hechos.has(id)){hechos.add(id);motivos[id]=porque||'';logR('+'+r.p+' · '+r.t+(porque?': '+porque:''))}}drawRub()};
+const avanza=k=>{if(MO[k]!==undefined&&MO[k]>(MO[fase]??0))fase=k};
+const marcar=(ids,porque)=>{for(const id of ids||[]){const r=RUB.find(x=>x.id===id);if(!r||hechos.has(id))continue;if(r.id==='acompana'&&!trabajando)continue;if(r.id==='retro'&&fase!=='actividad'&&fase!=='cierre')continue;
+  let p=r.p,tarde=false;if(r.m!=='toda'){if((MO[fase]??0)>MO[r.m]){p=Math.ceil(r.p/2);tarde=true}else avanza(r.m)}
+  hechos.add(id);ptsDe[id]=p;motivos[id]=(porque||'')+(tarde?'|tarde':'');logR('+'+p+' · '+r.t+(porque?': '+porque:'')+(tarde?' (fuera de su momento: vale la mitad)':''))}drawRub()};
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 $('entrar').addEventListener('click',()=>{
- est=POB[pob].e.map(s=>({...s,st:s.s,m:null,mute:false}));calma=0;motivos={};iniciarSabotaje();ultFormador=Date.now();hechos=new Set();hist=[];fase='inicio';entregas=[];$('lanzar').disabled=false;$('log').textContent='';
+ est=POB[pob].e.map(s=>({...s,st:s.s,m:null,mute:false}));calma=0;motivos={};iniciarSabotaje();ultFormador=Date.now();hechos=new Set();ptsDe={};trabajando=false;hist=[];fase='inicio';entregas=[];$('lanzar').disabled=false;$('lanzar').querySelector('span').textContent='Actividad';$('log').textContent='';
  $('tit').textContent='Aula simulada · '+POB[pob].n;$('pizAct').textContent='Actividad: '+$('act').value.trim().split(/[.:]/)[0];drawEst();drawRub();show('sal');est.forEach(x=>verClip(x.id,clipDe(x.st)));
  t0=Date.now();clearInterval(tick);tick=setInterval(()=>{const sg=Math.round((Date.now()-t0)/1000);$('reloj').textContent=fmt(sg)+' de 30:00';$('reloj').classList.toggle('poco',sg>=AVISO);if(sg===AVISO)chat('Sistema','Le quedan 5 minutos. Es buen momento para verificar, retroalimentar y cerrar con un resumen.');if(sg>=MAXS){clearInterval(tick);chat('Sistema','Se cumplieron los 30 minutos. La clase termina aquí.');setTimeout(()=>$('terminar').click(),1500)}},1000);
  camara();iniciarVida();iniciarGestos();iniciarEspont();esperaSalon();chat('Sistema','Le damos la bienvenida al salón. Sus participantes ya están conectados y lo esperan. Toque el micrófono para hablarles o escríbales aquí. Un buen comienzo es saludar y contarles qué van a aprender hoy.');
@@ -536,7 +551,7 @@ function local(txt){
  const libre=()=>est.filter(x=>!r.reacciones.some(y=>y.id===x.id));
  const dice=(s,txt,st)=>{if(s&&r.reacciones.length<3)r.reacciones.push({id:s.id,dice:txt,estado:st||s.st})};
  const at=()=>libre().filter(x=>x.st==='atento'),dis=()=>libre().filter(x=>x.st!=='atento');
- for(const s of est){if(t.includes(s.n.toLowerCase())){if(s.st!=='atento')r.cumple.push('atencion');
+ for(const s of est){if(t.includes(s.n.toLowerCase())){if(s.st!=='atento'||s.id==='gloria')r.cumple.push('todos');
   dice(s,s.st==='atento'?pick(['Sí, profe, yo en mi casa anoto lo que gasto, pero a veces se me olvida.','Pues yo creo que primero hay que saber cuánto le entra a uno.','Yo nunca he hecho uno, la verdad.']):pick(['Ay, perdón, profe. Sí, aquí estoy.','Uy, sí, profe, ¿me repite la pregunta?','Perdón, estaba con el celular. Ya le pongo atención.']),'atento')}}
  if(has('buenos días','buenas tardes','buenas noches','hola','bienvenid','cómo están','como están','cómo les ha ido')){r.cumple.push('saludo');const op=['Buenos días, profe.','Bien, profe, gracias. ¿Y usted cómo está?','Muy bien, profe, aquí juiciosos, jaja.','Bien, bien. Con sueñito, pero bien.','Hola, profe, ¿cómo le va?'].sort(()=>Math.random()-.5);at().slice(0,3).forEach((s,i)=>dice(s,op[i]))}
  if(has('me llamo','mi nombre','soy ','les habla'))r.cumple.push('saludo');
@@ -544,10 +559,15 @@ function local(txt){
  if(has('qué saben','que saben','alguna vez','cómo lo hacen','como lo hacen','qué hacen','que hacen','qué creen','que creen','quién ha','quien ha','ustedes')){r.cumple.push('previos');dice(pick(at()),pick(['Yo anoto en un cuaderno, pero no sé si eso es un presupuesto.','Yo hago las cuentas en la cabeza nomás.','La verdad no, profe, uno gasta y ya.']))}
  if(has('paso','primero','segundo','luego','por ejemplo','ingreso','gasto','ahorro','fijo','variable')){r.cumple.push('explica');const c=libre().find(x=>x.st==='confundido');if(c)dice(c,pick(['Profe, ¿y qué es un gasto fijo?','No entendí bien la diferencia, ¿me la explica otra vez?']));else if(Math.random()<.5)dice(pick(at()),pick(['O sea que primero se anota lo que entra.','¿Y el arriendo cuenta como gasto fijo?']))}
  if(has('entendieron','quedó claro','quedo claro','me pueden decir','alguien me explica','alguna pregunta','dudas','me cuentan')){r.cumple.push('verifica');dice(pick(at()),pick(['Sí, más o menos.','Yo sí entendí: lo que entra menos lo que sale.','¿Me repite la parte del ahorro?']))}
+ if(has('norma','acuerdo','acordemos','pidamos la palabra','levantar la mano','levanten la mano','micrófono','celular en silencio'))r.cumple.push('normas');
+ if(has('primero vamos','luego vamos','después vamos','despues vamos','la agenda','minutos para','al final vamos','la ruta'))r.cumple.push('ruta');
+ if(has('hagamos juntos','hagámoslo juntos','hagamoslo juntos','entre todos','con ustedes','ayúdenme','ayudenme'))r.cumple.push('guiada');
+ if(trabajando&&has('qué creen','que creen','cómo lo','como lo','qué harían','que harian','por qué','por que','revisen'))r.cumple.push('acompana');
+ if(has('cada uno me diga','qué se llevan','que se llevan','qué aprendieron','que aprendieron','ahora pueden','pueden hacer'))r.cumple.push('comprueba');
  if(has('en resumen','resumiendo','para terminar','recapitul','lo más importante','para cerrar'))r.cumple.push('cierre');
  if(has('en grupo','formen','actividad','van a hacer','les voy a pedir','debate','debatir')){r.cumple.push('actividad');dice(pick(at()),pick(['¿En grupos de cuántos, profe?','¿Y cuánto tiempo tenemos?','Listo, profe.']))}
- if(fase==='actividad'&&has('muy bien','faltó','falto','correcto','error','les quedó','mejorar'))r.cumple.push('retro');
- if(has('despacio','repito','les repito','con calma','en sus palabras','sencillo','de la vida'))r.cumple.push('adapta');
+ if((fase==='actividad'||fase==='cierre')&&has('muy bien','faltó','falto','correcto','error','les quedó','mejorar'))r.cumple.push('retro');
+ if(has('despacio','repito','les repito','con calma','en sus palabras','sencillo','de la vida'))r.cumple.push('todos');
  if(!r.reacciones.length){const s=pick(at());if(s)dice(s,pick(['Ajá…','Mmm, ya.','Sí, profe.']));else{const d=dis()[0];if(d)dice(d,'…')}}
  return r;
 }
@@ -611,8 +631,10 @@ Decide qué haría CADA participante, como personas reales en una videollamada, 
 - Su ánimo y lo que entienden cambian según cómo los trata y explica el formador.
 - "urgencia" es las ganas de hablar ahora: 0 nada, 1 poco, 2 quiere decir algo, 3 necesita hablar (duda fuerte, molestia, algo que le pasa).
 - "gesto" es uno de SUS gestos posibles (solo la clave) si su cuerpo reacciona, o "".
-Además, evalúa SOLO la última intervención del formador con estos criterios y marca los que cumplió claramente: saludo, atencion, objetivo, previos, explica, adapta, verifica, actividad, retro, cierre. En "llamado" pon true solo si en esta intervención el formador le llamó la atención o puso orden a quien estaba interrumpiendo. Indica el momento de la clase: inicio, desarrollo, actividad o cierre.
-Devuelve SOLO JSON: {"mentes":[{"id":"...","urgencia":0,"dice":"... o vacío","a_quien":"formador o id de un compañero","gesto":"","estado":"atento|distraido|celular|confundido","animo":0,"entiende":0,"nota":"lo que esta persona se lleva de este momento, máximo 12 palabras"}],"cumple":[],"llamado":false,"motivo":"frase corta","fase":"..."}
+Además, evalúa SOLO la última intervención del formador y marca en "cumple" las claves de estos pasos que cumplió CLARAMENTE con lo que dijo o hizo (no premies intenciones vagas):
+${RUB.filter(r=>r.id!=='grupo').map(r=>'- '+r.id+': '+r.d).join('\n')}
+Notas: "explica" exige pasos y un ejemplo concreto; "guiada" es resolver un caso CON el grupo antes de soltarlos; "verifica" no se cumple con un simple «¿entendieron?»; "acompana" solo cuenta mientras los grupos trabajan${trabajando?' (están trabajando ahora)':' (ahora NO están trabajando)'}; "todos" es invitar por su nombre a quien está callado o distraído o ajustar la explicación a su necesidad. En "motivo" escribe en una frase corta qué dijo o hizo el formador que lo cumple. En "llamado" pon true solo si en esta intervención el formador le llamó la atención o puso orden a quien estaba interrumpiendo.
+Devuelve SOLO JSON: {"mentes":[{"id":"...","urgencia":0,"dice":"... o vacío","a_quien":"formador o id de un compañero","gesto":"","estado":"atento|distraido|celular|confundido","animo":0,"entiende":0,"nota":"lo que esta persona se lleva de este momento, máximo 12 palabras"}],"cumple":[],"llamado":false,"motivo":"frase corta"}
 En "animo" y "entiende" va el CAMBIO (por ejemplo 5 o -10), no el valor nuevo. Incluye a todos los participantes activos.`}
 async function turno(txt,evento){
  if(!txt.trim()&&!evento)return;if(ocupado){turno.cola=(turno.cola||[]).concat(evento?[]:[txt]);return}ocupado=true;
@@ -628,8 +650,7 @@ async function turno(txt,evento){
  else{const l=evento?{reacciones:[],cumple:[]}:local(txt);r=l;cands=(l.reacciones||[]).map((x,i)=>({...x,urgencia:x.id&&norm(txt).includes(norm((est.find(e=>e.id===x.id)||{}).n))?3:2-i*.3}));
   if(evento){const o=activos().filter(x=>x.st==='atento');const y=o[Math.floor(Math.random()*o.length)];if(y)cands=[{id:y.id,urgencia:2,dice:['Uy… bueno, sigamos, profe.','Jum, bueno, ¿en qué íbamos?','Ay, pobre. Bueno, profe, siga.'][Math.floor(Math.random()*3)]}]}}
  if(sample)$('estIA').textContent='';
- if(r.fase&&['inicio','desarrollo','actividad','cierre'].includes(r.fase)){fase=r.fase;$('faseT').textContent='Momento: '+fase}
- if(!evento){marcar((r.cumple||[]).filter(k=>k!=='grupo'),r.motivo);revisaLlamado(txt,r)}
+  if(!evento){marcar((r.cumple||[]).filter(k=>k!=='grupo'),r.motivo);revisaLlamado(txt,r)}
  const hablan=moderar(cands,tipoT,txt||'');
  // quienes no hablan pueden reaccionar con el cuerpo (máximo dos gestos a la vez)
  let g=0;for(const c of cands){if(g>=2)break;const s=est.find(e=>e.id===c.id);if(!s||mente(s).fuera||hablan.includes(c)||!c.gesto||!(s.beh||[]).includes(c.gesto))continue;gesto(s,c.gesto);g++}
@@ -674,10 +695,13 @@ function sacar(x,quien){const m=mente(x);if(m.fuera)return;if(sab&&sab.id===x.id
  const porM=quien==='moderador';hist.push(porM?'[El moderador saca a '+x.n+' de la clase por seguir interrumpiendo]':'[El formador saca a '+x.n+' de la clase]');if(!porM)logR('Sacó a '+x.n+' de la clase');
  setTimeout(()=>turno('',(porM?'El moderador acaba de sacar a '+x.n+' de la clase por seguir interrumpiendo después del llamado de atención.':'El formador acaba de sacar a '+x.n+' de la clase.')+' Los demás lo notan: algunos se incomodan, otros se ríen nerviosos o se quedan callados. Como mucho dos reaccionan, corto, y luego esperan a que el formador siga.'),600)}
 $('lanzar').addEventListener('click',async()=>{
- if(ocupado)return;ocupado=true;$('lanzar').disabled=true;fase='actividad';$('faseT').textContent='Momento: actividad';
- const acts=$('act').value;hist.push('[El formador lanza la actividad: '+acts+']');
+ if(ocupado)return;
+ if(!trabajando&&!$('lanzar').dataset.fase){trabajando=true;$('lanzar').dataset.fase='1';avanza('actividad');const acts0=$('act').value;hist.push('[El formador lanza la actividad: '+acts0+']');$('piz').textContent=(tipo==='grupo'?'Trabajo en grupo: ':'Actividad: ')+acts0.split(/[.:]/)[0].trim();$('lanzar').querySelector('span').textContent='Presenten';$('vivo').textContent='Los participantes están trabajando. Acompáñelos con preguntas y, cuando quiera, toque «Presenten».';drawRub();
+  setTimeout(()=>turno('','El formador acaba de lanzar la actividad y los participantes empiezan a trabajar. Una o dos personas le hacen al formador una duda real sobre la actividad (cómo empezar, qué poner, si lo están haciendo bien). Nadie más habla.'),900);return}
+ ocupado=true;$('lanzar').disabled=true;trabajando=false;delete $('lanzar').dataset.fase;guia();
+const acts=$('act').value;hist.push('[Los participantes terminan la actividad]');
  const grupo=tipo==='grupo';
- $('piz').textContent=grupo?'Trabajo en grupo: '+acts:'Actividad para entregar: '+acts;
+ $('piz').textContent=(grupo?'Presentan los grupos: ':'Entregan la actividad: ')+acts.split(/[.:]/)[0].trim();$('lanzar').querySelector('span').textContent='Actividad';
  $('estIA').textContent=grupo?'Los participantes se arman en grupos y trabajan…':'Los participantes hacen la actividad y la entregan…';
  let r=null;
  const prompt=`Simulas a ${est.length} participantes de una clase sobre "Cómo hacer un presupuesto personal". Población: ${POB[pob].n}.
@@ -710,10 +734,11 @@ $('terminar').addEventListener('click',async()=>{clearInterval(espontT);clearTim
  entregas.forEach((x,i)=>{$('r'+i).textContent=x.respuesta});
  show('fin');turno.ev1=0;
 });
-const porQueNo=r=>{if(r.id==='grupo'){if(!sab||sab.n===0)return 'En esta clase no se alcanzó a presentar nadie que interrumpiera, así que este criterio no se pudo observar.';const n=(est.find(e=>e.id===sab.id)||{}).n;return n+' interrumpió '+(sab.n===1?'una vez':sab.n+' veces')+' y no dejaba avanzar, pero no se le llamó la atención.'}
- if(r.id==='retro'&&tipo!=='grupo')return 'Falta escribir la nota y la retroalimentación de cada entrega, aquí abajo.';return 'No se observó en la clase: '+r.d.charAt(0).toLowerCase()+r.d.slice(1)};
-const finUpd=()=>{$('finPts').textContent=p100()+' de 100';$('finAp').textContent=(p100()>=70?'Alcanza el mínimo para aprobar (70 de 100).':'Todavía no alcanza el mínimo para aprobar (70 de 100).')+' Logró '+hechos.size+' de '+RUB.length+' criterios.';$('finItems').className='fin-crit';$('finItems').innerHTML=RUB.map(r=>{const si=hechos.has(r.id);return `<li class="${si?'si':'no'}"><b class="fp">${si?r.p:0} de ${r.p}</b><div><b>${r.id==='retro'&&tipo!=='grupo'?'Retroalimenta cada entrega':r.t}</b><span>${si?'Lo logró'+(motivos[r.id]?': '+motivos[r.id]:'.'):porQueNo(r)}</span></div></li>`}).join('')};
-$('calif').addEventListener('input',()=>{if(!entregas.length)return;const ok=entregas.every((x,i)=>$('f'+i).value.trim().length>15&&$('n'+i).value!=='');if(ok){hechos.add('retro');motivos.retro='calificó y retroalimentó cada entrega'}else hechos.delete('retro');finUpd()});
+const porQueNo=r=>{if(r.id==='grupo'){if(!sab||sab.n===0)return 'En esta clase no se alcanzó a presentar nadie que interrumpiera, así que este paso no se pudo observar.';const n=(est.find(e=>e.id===sab.id)||{}).n;return n+' interrumpió '+(sab.n===1?'una vez':sab.n+' veces')+' y no dejaba avanzar, pero no se le llamó la atención.'}
+ if(r.id==='retro'&&tipo!=='grupo')return 'Falta escribir la nota y la retroalimentación de cada entrega, aquí abajo.';if(r.id==='acompana')return 'Mientras los participantes trabajaban no se les acompañó con preguntas.';return 'No se observó en la clase. Lo esperado: '+r.d.charAt(0).toLowerCase()+r.d.slice(1)};
+const porQueSi=r=>{const m=(motivos[r.id]||'');const tarde=m.endsWith('|tarde'),t=m.replace('|tarde','');return (tarde?'Lo hizo, pero fuera de su momento, por eso vale la mitad':'Lo logró')+(t?': '+t:'')+'.'};
+const finUpd=()=>{$('finPts').textContent=p100()+' de 100';$('finAp').textContent=(p100()>=70?'Alcanza el mínimo para aprobar (70 de 100).':'Todavía no alcanza el mínimo para aprobar (70 de 100).')+' Logró '+hechos.size+' de '+RUB.length+' pasos.';$('finItems').className='fin-crit';$('finItems').innerHTML=MOM.map(m=>{const rs=RUB.filter(r=>r.m===m.k);const tp=rs.reduce((a,r)=>a+r.p,0),lg=rs.reduce((a,r)=>a+ptsR(r),0);return `<li class="fin-mom"><b>${m.n}</b><span>${lg} de ${tp}</span></li>`+rs.map(r=>{const si=hechos.has(r.id);return `<li class="${si?(ptsR(r)<r.p?'si medio':'si'):'no'}"><b class="fp">${ptsR(r)} de ${r.p}</b><div><b>${r.id==='retro'&&tipo!=='grupo'?'Retroalimenta cada entrega':r.t}</b><span>${si?porQueSi(r):porQueNo(r)}</span><small class="fmod">Módulo ${r.mod}</small></div></li>`}).join('')}).join('')};
+$('calif').addEventListener('input',()=>{if(!entregas.length)return;const ok=entregas.every((x,i)=>$('f'+i).value.trim().length>15&&$('n'+i).value!=='');if(ok){hechos.add('retro');ptsDe.retro=RUB.find(r=>r.id==='retro').p;motivos.retro='calificó y retroalimentó cada entrega'}else hechos.delete('retro');finUpd()});
 $('copiar').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(hist.join('\n'));e.target.textContent='Copiada'}catch(x){e.target.textContent='No se pudo copiar'}});
 $('otra').addEventListener('click',()=>{$('enviar').disabled=false;$('envEst').textContent='';show('ini')});
 // envío de evidencia
@@ -737,7 +762,7 @@ $('enviar').addEventListener('click',async()=>{
  }catch(e){est.textContent='No se pudo enviar: '+(e&&e.message?e.message:'error desconocido')+'. Intente de nuevo.';b.disabled=false}
 });
 
-$('rubPrev').innerHTML=RUB.map(r=>`<li><b class="rp-p">${r.p}</b><div><b>${r.t}</b><span>${r.d}</span></div></li>`).join('');
+$('rubPrev').innerHTML=MOM.map(m=>{const rs=RUB.filter(r=>r.m===m.k);return `<li class="rp-mom"><h3>${m.n}<span>${rs.reduce((a,r)=>a+r.p,0)} puntos</span></h3><ol>`+rs.map(r=>`<li><b class="rp-p">${r.p}</b><div><b>${r.t}</b><span>${r.d}</span><small>Módulo ${r.mod}</small></div></li>`).join('')+'</ol></li>'}).join('');
 // ===== Oportunidades (3 por persona). El conteo real lo lleva la plataforma; esta página solo lo muestra =====
 const OPORT={total:3,usadas:Math.max(0,Math.min(3,parseInt((location.search.match(/[?&]usadas=(\d)/)||[])[1]||window.TVET_OPORT_USADAS||0,10)||0))};
 (function pintaOport(){const q=OPORT.total-OPORT.usadas;$('opCuadros').innerHTML=[1,2,3].map(n=>`<i class="${n<=OPORT.usadas?'usada':''}">${n}</i>`).join('');
