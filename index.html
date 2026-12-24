@@ -3,20 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Simulador de clase · prototipo</title>
+<title>Aula simulada · Diplomado en Implementación de Procesos Formativos</title>
 <meta name="claude:search" content="Prototipo de un simulador de clase para formadores: la persona elige una población, entra como profesor a un salón con cuatro participantes simulados y da una clase corta hablando o escribiendo. Los estudiantes reaccionan, se distraen y preguntan, y una rúbrica preliminar suma puntos por cada acción pedagógica.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Slab:wght@600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0d1424);--card:light-dark(#fff,#16203a);--ink:light-dark(#0f172a,#e8edf7);--mut:light-dark(#55607a,#a3aec5);--blue:#1D4ED8;--blue2:light-dark(#dbe4ff,#22336b);--ok:light-dark(#0f7a3d,#4ade80);--warn:light-dark(#b45309,#fbbf24);--line:light-dark(#d9deea,#2a3656);--board:light-dark(#1f3b2c,#143024)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Roboto,system-ui,sans-serif;overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Literata,Georgia,serif,sans-serif;overflow:hidden}
 button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;padding:0 16px}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .pri{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:500}
-h1,h2{font-family:"Roboto Slab",serif;font-weight:600;line-height:1.1;margin:0}
+h1,h2{font-family:Jost,sans-serif;font-weight:600;line-height:1.1;margin:0}
 .scr{position:fixed;inset:0;display:none;flex-direction:column}
 .scr.on{display:flex}
 /* inicio */
@@ -24,11 +22,11 @@ h1,h2{font-family:"Roboto Slab",serif;font-weight:600;line-height:1.1;margin:0}
 #ini .wrap{max-width:860px;margin:auto;display:grid;gap:18px}
 #ini h1{font-size:clamp(30px,5vw,44px)}
 #ini p{margin:0;color:var(--mut);max-width:65ch}
-textarea{font:16px/1.4 Roboto,system-ui;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+textarea{font:16px/1.4 Literata,Georgia,serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
 .tipos{display:flex;gap:8px;flex-wrap:wrap}.tipos button[aria-checked=true]{border:2px solid var(--blue);background:var(--blue2)}
 .entrega{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:8px}
 .entrega .resp{background:var(--bg);border-radius:10px;padding:10px;white-space:pre-wrap;font-size:15px}
-.entrega input,.entrega textarea{font:16px Roboto,system-ui;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.entrega input,.entrega textarea{font:16px Literata,Georgia,serif;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .pob .quien{display:block;margin-top:6px;font-size:13px;opacity:.85}.pobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .pob{text-align:left;padding:16px;height:auto;display:grid;gap:6px}
 .pob[aria-pressed=true]{border:2px solid var(--blue);background:var(--blue2)}
@@ -55,7 +53,7 @@ header .r{display:flex;gap:8px;align-items:center}
 @media(max-width:560px){.ests{gap:6px}.est{padding:6px;gap:5px;border-radius:10px}.est .ini{display:none}.est .nom{font-size:13px}.est .nom small{font-size:11px}.estado{font-size:11px}.globo{font-size:12px}}
 #pts{white-space:nowrap}
 .est.yo .cam{background:#111827}.est.yo video{opacity:1;transform:scaleX(-1)}.est.yo video[hidden]{display:none}
-.est.yo .sincam{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#cbd5e1;font-size:12px;padding:8px}
+.est.yo .sincam{position:absolute;inset:0 0 22px 0;display:grid;place-items:center;text-align:center;color:#cbd5e1;font-size:12px;padding:8px}
 .est.yo .sincam b{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;font-size:20px;margin:0 auto 6px}
 .comp{background:#0b0f14;border-radius:12px;display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;overflow:hidden}
 .comp img,.comp video{width:100%;height:100%;object-fit:contain;min-height:0}.comp img[hidden],.comp video[hidden]{display:none}
@@ -79,7 +77,7 @@ header .r{display:flex;gap:8px;align-items:center}
 .cam video.on{opacity:1}
 .cam .rot{position:absolute;left:6px;bottom:6px;background:#000a;color:#fff;font-size:12px;padding:1px 8px;border-radius:6px}
 .est.habla .cam{box-shadow:0 0 0 3px var(--blue),0 0 18px var(--blue2)}
-.est.vid.habla{position:relative;z-index:2;transform:scale(1.06);box-shadow:0 0 0 2px var(--blue2),0 10px 30px #1d4ed833}.est{transition:border-color .3s,transform .35s ease,box-shadow .35s ease}
+.est.vid.habla{position:relative;z-index:2;transform:scale(1.06);box-shadow:0 0 0 2px var(--blue2),0 10px 30px #1B496533}.est{transition:border-color .3s,transform .35s ease,box-shadow .35s ease}
 .est{align-content:start}.estado{align-self:start}
 .est .cab{display:flex;gap:10px;align-items:center}
 .ini{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;flex:none}
@@ -99,29 +97,29 @@ header .r{display:flex;gap:8px;align-items:center}
 .prof{border-top:1px solid var(--line);background:var(--card);padding:10px 12px;display:grid;gap:8px}
 #vivo{font-size:14px;color:var(--mut);min-height:1.4em}
 .fila{display:flex;gap:8px}
-#txt{flex:1;font:16px Roboto,system-ui;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+#txt{flex:1;font:16px Literata,Georgia,serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
 
-#mic[aria-pressed=true]{background:#dc2626;border-color:#dc2626;color:#fff}
+#mic[aria-pressed=true]{background:#C8553D;border-color:#C8553D;color:#fff}
 #mic[hidden]{display:none}
 .piso{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 .piso .nota{flex:1 1 220px}
 /* cierre */
 #fin{overflow:auto;padding:24px 16px}
 #fin .wrap{max-width:860px;margin:auto;display:grid;gap:16px}
-.big{font-size:clamp(40px,8vw,64px);font-family:"Roboto Slab",serif;color:var(--blue);line-height:1}
+.big{font-size:clamp(40px,8vw,64px);font-family:Jost,sans-serif;color:var(--blue);line-height:1}
 #trans{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;white-space:pre-wrap;max-height:40vh;overflow:auto}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 .barra{display:flex;gap:6px;justify-content:center;flex-wrap:nowrap;overflow-x:auto}
 .bb{display:grid;justify-items:center;gap:2px;min-width:64px;padding:6px 8px;min-height:56px;font-size:12px;border-radius:12px}
 .bb[aria-pressed=true]{background:var(--blue2);border-color:var(--blue)}
-#mic[aria-pressed=true]{background:#dc2626;border-color:#dc2626;color:#fff}
-#camBtn[aria-pressed=false]{background:#7f1d1d;border-color:#7f1d1d;color:#fff}
-.bb.salir{background:#b91c1c;border-color:#b91c1c;color:#fff}
+#mic[aria-pressed=true]{background:#C8553D;border-color:#C8553D;color:#fff}
+#camBtn[aria-pressed=false]{background:#8e3423;border-color:#8e3423;color:#fff}
+.bb.salir{background:#C8553D;border-color:#C8553D;color:#fff}
 .bb:disabled{opacity:.45}
 .menu{position:fixed;bottom:120px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:6px;z-index:9;box-shadow:0 10px 40px #0007;min-width:240px}
 .menu[hidden]{display:none}
-.menu button{text-align:left}.menu button[aria-pressed=true]{background:#7f1d1d;color:#fff;border-color:#7f1d1d}
+.menu button{text-align:left}.menu button[aria-pressed=true]{background:#8e3423;color:#fff;border-color:#8e3423}
 .tabs{display:flex;gap:6px;margin-bottom:8px}.tabs button{flex:1;min-height:36px}.tabs button[aria-selected=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
 #rub{display:grid;grid-template-rows:auto minmax(0,1fr)}
 .panel{min-height:0;overflow:auto}.panel[hidden]{display:none}
@@ -129,9 +127,9 @@ header .r{display:flex;gap:8px;align-items:center}
 #chatLog{overflow:auto;display:flex;flex-direction:column;gap:6px;font-size:14px}
 #chatLog .m{background:var(--bg);border-radius:10px;padding:6px 10px}#chatLog .m b{font-weight:500;display:block;font-size:12px;color:var(--mut)}
 #chatLog .m.yo{background:var(--blue2);align-self:flex-end}
-#txt{flex:1;font:16px Roboto,system-ui;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+#txt{flex:1;font:16px Literata,Georgia,serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
 .est .ico{position:absolute;right:6px;top:6px;background:#000a;color:#fff;border-radius:6px;font-size:11px;padding:1px 6px}
-.est.mute .cam::after{content:"Silenciado";position:absolute;right:6px;top:6px;background:#b91c1c;color:#fff;border-radius:6px;font-size:11px;padding:1px 6px}
+.est.mute .cam::after{content:"Silenciado";position:absolute;right:6px;top:6px;background:#C8553D;color:#fff;border-radius:6px;font-size:11px;padding:1px 6px}
 .est.ruido .cam{box-shadow:0 0 0 3px #f59e0b}
 .est.ruido .cam::before{content:"Ruido de fondo";position:absolute;left:6px;top:6px;background:#f59e0b;color:#111;border-radius:6px;font-size:11px;padding:1px 6px;z-index:2}
 .est.camoff .cam video{opacity:0!important}
@@ -141,11 +139,11 @@ header .r{display:flex;gap:8px;align-items:center}
 @media(max-width:480px){.bb span{display:none}.bb{min-width:0;flex:1 1 0;min-height:46px;padding:0}.barra{gap:4px}}
 @media(max-width:820px){#rub:not(.ver){display:none}}
 @media(max-width:820px){#rub.ver{display:grid}.bb{min-width:52px;padding:4px 4px;font-size:11px}.menu{bottom:110px}}
-#grabBtn[aria-pressed=true]{background:#dc2626;border-color:#dc2626;color:#fff}#recInd{color:#dc2626;font-size:13px;font-weight:500;white-space:nowrap}#recInd[hidden]{display:none}.descargas{display:flex;gap:8px;flex-wrap:wrap}.descargas a{display:inline-grid;place-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--blue);color:#fff;text-decoration:none;font-weight:500}
+#grabBtn[aria-pressed=true]{background:#C8553D;border-color:#C8553D;color:#fff}#recInd{color:#C8553D;font-size:13px;font-weight:500;white-space:nowrap}#recInd[hidden]{display:none}.descargas{display:flex;gap:8px;flex-wrap:wrap}.descargas a{display:inline-grid;place-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--blue);color:#fff;text-decoration:none;font-weight:500}
 @media(max-width:480px){.barra .bb{min-width:0!important;flex:1 1 0;padding:0!important}.barra{gap:3px;justify-content:space-between}}
 .guia{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--mut);max-width:70ch}.guia b{color:var(--ink);font-weight:500}
 .estado.gesto{background:#fef3c7;color:#92400e;border-color:#f59e0b}
-button.sec{background:#fff;color:#1d4ed8;border:2px solid #1d4ed8;border-radius:10px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer}
+button.sec{background:#fff;color:#1B4965;border:2px solid #1B4965;border-radius:10px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer}
 #rev{position:fixed;inset:0;background:rgba(15,23,42,.88);z-index:80;display:flex;align-items:center;justify-content:center;padding:12px}
 #rev[hidden]{display:none}
 #rev .caja{background:#fff;border-radius:16px;max-width:980px;width:100%;max-height:100%;overflow:auto;padding:16px;display:grid;gap:12px}
@@ -154,8 +152,8 @@ button.sec{background:#fff;color:#1d4ed8;border:2px solid #1d4ed8;border-radius:
 #rev video{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px}
 #rev .bots{display:flex;flex-wrap:wrap;gap:8px}
 #rev .bots button{border:1px solid #cbd5e1;background:#f8fafc;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
-#rev .bots button[aria-pressed=true]{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
-#rev .bots .seq{width:100%;background:#1d4ed8;color:#fff;border-color:#1d4ed8;font-weight:600}
+#rev .bots button[aria-pressed=true]{background:#1B4965;color:#fff;border-color:#1B4965}
+#rev .bots .seq{width:100%;background:#1B4965;color:#fff;border-color:#1B4965;font-weight:600}
 #rev .bots .seq[aria-pressed=true]{background:#1e3a8a}
 #rev .bots b{width:100%;font-size:13px;color:#64748b;font-weight:600;margin-top:4px}
 #rev .cerrar{justify-self:end}
@@ -163,18 +161,79 @@ button.sec{background:#fff;color:#1d4ed8;border:2px solid #1d4ed8;border-radius:
 @media(min-width:900px){#rev .caja{grid-template-columns:1.7fr 1fr;align-items:start}#rev h2,#rev p{grid-column:1/-1}#rev video{max-height:62vh}#rev .cerrar{grid-column:1/-1}}
 @media(max-width:560px){#rev .caja{padding:12px;gap:8px}#rev h2{font-size:17px}#rev p{font-size:13px}#rev .bots{gap:6px}#rev .bots button{padding:6px 10px;font-size:13px}}
 </style>
+<style id="atlas-sim">
+/* Piel del diplomado: Atlas Isotype (pictogramas de Viena) */
+@font-face{font-family:Jost;src:url(atlas/jost.woff2) format("woff2");font-weight:300 800;font-display:block}
+@font-face{font-family:Literata;src:url(atlas/literata.woff2) format("woff2");font-weight:300 800;font-display:block}
+@font-face{font-family:Literata;src:url(atlas/literata-italica.woff2) format("woff2");font-style:italic;font-display:block}
+:root,:root[data-theme]{color-scheme:light;--bg:#F2EDE4;--card:#FBF8F2;--ink:#222222;--mut:#5c574f;--blue:#1B4965;--blue2:#dfe7ea;--ok:#2f6b4f;--warn:#9a5a12;--line:#CFC6B6;--board:#1B4965;--terra:#C8553D;--ocre:#D4A24C;--salvia:#8AA29E}
+body{font:16px/1.55 Literata,Georgia,serif;background:var(--bg)}
+h1,h2,header .t,.pob b,.est .nom,button,#pts,.estado,.nota,label,small,.tabs,.compBar{font-family:Jost,system-ui,sans-serif}
+h1,h2{font-weight:600;letter-spacing:-.01em}
+button{border:2px solid var(--ink);border-radius:4px;background:var(--card);box-shadow:3px 3px 0 var(--ocre);font-weight:500;transition:transform .12s,box-shadow .12s}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ocre)}
+.pri{background:var(--terra);border-color:var(--ink);color:#fff}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ocre)}
+textarea,#txt,.entrega input,.entrega textarea{font-family:Literata,Georgia,serif;border:2px solid var(--line);border-radius:4px;background:#fff}
+.tema,.entrega,.est,#rub,header,.prof{border-radius:4px;border-color:var(--line)}
+.tema{background:var(--card);border-left:0;box-shadow:none}
+.tema b{font-family:Jost;font-size:22px;color:var(--blue)}
+header{background:var(--card);border-bottom:2px solid var(--ink)}
+#pts{background:var(--blue);border-radius:4px}
+.pizarra{background:var(--blue);color:#F2EDE4;border:3px solid var(--ink);border-radius:4px;box-shadow:4px 4px 0 var(--ocre)}
+.pizarra div{font-family:Jost;font-size:17px;font-weight:500}
+.est{background:var(--card);border:2px solid var(--line)}
+.est.habla{border-color:var(--terra);box-shadow:0 0 0 2px #f0c9bf}
+.est.habla .cam{box-shadow:0 0 0 3px var(--terra)}
+.est.vid.habla{box-shadow:4px 4px 0 var(--ocre)}
+.cam{border-radius:3px;background:#2b2a28}
+.estado{border-radius:3px}
+.e-atento{background:#dbe5e3;color:#2f5a55}
+.e-distraido,.e-celular{background:#f3e2bf;color:#7a4f10}
+.e-confundido{background:#f2d8d1;color:#8e3423}
+.globo{background:#fff;border:1px solid var(--line);border-radius:4px;font-family:Literata}
+#rub li.si{color:var(--ok)}
+.tipos button[aria-checked=true],.pob[aria-pressed=true]{border-color:var(--ink);background:var(--ocre)}
+#mic[aria-pressed=true]{background:var(--terra);border-color:var(--ink)}
+.est.yo .sincam b{background:var(--terra)}
+#compBtn[aria-pressed=true]{background:var(--blue)}
+/* portada del aula */
+.aula-portada{display:grid;grid-template-columns:61.8fr 38.2fr;gap:21px;align-items:center;margin-bottom:8px}
+.aula-portada img{width:100%;height:auto;display:block}
+.aula-portada .rot{font-family:Jost;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);font-weight:600;margin:0 0 8px}
+.aula-portada h1{margin:0 0 13px}
+.aula-portada .frase{font-family:Literata;font-style:italic;font-size:19px;line-height:1.45;color:var(--ink);margin:0}
+@media(max-width:700px){.aula-portada{grid-template-columns:1fr}.aula-portada img{order:-1;max-width:420px;margin:0 auto}}
+.marca-agua{position:fixed;left:50%;top:50%;width:min(60vw,520px);transform:translate(-50%,-50%);opacity:.035;pointer-events:none;z-index:-1}
+.tabs button{white-space:nowrap;padding:0 8px;font-size:14px}
+.plan-cu{display:grid;gap:10px}
+.plan-items{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:p}
+.plan-items li{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+.plan-items li::before{counter-increment:p;content:counter(p);font-family:Jost;font-weight:700;color:var(--ocre);font-size:22px;grid-row:span 2}
+.plan-items b{font-family:Jost;font-weight:600;font-size:14px;letter-spacing:.04em;color:var(--blue)}
+.plan-items span{white-space:pre-wrap}
+#pPlan .plan-items{font-size:14px}
+.plan-cargar{display:inline-grid;place-items:center;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:4px;background:var(--card);box-shadow:3px 3px 0 var(--ocre);font-family:Jost;font-weight:500;cursor:pointer}
+</style>
 </head>
 <body>
+<img class="marca-agua" src="atlas/tvetlabs-letras.svg" alt="" aria-hidden="true">
 
 <section id="ini" class="scr on" aria-label="Preparación">
 <div class="wrap">
-<h1>Simulador de clase</h1>
+<div class="aula-portada"><div><p class="rot">Diplomado en Implementación de Procesos Formativos · Práctica final</p><h1>Aula simulada</h1><p class="frase">Es el único diplomado en Colombia con un aula simulada, donde usted da su propia clase y pone a prueba lo que aprendió.</p></div><img src="atlas/m16-l5-virtual.svg" alt="Un formador frente a su computador da clase a un grupo que aparece en cuadros, como en una videollamada"></div>
 <p>Aquí va a dar una clase corta, de verdad, ante un grupo de personas simuladas. Nadie lo está juzgando mientras practica: es un lugar seguro para ensayar todo lo que ha aprendido en el diplomado, equivocarse, volver a intentarlo y ver cómo reacciona un grupo real cuando usted saluda, explica, pregunta o pone una actividad.</p>
 <p>Los participantes no son actores que esperan su turno. Se distraen con el celular, se confunden, levantan la mano, se ríen, le contestan el saludo y a veces lo interrumpen, igual que en una clase virtual cualquiera. Su tarea es lograr que aprendan, y para eso tendrá que leer al grupo y ajustar lo que hace.</p>
-<div class="tema"><small>Tema de la clase (el mismo para todas las personas del diplomado)</small><b>Cómo hacer un presupuesto personal</b><small>Duración sugerida en este prototipo: unos 5 minutos. En la práctica final la clase dura entre 15 y 30 minutos.</small></div>
+<div class="tema"><small>Tema de la clase (el mismo para todas las personas del diplomado)</small><b>Cómo hacer un presupuesto personal</b><small>La clase dura entre 15 y 30 minutos: lo necesario para mostrar todo lo que aprendió en el diplomado.</small></div>
 <h2 style="font-size:22px">1. Conozca a su grupo</h2>
 <p>Todas las personas del diplomado practican con el mismo grupo: diez participantes de distintas edades y oficios, como los que encontrará en casi cualquier formación de adultos. Hay una joven de colegio, un mensajero que se conecta entre pedidos, una cajera que anota todo, un campesino que desconfía de lo nuevo y una señora que pide que le repitan. Cada uno tiene su manera de reírse, de distraerse y de participar, y reacciona a lo que usted hace. Lo que funciona con unos puede no funcionar con otros, y ahí está el reto.</p>
 <div class="pobs" id="pobs"></div>
+<section class="plan-cu" id="planCu" aria-labelledby="planCuT">
+<h2 id="planCuT" style="font-size:22px">Su planeación, traída del Cuaderno del formador</h2>
+<p id="planCuTxt">En el módulo 6 usted escribió la planeación de su sesión en el Cuaderno del formador. Si la abre en este mismo navegador, aparece aquí sola: su resultado, su inicio, su desarrollo, su actividad y su cierre. Si escribió el Cuaderno en otro dispositivo, cargue la copia que guardó desde el botón «Guardar una copia» del Cuaderno.</p>
+<ol class="plan-items" id="planItems" hidden></ol>
+<p><label class="sec plan-cargar"><input type="file" id="planArchivo" accept="application/json,.json" hidden>Cargar la copia de mi Cuaderno</label> <span class="nota" id="planAviso"></span></p>
+</section>
 <h2 style="font-size:22px">2. Revise la actividad con la que cerrará la clase</h2>
 <p>Toda buena clase termina con algo que los participantes hacen por su cuenta, porque es ahí donde usted descubre si de verdad aprendieron. Ya dejamos escrita una actividad de ejemplo para que pueda empezar de inmediato. Si quiere usar la suya, borre el texto y escríbala tal como se la diría al grupo: qué tienen que hacer, con quién, en cuánto tiempo y qué deben entregar o contar al final. Mientras más clara sea su instrucción, mejor la harán los participantes; si es confusa, también lo notará en lo que entreguen.</p>
 <div class="tipos" id="tipos" role="radiogroup" aria-label="Tipo de actividad"></div>
@@ -203,7 +262,7 @@ button.sec{background:#fff;color:#1d4ed8;border:2px solid #1d4ed8;border-radius:
 <div class="bots" id="revB"></div>
 <button class="pri cerrar" id="revX" type="button">Cerrar</button>
 </div></div>
-<p class="nota">Prototipo de prueba: los personajes son ficticios. Los diez encienden la cámara y se mueven según lo que les pasa durante la clase.</p>
+<p class="nota">Los personajes son ficticios. Los diez encienden la cámara y se mueven según lo que les pasa durante la clase.</p>
 </div>
 </section>
 
@@ -216,9 +275,9 @@ button.sec{background:#fff;color:#1d4ed8;border:2px solid #1d4ed8;border-radius:
 <input type="file" id="compFile" accept="image/*" multiple hidden>
 <div class="ests" id="ests"></div>
 </div>
-<aside id="rub"><div class="tabs" role="tablist"><button role="tab" id="tabChat" aria-selected="true">Chat</button><button role="tab" id="tabRub" aria-selected="false">Rúbrica</button></div>
+<aside id="rub"><div class="tabs" role="tablist"><button role="tab" id="tabChat" aria-selected="true">Chat</button><button role="tab" id="tabRub" aria-selected="false">Rúbrica</button><button role="tab" id="tabPlan" aria-selected="false" hidden>Mi plan</button></div>
 <div id="pChat" class="panel"><div id="chatLog" aria-live="polite"></div><form class="fila" id="frm"><input id="txt" autocomplete="off" placeholder="Escriba en el chat…" aria-label="Mensaje en el chat"><button class="pri" id="env">Enviar</button></form></div>
-<div id="pRub" class="panel" hidden><h2>Rúbrica preliminar</h2><ol id="items"></ol><div class="log" id="log"></div></div></aside>
+<div id="pPlan" class="panel" hidden><h2>Mi plan de clase</h2><ol class="plan-items" id="planSal"></ol></div><div id="pRub" class="panel" hidden><h2>Rúbrica preliminar</h2><ol id="items"></ol><div class="log" id="log"></div></div></aside>
 </div>
 <div class="prof">
 <div id="vivo" aria-live="polite">Usted es el formador. Salude al grupo para empezar.</div>
@@ -252,7 +311,7 @@ button.sec{background:#fff;color:#1d4ed8;border:2px solid #1d4ed8;border-radius:
 <div id="calif" style="display:grid;gap:12px"></div>
 <div class="tema" id="envio"><h2 style="font-size:20px">Enviar la evidencia</h2>
 <p class="nota" style="margin:0">Adjunte el video de su clase. En el celular, el botón abre la cámara para grabarla; también puede elegir un video que ya tenga (máximo 32 MB en este prototipo). Se envía junto con la transcripción y la rúbrica preliminar para que el equipo de TvetLABS la califique.</p>
-<label for="nom" class="nota">Su nombre</label><input id="nom" autocomplete="name" style="font:16px Roboto,system-ui;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px">
+<label for="nom" class="nota">Su nombre</label><input id="nom" autocomplete="name" style="font:16px Literata,Georgia,serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px">
 <label for="vid" class="nota">Video de la clase</label><input type="file" id="vid" accept="video/*" capture="user">
 <div><button class="pri" id="enviar">Enviar evidencia</button></div>
 <p class="nota" id="envEst" aria-live="polite" style="margin:0"></p></div>
@@ -262,17 +321,17 @@ button.sec{background:#fff;color:#1d4ed8;border:2px solid #1d4ed8;border-radius:
 <script>
 {
 const POB={
- mixta:{n:'Población mixta',d:'Diez participantes de 16 a 72 años, con edades, oficios y maneras de aprender distintas; todos con la cámara encendida.',e:[
-  {id:'valentina',cam:'valentina/valentina',n:'Valentina',x:'16 años',p:'Participa mucho, a veces interrumpe y quiere responder todo.',s:'atento',c:'#be185d',v:'airy',beh:["chat", "menton", "nariz", "notas", "oido", "pena", "propio", "risa", "ruido", "taza", "ventana", "volteacel"],pr:"se acomoda la cola de caballo"},
-  {id:'mateo',cam:'mateo/mateo',n:'Mateo',x:'17 años',p:'Pegado al celular, responde con monosílabos. Se engancha si le hablan directo o le ponen un reto.',s:'celular',c:'#0369a1',v:'rounded',beh:["reir", "asentir", "notas", "rascar", "estornudar", "mirar", "levantarse", "llamada", "taza", "bostezar", "propio", "senala"],pr:"se pasa la mano por el pelo"},
-  {id:'daniela',cam:'daniela/daniela',n:'Daniela',x:'19 años, auxiliar de bodega',p:'Revisa el celular cuando se aburre. Es rápida y entiende con ejemplos.',s:'celular',c:'#0f766e',v:'airy',beh:["alejacel", "celesc", "chasquea", "cuello", "despide", "labiosdedo", "propio", "suspira"],pr:"se muerde la uña pensando"},
-  {id:'jhon',cam:'jhon/jhon',n:'Jhon',x:'29 años, mensajero',p:'Gana por días y no sabe cuánto le entra al mes. Se conecta desde la bodega y mira el celular por los pedidos.',s:'celular',c:'#1d4ed8',v:'glassy',pr:"tamborilea en la mesa"},
-  {id:'marcela',cam:'marcela/marcela',n:'Marcela',x:'38 años, cajera',p:'Maneja plata todo el día, pero en su casa nunca le alcanza. Pregunta por casos concretos.',s:'atento',c:'#9f1239',v:'airy',pr:"golpea el lápiz contra el cuaderno"},
-  {id:'luis',cam:'luis/luis',n:'Luis',x:'45 años, operario',p:'Viene cansado del turno de noche y quiere que la capacitación sea corta y práctica.',s:'distraido',c:'#b45309',v:'rounded',pr:"se frota la cara"},
-  {id:'wilson',cam:'wilson/wilson',n:'Wilson',x:'52 años, conductor',p:'Práctico y algo escéptico: dice que él lleva las cuentas en la cabeza. Se convence con números reales.',s:'atento',c:'#b45309',v:'rounded',pr:"se frota la nuca"},
-  {id:'gloria',cam:'gloria/gloria',n:'Gloria',x:'60 años, servicios generales',p:'Tímida, no se atreve a preguntar aunque no entienda; se anima si la invitan con amabilidad.',s:'confundido',c:'#6d28d9',v:'glassy',pr:"se frota las manos"},
-  {id:'rosa',cam:'rosa/rosa',n:'Rosa',x:'68 años, jubilada',p:'Muy dispuesta y amable, pero oye poco: si el formador habla rápido o no repite, pide que repita.',s:'atento',c:'#0e7490',v:'airy',beh:["hombros", "menton", "propio", "pulgar", "risa"],pr:"se acomoda las gafas"},
-  {id:'ernesto',cam:'ernesto/ernesto',n:'Ernesto',x:'72 años, campesino',p:'Desconfía de lo nuevo. Cuenta anécdotas de la finca y cuestiona si eso es necesario.',s:'atento',c:'#9a3412',v:'rounded',pr:"se acomoda el sombrero"}]}
+ mixta:{n:'Clase mixta',d:'Diez participantes de 16 a 72 años, con edades, oficios y maneras de aprender distintas; todos con la cámara encendida.',e:[
+  {id:'valentina',cam:'valentina/valentina',n:'Valentina',x:'16 años',p:'Participa mucho, a veces interrumpe y quiere responder todo.',s:'atento',c:'#1B4965',v:'airy',beh:["chat", "menton", "nariz", "notas", "oido", "pena", "propio", "risa", "ruido", "taza", "ventana", "volteacel"],pr:"se acomoda la cola de caballo"},
+  {id:'mateo',cam:'mateo/mateo',n:'Mateo',x:'17 años',p:'Pegado al celular, responde con monosílabos. Se engancha si le hablan directo o le ponen un reto.',s:'celular',c:'#C8553D',v:'rounded',beh:["reir", "asentir", "notas", "rascar", "estornudar", "mirar", "levantarse", "llamada", "taza", "bostezar", "propio", "senala"],pr:"se pasa la mano por el pelo"},
+  {id:'daniela',cam:'daniela/daniela',n:'Daniela',x:'19 años, auxiliar de bodega',p:'Revisa el celular cuando se aburre. Es rápida y entiende con ejemplos.',s:'celular',c:'#5E7E79',v:'airy',beh:["alejacel", "celesc", "chasquea", "cuello", "despide", "labiosdedo", "propio", "suspira"],pr:"se muerde la uña pensando"},
+  {id:'jhon',cam:'jhon/jhon',n:'Jhon',x:'29 años, mensajero',p:'Gana por días y no sabe cuánto le entra al mes. Se conecta desde la bodega y mira el celular por los pedidos.',s:'celular',c:'#8C6A2E',v:'glassy',pr:"tamborilea en la mesa"},
+  {id:'marcela',cam:'marcela/marcela',n:'Marcela',x:'38 años, cajera',p:'Maneja plata todo el día, pero en su casa nunca le alcanza. Pregunta por casos concretos.',s:'atento',c:'#222222',v:'airy',pr:"golpea el lápiz contra el cuaderno"},
+  {id:'luis',cam:'luis/luis',n:'Luis',x:'45 años, operario',p:'Viene cansado del turno de noche y quiere que la capacitación sea corta y práctica.',s:'distraido',c:'#1B4965',v:'rounded',pr:"se frota la cara"},
+  {id:'wilson',cam:'wilson/wilson',n:'Wilson',x:'52 años, conductor',p:'Práctico y algo escéptico: dice que él lleva las cuentas en la cabeza. Se convence con números reales.',s:'atento',c:'#C8553D',v:'rounded',pr:"se frota la nuca"},
+  {id:'gloria',cam:'gloria/gloria',n:'Gloria',x:'60 años, servicios generales',p:'Tímida, no se atreve a preguntar aunque no entienda; se anima si la invitan con amabilidad.',s:'confundido',c:'#5E7E79',v:'glassy',pr:"se frota las manos"},
+  {id:'rosa',cam:'rosa/rosa',n:'Rosa',x:'68 años, jubilada',p:'Muy dispuesta y amable, pero oye poco: si el formador habla rápido o no repite, pide que repita.',s:'atento',c:'#8C6A2E',v:'airy',beh:["hombros", "menton", "propio", "pulgar", "risa"],pr:"se acomoda las gafas"},
+  {id:'ernesto',cam:'ernesto/ernesto',n:'Ernesto',x:'72 años, campesino',p:'Desconfía de lo nuevo. Cuenta anécdotas de la finca y cuestiona si eso es necesario.',s:'atento',c:'#222222',v:'rounded',pr:"se acomoda el sombrero"}]}
 };
 const RUB=[
  {id:'saludo',t:'Saluda y se presenta'},
@@ -306,7 +365,7 @@ window.__D=()=>({POB,BEHT,CONSON});const CONSON=['reir','estornudar','llamada','
 window.__sim={est:()=>est,gesto:(id,k)=>{const x=est.find(e=>e.id===id);if(x)gesto(x,k)}};
 function gesto(x,k){const c=document.querySelector(`#e-${x.id} .cam`);const v=c&&c.querySelector(`video[data-k="${k}"]`);if(!v)return;const b=c.querySelector('video.on');if(b&&b.loop&&!b.paused&&b.currentTime>.4&&!c.dataset.espera){c.dataset.espera='1';let u=b.currentTime;const f=()=>{if(b.currentTime<u||!b.classList.contains('on')||b.paused){b.removeEventListener('timeupdate',f);delete c.dataset.espera;if(b.classList.contains('on'))gesto(x,k)}else u=b.currentTime};b.addEventListener('timeupdate',f);return}if(c.dataset.espera)return;verClip(x.id,k);v.muted=!(CONSON.includes(k)&&!x.mute&&!hablando);v.volume=.5;const bt=k==='propio'&&x.pr?x.pr:BEHT[k];hist.push('['+x.n+' '+bt+']');const pe=document.querySelector(`#e-${x.id} .estado`);if(pe){pe.dataset.txt=pe.textContent;pe.textContent=bt[0].toUpperCase()+bt.slice(1);pe.classList.add('gesto')}v.onended=()=>{v.muted=true;if(pe&&pe.classList.contains('gesto')){pe.textContent=ESTT[x.st]||pe.dataset.txt;pe.classList.remove('gesto')}if(v.classList.contains('on'))verClip(x.id,clipDe(x.st))}}
 function verClip(id,k){const c=document.querySelector(`#e-${id} .cam`);if(!c)return;if(!c.querySelector(`video[data-k="${k}"]`))k='atento';c.querySelectorAll('video').forEach(v=>{const on=v.dataset.k===k;if(on){if(!v.classList.contains('on')){try{v.currentTime=0}catch(e){}v.play().catch(()=>{})}}else{v.pause()}v.classList.toggle('on',on)})}
-const yoHTML=()=>`<div class="est vid yo" id="e-yo"><div class="cam"><video id="yoVid" muted playsinline autoplay hidden></video><div class="sincam" id="yoSin"><div><b>U</b>Su cámara se enciende en la versión final del simulador</div></div><span class="rot">Usted (formador)</span></div><div class="cab"><span class="nom">Usted<small>Formador</small></span></div></div>`;
+const yoHTML=()=>`<div class="est vid yo" id="e-yo"><div class="cam"><video id="yoVid" muted playsinline autoplay hidden></video><div class="sincam" id="yoSin"><div><b>U</b></div></div><span class="rot">Usted (formador)</span></div><div class="cab"><span class="nom">Usted<small>Formador</small></span></div></div>`;
 const drawEst=()=>{$('ests').innerHTML=yoHTML()+est.map(s=>`<div class="est${s.cam?' vid':''}" id="e-${s.id}">${camHTML(s)}<div class="cab"><span class="ini" style="background:${s.c}">${s.n[0]}</span><span class="nom">${s.n}<small>${s.x}</small></span></div><span class="estado e-${s.st}">${ESTT[s.st]||s.st}</span><div class="globo" id="g-${s.id}"></div></div>`).join('')};
 const drawRub=()=>{$('items').innerHTML=RUB.map(r=>`<li class="${hechos.has(r.id)?'si':''}">${r.t}</li>`).join('');$('pts').textContent=p100()+' / 100'};
 const p100=()=>Math.round(hechos.size/RUB.length*100);
@@ -316,7 +375,7 @@ const marcar=(ids,porque)=>{for(const id of ids||[]){if(RUB.some(r=>r.id===id)&&
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 $('entrar').addEventListener('click',()=>{
  est=POB[pob].e.map(s=>({...s,st:s.s}));hechos=new Set();hist=[];fase='inicio';entregas=[];$('lanzar').disabled=false;$('log').textContent='';
- $('tit').textContent='Salón · '+POB[pob].n;$('pizAct').textContent='Actividad: '+$('act').value.trim().split(/[.:]/)[0];drawEst();drawRub();show('sal');est.forEach(x=>verClip(x.id,clipDe(x.st)));
+ $('tit').textContent='Aula simulada · '+POB[pob].n;$('pizAct').textContent='Actividad: '+$('act').value.trim().split(/[.:]/)[0];drawEst();drawRub();show('sal');est.forEach(x=>verClip(x.id,clipDe(x.st)));
  t0=Date.now();clearInterval(tick);tick=setInterval(()=>{$('reloj').textContent=fmt(Math.round((Date.now()-t0)/1000))},1000);
  camara();iniciarVida();iniciarGestos();chat('Sistema','Le damos la bienvenida al salón. Sus participantes ya están conectados y lo esperan. Toque el micrófono para hablarles o escríbales aquí. Un buen comienzo es saludar y contarles qué van a aprender hoy.');
 });
@@ -344,7 +403,7 @@ $('mutBtn').addEventListener('click',()=>{const h=$('mutMenu').hidden;cerrarMenu
 $('mutMenu').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;const x=est.find(y=>y.id===b.dataset.id);x.mute=!x.mute;$('e-'+x.id).classList.toggle('mute',x.mute);if(x.mute&&x.ruido)quitarRuido(x);hist.push('[El formador '+(x.mute?'silencia':'activa el micrófono de')+' '+x.n+']');logR((x.mute?'Silenció a ':'Activó el micrófono de ')+x.n);drawMut()});
 // chat
 function chat(quien,txt,yo){const d=document.createElement('div');d.className='m'+(yo?' yo':'');const b=document.createElement('b');b.textContent=quien;d.append(b,document.createTextNode(txt));$('chatLog').append(d);$('chatLog').scrollTop=1e6}
-const verPanel=p=>{const c=p==='chat';$('pChat').hidden=!c;$('pRub').hidden=c;$('tabChat').setAttribute('aria-selected',c);$('tabRub').setAttribute('aria-selected',!c)};
+const verPanel=p=>{$('pChat').hidden=p!=='chat';$('pRub').hidden=p!=='rub';$('pPlan').hidden=p!=='plan';$('tabChat').setAttribute('aria-selected',p==='chat');$('tabRub').setAttribute('aria-selected',p==='rub');$('tabPlan').setAttribute('aria-selected',p==='plan')};$('tabPlan').addEventListener('click',()=>verPanel('plan'));
 $('tabChat').addEventListener('click',()=>verPanel('chat'));$('tabRub').addEventListener('click',()=>verPanel('rub'));
 $('chatBtn').addEventListener('click',()=>{verPanel('chat');if(matchMedia('(max-width:820px)').matches)$('rub').classList.toggle('ver');else $('txt').focus()});
 document.addEventListener('click',e=>{if(!e.target.closest('.menu,#mutBtn,#compBtn'))cerrarMenus()});
@@ -582,5 +641,33 @@ document.getElementById('revX').addEventListener('click',()=>{v.pause();R.hidden
 })();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script id="cuaderno-plan">
+/* Lee la planeación del módulo 6 del Cuaderno del formador (memoria del curso, clave edfo003) */
+(function(){
+  const $=id=>document.getElementById(id), esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const ORDEN=['Resultado de la sesión','Mi inicio','Minutos del inicio','Mi desarrollo','La actividad','Cómo verifico','Mi cierre','Mi plan B'];
+  function pinta(cu){
+    const cap=cu&&cu.caps&&cu.caps[6]; if(!cap||!cap.items) return false;
+    const its=cap.items.filter(i=>i&&i.v&&(Array.isArray(i.v)?i.v.length:String(i.v).trim())).sort((a,b)=>ORDEN.indexOf(a.r)-ORDEN.indexOf(b.r));
+    if(!its.length) return false;
+    const html=its.map(i=>'<li><b>'+esc(i.r)+'</b><span>'+esc(Array.isArray(i.v)?i.v.join(' · '):i.v)+'</span></li>').join('');
+    $('planItems').innerHTML=html;$('planItems').hidden=false;$('planSal').innerHTML=html;$('tabPlan').hidden=false;
+    $('planCuTxt').textContent=(cu.nombre?cu.nombre+', esta':'Esta')+' es la planeación que escribió en el módulo 6. Téngala a la mano durante la clase: en el salón la encuentra en la pestaña «Mi plan».';
+    const act=its.find(i=>i.r==='La actividad'); if(act&&$('act')&&!$('act').dataset.tocada){$('act').value=String(act.v);}
+    if(cu.nombre&&$('nom')&&!$('nom').value) $('nom').value=cu.nombre;
+    return true;
+  }
+  if($('act')) $('act').addEventListener('input',()=>{$('act').dataset.tocada=1});
+  try{const d=JSON.parse(localStorage.getItem('edfo003')||'{}');pinta(d.cuaderno);}catch(e){}
+  $('planArchivo').addEventListener('change',ev=>{
+    const f=ev.target.files[0]; if(!f) return; const r=new FileReader();
+    r.onload=()=>{try{const x=JSON.parse(r.result); if(!x||x.curso!=='EDFOcourse_003'||!x.cuaderno) throw 0;
+      try{const d=JSON.parse(localStorage.getItem('edfo003')||'{}');d.cuaderno=x.cuaderno;if(x.pob)d.pob=x.pob;localStorage.setItem('edfo003',JSON.stringify(d));}catch(e){}
+      $('planAviso').textContent=pinta(x.cuaderno)?'Listo: su planeación quedó cargada.':'La copia se cargó, pero todavía no tiene el capítulo 6. Escríbalo en el módulo 6 y vuelva.';
+    }catch(e){$('planAviso').textContent='Ese archivo no es una copia del Cuaderno del formador.';}};
+    r.readAsText(f);
+  });
+})();
+</script>
 </body>
 </html>
