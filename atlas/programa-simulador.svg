@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 80 1120 580" role="img">
+  <g id="piso">
+    <rect x="64" y="626" width="1072" height="6" fill="#222222" />
+  </g>
+
+  <g id="formadora">
+    <circle cx="246" cy="186" r="31" fill="#222222" />
+    <circle cx="272" cy="176" r="13" fill="#222222" />
+    <rect x="236" y="217" width="20" height="26" fill="#222222" />
+
+    <path d="M196,248 C198,234 216,232 248,232 C280,232 298,236 300,248 L308,434 L188,434 Z" fill="#1B4965" />
+    <polygon points="234,232 248,292 262,232" fill="#C8553D" />
+
+    <rect x="206" y="434" width="30" height="174" fill="#222222" />
+    <rect x="256" y="434" width="30" height="174" fill="#222222" />
+    <rect x="196" y="604" width="48" height="22" rx="4" fill="#222222" />
+    <rect x="256" y="604" width="52" height="22" rx="4" fill="#222222" />
+
+    <path d="M294,258 L354,228 L398,194" fill="none" stroke="#1B4965" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="404" cy="190" r="13" fill="#222222" />
+
+    <path d="M204,262 L182,340 L216,386" fill="none" stroke="#1B4965" stroke-width="23" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="220" cy="390" r="12" fill="#222222" />
+  </g>
+
+  <g id="cuaderno">
+    <rect x="218" y="366" width="132" height="104" rx="5" fill="#222222" />
+    <rect x="228" y="376" width="54" height="84" fill="#F2EDE4" />
+    <rect x="286" y="376" width="54" height="84" fill="#F2EDE4" />
+    <rect x="281" y="372" width="6" height="92" fill="#D4A24C" />
+    <rect x="238" y="392" width="34" height="7" rx="2" fill="#1B4965" />
+    <rect x="238" y="408" width="28" height="7" rx="2" fill="#8AA29E" />
+    <rect x="238" y="424" width="34" height="7" rx="2" fill="#222222" />
+    <rect x="296" y="392" width="34" height="7" rx="2" fill="#C8553D" />
+    <rect x="296" y="408" width="30" height="7" rx="2" fill="#222222" />
+    <rect x="296" y="424" width="26" height="7" rx="2" fill="#1B4965" />
+  </g>
+
+  <g id="pantalla">
+    <rect x="466" y="106" width="648" height="394" rx="10" fill="#222222" />
+    <rect x="486" y="126" width="608" height="354" rx="4" fill="#F2EDE4" />
+    <rect x="760" y="500" width="60" height="98" fill="#222222" />
+    <rect x="676" y="598" width="228" height="28" rx="5" fill="#1B4965" />
+    <rect x="712" y="612" width="156" height="14" rx="3" fill="#222222" />
+  </g>
+
+  <g id="cuadro-1">
+    <rect x="506" y="148" width="104" height="146" rx="6" fill="#1B4965" />
+    <circle cx="558" cy="204" r="21" fill="#F2EDE4" />
+    <path d="M524,284 C528,242 542,232 558,232 C574,232 588,242 592,284 Z" fill="#F2EDE4" />
+  </g>
+
+  <g id="cuadro-2">
+    <rect x="622" y="148" width="104" height="146" rx="6" fill="#8AA29E" />
+    <circle cx="674" cy="204" r="21" fill="#222222" />
+    <path d="M640,284 C644,242 658,232 674,232 C690,232 704,242 708,284 Z" fill="#222222" />
+  </g>
+
+  <g id="cuadro-3">
+    <rect x="738" y="148" width="104" height="146" rx="6" fill="#D4A24C" />
+    <circle cx="790" cy="204" r="21" fill="#1B4965" />
+    <path d="M756,284 C760,242 774,232 790,232 C806,232 820,242 824,284 Z" fill="#1B4965" />
+  </g>
+
+  <g id="cuadro-4">
+    <rect x="854" y="148" width="104" height="146" rx="6" fill="#222222" />
+    <circle cx="906" cy="204" r="21" fill="#C8553D" />
+    <path d="M872,284 C876,242 890,232 906,232 C922,232 936,242 940,284 Z" fill="#C8553D" />
+  </g>
+
+  <g id="cuadro-5">
+    <rect x="970" y="148" width="104" height="146" rx="6" fill="#8AA29E" />
+    <circle cx="1022" cy="210" r="17" fill="#F2EDE4" />
+    <path d="M992,284 C996,246 1008,236 1022,236 C1036,236 1048,246 1052,284 Z" fill="#F2EDE4" />
+  </g>
+
+  <g id="cuadro-6">
+    <rect x="506" y="312" width="104" height="146" rx="6" fill="#D4A24C" />
+    <circle cx="558" cy="374" r="17" fill="#222222" />
+    <path d="M528,448 C532,410 544,400 558,400 C572,400 584,410 588,448 Z" fill="#222222" />
+  </g>
+
+  <g id="cuadro-7">
+    <rect x="622" y="312" width="104" height="146" rx="6" fill="#1B4965" />
+    <circle cx="674" cy="368" r="21" fill="#D4A24C" />
+    <path d="M640,448 C644,406 658,396 674,396 C690,396 704,406 708,448 Z" fill="#D4A24C" />
+  </g>
+
+  <g id="cuadro-8">
+    <rect x="738" y="312" width="104" height="146" rx="6" fill="#222222" />
+    <circle cx="790" cy="368" r="21" fill="#8AA29E" />
+    <path d="M756,448 C760,406 774,396 790,396 C806,396 820,406 824,448 Z" fill="#8AA29E" />
+  </g>
+
+  <g id="cuadro-9">
+    <rect x="854" y="312" width="104" height="146" rx="6" fill="#8AA29E" />
+    <circle cx="906" cy="368" r="21" fill="#1B4965" />
+    <path d="M872,448 C876,406 890,396 906,396 C922,396 936,406 940,448 Z" fill="#1B4965" />
+  </g>
+
+  <g id="cuadro-10">
+    <rect x="970" y="312" width="104" height="146" rx="6" fill="#1B4965" />
+    <circle cx="1022" cy="368" r="21" fill="#F2EDE4" />
+    <path d="M988,448 C992,406 1006,396 1022,396 C1038,396 1052,406 1056,448 Z" fill="#F2EDE4" />
+  </g>
+
+  
+</svg>
