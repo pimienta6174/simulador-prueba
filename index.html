@@ -62,7 +62,7 @@ header .r{display:flex;gap:8px;align-items:center}
 .comp[hidden],.est.yo .sincam[hidden]{display:none}.aula.compartiendo .est:not(.vid) .cab{display:flex}.aula.compartiendo .est:not(.vid) .ini{display:none}
 .aula.compartiendo{grid-template-rows:minmax(0,1fr) auto}
 .aula.compartiendo .est .estado{font-size:11px}
-@media(max-width:560px){#reloj{display:none}#sal header .r{gap:6px}#sal header .r button{padding:0 8px!important;font-size:13px}#sal header .t{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}#pts{padding:4px 8px;font-size:13px}}
+@media(max-width:560px){#reloj{font-size:12px}#sal header .t{display:none}#sal header .r{gap:6px}#sal header .r button{padding:0 8px!important;font-size:13px}#sal header .t{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}#pts{padding:4px 8px;font-size:13px}}
 .aula.compartiendo .pizarra{display:none}
 .aula.compartiendo .ests{display:flex;overflow-x:auto;overflow-y:hidden;padding:4px 2px}
 .aula.compartiendo .est{flex:0 0 140px;padding:5px;gap:4px;align-self:start}
@@ -239,6 +239,17 @@ header{background:var(--card);border-bottom:2px solid var(--ink)}
 .op-cuadros i{display:grid;place-items:center;height:44px;border:2px solid var(--ink);border-radius:3px;font:600 18px Jost,sans-serif;font-style:normal;background:var(--blue);color:#F2EDE4}
 .op-cuadros i.usada{background:var(--card);color:#22222255;border-color:#22222244}
 @media(max-width:560px){.oport{grid-template-columns:1fr;gap:13px}}
+.rubprev{padding:21px 0;border-top:3px solid var(--ink)}.rubprev h2{font-size:22px;margin:0 0 8px}
+.rp-lista{list-style:none;padding:0;margin:13px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px 21px}
+.rp-lista li{display:grid;grid-template-columns:44px 1fr;gap:13px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line)}
+.rp-lista li div{display:grid;gap:2px}.rp-lista li div b{font:600 15px Jost,sans-serif}.rp-lista li div span{font-size:14px;color:var(--mut)}
+.rp-p{display:grid;place-items:center;width:44px;height:44px;border:2px solid var(--ink);border-radius:50%;background:var(--ocre,#D4A24C);font:700 17px Jost,sans-serif;color:#222}
+.rp-tiempo{font-family:Jost,sans-serif;font-weight:500}
+#items li{display:flex;justify-content:space-between;gap:8px}#items li b{white-space:nowrap;font:600 13px Jost,sans-serif}
+#pts small{font-size:12px;opacity:.85}#reloj.poco{color:var(--terra);font-weight:600}
+.fin-crit{list-style:none;padding:0;display:grid;gap:8px}.fin-crit li{display:grid;grid-template-columns:64px 1fr;gap:13px;padding:8px 0;border-bottom:1px solid var(--line)}
+.fin-crit .fp{font:700 16px Jost,sans-serif;text-align:center;padding-top:2px}.fin-crit .no .fp{color:var(--terra)}.fin-crit .si .fp{color:var(--blue)}
+.fin-crit span{display:block;font-size:14px;color:var(--mut)}
 /* Participante que el formador sacó de la clase */
 .est.fuera{opacity:.55;filter:grayscale(1)}
 .est.fuera .cam video{opacity:0!important}
@@ -288,7 +299,11 @@ header{background:var(--card);border-bottom:2px solid var(--ink)}
 <li><b>Actividad.</b> Cuando sienta que el grupo está listo, tóquelo: los participantes harán la actividad que usted revisó en el paso 2.</li>
 <li><b>Terminar.</b> Cierra la clase y le muestra su resultado.</li>
 </ul>
-<p>Empiece como empezaría cualquier clase: salude, preséntese y cuénteles qué van a aprender hoy. Arriba a la derecha verá cómo avanza su puntaje. Cada cosa bien hecha suma: saludar, recuperar a quien se distrae, preguntar qué saben, explicar con ejemplos, verificar que entendieron, dar instrucciones claras, retroalimentar y cerrar con un resumen. Con 70 de 100 aprueba, pero lo más valioso es lo que aprende de cada intento.</p>
+<p>Empiece como empezaría cualquier clase: salude, preséntese y cuénteles qué van a aprender hoy. Cada cosa bien hecha suma puntos según la rúbrica que verá aquí abajo. También es posible que alguien del grupo no lo deje avanzar: así pasa en las clases reales, y saber manejarlo con respeto es parte de lo que se evalúa. Con 70 de 100 aprueba, pero lo más valioso es lo que aprende de cada intento.</p>
+<section class="rubprev" aria-labelledby="rubprevT"><h2 id="rubprevT">Así se evalúa su clase</h2>
+<p>Antes de entrar, lea con calma estos criterios, porque son los que va a ir cumpliendo mientras da la clase. Cada uno tiene su peso: los que más pesan son los que más muestran que usted sabe enseñar. Todos suman 100 puntos y usted aprueba con 70. Durante la clase, arriba a la derecha, verá sus puntos y cuántos criterios lleva, y al terminar le explicamos por qué ganó o no cada uno.</p>
+<ol class="rp-lista" id="rubPrev"></ol>
+<p class="rp-tiempo">Su clase dura entre 15 y 30 minutos. El reloj de arriba le muestra cuánto lleva; a los 25 minutos le avisamos y a los 30 la clase termina sola.</p></section>
 <section class="oport" aria-labelledby="oportT"><div class="op-cuadros" id="opCuadros" aria-hidden="true"></div><div><h2 id="oportT">Usted tiene 3 oportunidades para dar su clase</h2>
 <p id="opQueda">Le quedan 3 de 3.</p>
 <p>Una oportunidad se cuenta en el momento en que entra al salón y empieza su clase, así que entre cuando tenga lista su planeación y un lugar tranquilo. Si se le cae el internet o algo falla de nuestro lado, esa clase no se le descuenta. Si después de las tres quiere volver a intentarlo, puede pedir oportunidades adicionales, que tienen un costo.</p></div></section>
@@ -317,7 +332,7 @@ header{background:var(--card);border-bottom:2px solid var(--ink)}
 </div>
 <aside id="rub"><div class="tabs" role="tablist"><button role="tab" id="tabChat" aria-selected="true">Chat</button><button role="tab" id="tabRub" aria-selected="false">Rúbrica</button><button role="tab" id="tabPlan" aria-selected="false" hidden>Mi plan</button></div>
 <div id="pChat" class="panel"><div id="chatLog" aria-live="polite"></div><form class="fila" id="frm"><input id="txt" autocomplete="off" placeholder="Escriba en el chat…" aria-label="Mensaje en el chat"><button class="pri" id="env">Enviar</button></form></div>
-<div id="pPlan" class="panel" hidden><h2>Mi plan de clase</h2><ol class="plan-items" id="planSal"></ol></div><div id="pRub" class="panel" hidden><h2>Rúbrica preliminar</h2><ol id="items"></ol><div class="log" id="log"></div></div></aside>
+<div id="pPlan" class="panel" hidden><h2>Mi plan de clase</h2><ol class="plan-items" id="planSal"></ol></div><div id="pRub" class="panel" hidden><h2>Rúbrica</h2><ol id="items"></ol><div class="log" id="log"></div></div></aside>
 </div>
 <div class="prof">
 <div id="vivo" aria-live="polite">Usted es el formador. Salude al grupo para empezar.</div>
@@ -374,16 +389,18 @@ const POB={
   {id:'ernesto',cam:'ernesto/ernesto',n:'Ernesto',x:'72 años, campesino',p:'Desconfía de lo nuevo. Cuenta anécdotas de la finca y cuestiona si eso es necesario.',s:'atento',c:'#222222',v:'rounded',pr:"se acomoda el sombrero"}]}
 };
 const RUB=[
- {id:'saludo',t:'Saluda y se presenta'},
- {id:'atencion',t:'Recupera la atención de quien está distraído'},
- {id:'objetivo',t:'Dice el objetivo de la sesión'},
- {id:'previos',t:'Pregunta qué saben antes de explicar'},
- {id:'explica',t:'Explica con pasos claros y un ejemplo'},
- {id:'adapta',t:'Se adapta a una necesidad de su población'},
- {id:'verifica',t:'Verifica que entendieron'},
- {id:'actividad',t:'Da instrucciones claras de la actividad'},
- {id:'retro',t:'Retroalimenta los resultados del grupo'},
- {id:'cierre',t:'Cierra con un resumen'}];
+ {id:'saludo',p:5,t:'Saluda y se presenta',d:'Saluda al grupo y dice quién es.'},
+ {id:'objetivo',p:8,t:'Dice el objetivo de la sesión',d:'Cuenta qué van a aprender y para qué les sirve.'},
+ {id:'previos',p:8,t:'Pregunta qué saben antes de explicar',d:'Explora lo que el grupo ya sabe o vive con el tema.'},
+ {id:'explica',p:15,t:'Explica con pasos claros y un ejemplo',d:'Explica en orden y con un ejemplo de la vida real.'},
+ {id:'adapta',p:10,t:'Se adapta a una necesidad de su población',d:'Ajusta la forma de explicar a quien lo necesita: repite, va más despacio, usa otro ejemplo.'},
+ {id:'atencion',p:8,t:'Recupera la atención de quien está distraído',d:'Involucra por su nombre a quien se distrae con el celular o pierde el hilo.'},
+ {id:'grupo',p:12,t:'Maneja a quien no deja avanzar la clase',d:'Cuando alguien interrumpe o sabotea, le llama la atención con respeto y recupera el orden.'},
+ {id:'verifica',p:10,t:'Verifica que entendieron',d:'Pregunta y comprueba que el grupo comprendió antes de seguir.'},
+ {id:'actividad',p:10,t:'Da instrucciones claras de la actividad',d:'Dice qué hacer, cómo, con quién y en cuánto tiempo.'},
+ {id:'retro',p:8,t:'Retroalimenta los resultados del grupo',d:'Señala aciertos y errores concretos de lo que hizo el grupo.'},
+ {id:'cierre',p:6,t:'Cierra con un resumen',d:'Recoge lo más importante antes de terminar.'}];
+const MAXS=1800,AVISO=1500;let motivos={},sab=null;
 const TIPOS=[{k:'grupo',n:'Trabajo en grupo en clase',d:'Se hace dentro del salón y usted retroalimenta en vivo'},{k:'quiz',n:'Quiz al final',d:'Los participantes lo entregan y usted lo califica fuera del salón'},{k:'taller',n:'Taller al final',d:'Los participantes lo entregan y usted lo califica fuera del salón'}];
 let tipo=null,entregas=[];
 const ESTT={atento:'Atento',distraido:'Distraído',celular:'Con el celular',confundido:'Confundido'};
@@ -407,16 +424,16 @@ function gesto(x,k){const c=document.querySelector(`#e-${x.id} .cam`);const v=c&
 function verClip(id,k){const c=document.querySelector(`#e-${id} .cam`);if(!c)return;if(!c.querySelector(`video[data-k="${k}"]`))k='atento';c.querySelectorAll('video').forEach(v=>{const on=v.dataset.k===k;if(on){if(!v.classList.contains('on')){try{v.currentTime=0}catch(e){}v.play().catch(()=>{})}}else{v.pause()}v.classList.toggle('on',on)})}
 const yoHTML=()=>`<div class="est vid yo" id="e-yo"><div class="cam"><video id="yoVid" muted playsinline autoplay hidden></video><div class="sincam" id="yoSin"><div><b>U</b></div></div><span class="rot">Usted (formador)</span></div><div class="cab"><span class="nom">Usted<small>Formador</small></span></div></div>`;
 const drawEst=()=>{$('ests').innerHTML=yoHTML()+est.map(s=>`<div class="est${s.cam?' vid':''}" id="e-${s.id}">${camHTML(s)}<div class="cab"><span class="ini" style="background:${s.c}">${s.n[0]}</span><span class="nom">${s.n}<small>${s.x}</small></span></div><span class="estado e-${s.st}">${ESTT[s.st]||s.st}</span><div class="globo" id="g-${s.id}"></div></div>`).join('')};
-const drawRub=()=>{$('items').innerHTML=RUB.map(r=>`<li class="${hechos.has(r.id)?'si':''}">${r.t}</li>`).join('');$('pts').textContent=p100()+' / 100'};
-const p100=()=>Math.round(hechos.size/RUB.length*100);
+const drawRub=()=>{$('items').innerHTML=RUB.map(r=>`<li class="${hechos.has(r.id)?'si':''}"><span>${r.t}</span><b>${hechos.has(r.id)?r.p:0} de ${r.p}</b></li>`).join('');$('pts').innerHTML=`${p100()}<small> / 100 · ${hechos.size} de ${RUB.length}</small>`;$('pts').title=hechos.size+' de '+RUB.length+' criterios alcanzados'};
+const p100=()=>RUB.reduce((a,r)=>a+(hechos.has(r.id)?r.p:0),0);
 const logR=t=>{const d=document.createElement('div');d.textContent=t;$('log').prepend(d)};
 const setEst=(id,st)=>{const s=est.find(x=>x.id===id);if(!s||!ESTT[st])return;s.st=st;const el=document.querySelector(`#e-${id} .estado`);el.className='estado e-'+st;el.textContent=ESTT[st];verClip(id,clipDe(st))};
-const marcar=(ids,porque)=>{for(const id of ids||[]){if(RUB.some(r=>r.id===id)&&!hechos.has(id)){hechos.add(id);logR('+1 '+RUB.find(r=>r.id===id).t+(porque?': '+porque:''))}}drawRub()};
+const marcar=(ids,porque)=>{for(const id of ids||[]){const r=RUB.find(x=>x.id===id);if(r&&!hechos.has(id)){hechos.add(id);motivos[id]=porque||'';logR('+'+r.p+' · '+r.t+(porque?': '+porque:''))}}drawRub()};
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 $('entrar').addEventListener('click',()=>{
- est=POB[pob].e.map(s=>({...s,st:s.s,m:null,mute:false}));calma=0;ultFormador=Date.now();hechos=new Set();hist=[];fase='inicio';entregas=[];$('lanzar').disabled=false;$('log').textContent='';
+ est=POB[pob].e.map(s=>({...s,st:s.s,m:null,mute:false}));calma=0;motivos={};iniciarSabotaje();ultFormador=Date.now();hechos=new Set();hist=[];fase='inicio';entregas=[];$('lanzar').disabled=false;$('log').textContent='';
  $('tit').textContent='Aula simulada · '+POB[pob].n;$('pizAct').textContent='Actividad: '+$('act').value.trim().split(/[.:]/)[0];drawEst();drawRub();show('sal');est.forEach(x=>verClip(x.id,clipDe(x.st)));
- t0=Date.now();clearInterval(tick);tick=setInterval(()=>{$('reloj').textContent=fmt(Math.round((Date.now()-t0)/1000))},1000);
+ t0=Date.now();clearInterval(tick);tick=setInterval(()=>{const sg=Math.round((Date.now()-t0)/1000);$('reloj').textContent=fmt(sg)+' de 30:00';$('reloj').classList.toggle('poco',sg>=AVISO);if(sg===AVISO)chat('Sistema','Le quedan 5 minutos. Es buen momento para verificar, retroalimentar y cerrar con un resumen.');if(sg>=MAXS){clearInterval(tick);chat('Sistema','Se cumplieron los 30 minutos. La clase termina aquí.');setTimeout(()=>$('terminar').click(),1500)}},1000);
  camara();iniciarVida();iniciarGestos();iniciarEspont();esperaSalon();chat('Sistema','Le damos la bienvenida al salón. Sus participantes ya están conectados y lo esperan. Toque el micrófono para hablarles o escríbales aquí. Un buen comienzo es saludar y contarles qué van a aprender hoy.');
 });
 let yoStream=null;
@@ -553,7 +570,7 @@ function clasifica(txt){const t=norm(txt),w=t.split(/\s+/).length;
 const CUPO={saludo:4,pregunta_grupo:3,pregunta_persona:2,charla:2,explica:1,instruccion:1,orden:1,evento:2,espontaneo:1};
 function moderar(cands,tipoT,txt){
  const t=norm(txt),ahora=Date.now(),nombrados=new Set(activos().filter(s=>t.includes(norm(s.n))).map(s=>s.id));
- let cupo=CUPO[tipoT]??2;if(calma>0&&!nombrados.size)cupo=Math.max(1,cupo-1);
+ let cupo=CUPO[tipoT]??2;if(calma>0&&!nombrados.size)cupo=Math.max(1,cupo-1);if((Date.now()-t0)/1000>AVISO&&!nombrados.size)cupo=Math.min(cupo,1);
  const pedido=['saludo','pregunta_grupo','pregunta_persona','charla','evento'].includes(tipoT);
  const sal=[];
  for(const c of cands){const s=est.find(e=>e.id===c.id);if(!s||!c.dice||!c.dice.trim())continue;const m=mente(s);if(m.fuera)continue;
@@ -579,7 +596,7 @@ Cada participante es una persona distinta, con su propia mente. Para cada uno ti
 ${activos().map(s=>{const m=mente(s);return `- ${s.id} | ${s.n}, ${s.x} | ${s.p} | estado: ${s.st}${s.mute?' (micrófono silenciado por el formador)':''} | ánimo ${m.animo} | entiende ${m.entiende} | recuerda: ${m.mem.join(' / ')||'nada aún'} | gestos posibles: ${gestosDe(s)}`}).join('\n')}
 ${est.filter(s=>mente(s).fuera).length?'Ya no están en la clase (el formador los sacó): '+est.filter(s=>mente(s).fuera).map(s=>s.n).join(', ')+'.':''}
 Actividad que preparó el formador (${TIPOS.find(x=>x.k===tipo).n}): ${$('act').value.slice(0,500)}
-Momento: ${fase}. Tiempo: ${seg} s. ${calma>0?'El formador acaba de poner orden: el grupo está más calmado y respeta los turnos.':''}
+Momento: ${fase}. Tiempo: ${seg} s de un máximo de 1800. ${sab&&sab.n>0&&!sab.fuera?(sab.llamado?est.find(e=>e.id===sab.id).n+' ya recibió un llamado de atención del formador.':est.find(e=>e.id===sab.id).n+' está interrumpiendo y no deja avanzar; los demás lo notan (algunos se incomodan, otros se ríen).'):''} ${calma>0?'El formador acaba de poner orden: el grupo está más calmado y respeta los turnos.':''}
 Lo último que pasó en la clase (todos lo oyeron, también lo que dijeron los compañeros):
 ${hist.slice(-14).join('\n')}
 
@@ -590,11 +607,12 @@ Decide qué haría CADA participante, como personas reales en una videollamada, 
 - Si el formador nombra a alguien, esa persona responde. Un saludo o una pregunta al grupo la contestan varios, cada uno distinto.
 - Cada uno sigue su perfil: quien es reactivo opina o interrumpe más, pero se calma si el formador pone orden; quien es tímido no habla si no lo invitan con amabilidad; quien está con el celular sigue distraído hasta que lo involucren.
 - Escuchan a los compañeros: pueden apoyar, contradecir o reírse de lo que dijo otro.
+- Nadie más se pone a sabotear la clase: la única interrupción fuerte es la que ya se describe arriba, si la hay.
 - Su ánimo y lo que entienden cambian según cómo los trata y explica el formador.
 - "urgencia" es las ganas de hablar ahora: 0 nada, 1 poco, 2 quiere decir algo, 3 necesita hablar (duda fuerte, molestia, algo que le pasa).
 - "gesto" es uno de SUS gestos posibles (solo la clave) si su cuerpo reacciona, o "".
-Además, evalúa SOLO la última intervención del formador con estos criterios y marca los que cumplió claramente: saludo, atencion, objetivo, previos, explica, adapta, verifica, actividad, retro, cierre. Indica el momento de la clase: inicio, desarrollo, actividad o cierre.
-Devuelve SOLO JSON: {"mentes":[{"id":"...","urgencia":0,"dice":"... o vacío","a_quien":"formador o id de un compañero","gesto":"","estado":"atento|distraido|celular|confundido","animo":0,"entiende":0,"nota":"lo que esta persona se lleva de este momento, máximo 12 palabras"}],"cumple":[],"motivo":"frase corta","fase":"..."}
+Además, evalúa SOLO la última intervención del formador con estos criterios y marca los que cumplió claramente: saludo, atencion, objetivo, previos, explica, adapta, verifica, actividad, retro, cierre. En "llamado" pon true solo si en esta intervención el formador le llamó la atención o puso orden a quien estaba interrumpiendo. Indica el momento de la clase: inicio, desarrollo, actividad o cierre.
+Devuelve SOLO JSON: {"mentes":[{"id":"...","urgencia":0,"dice":"... o vacío","a_quien":"formador o id de un compañero","gesto":"","estado":"atento|distraido|celular|confundido","animo":0,"entiende":0,"nota":"lo que esta persona se lleva de este momento, máximo 12 palabras"}],"cumple":[],"llamado":false,"motivo":"frase corta","fase":"..."}
 En "animo" y "entiende" va el CAMBIO (por ejemplo 5 o -10), no el valor nuevo. Incluye a todos los participantes activos.`}
 async function turno(txt,evento){
  if(!txt.trim()&&!evento)return;if(ocupado){turno.cola=(turno.cola||[]).concat(evento?[]:[txt]);return}ocupado=true;
@@ -611,7 +629,7 @@ async function turno(txt,evento){
   if(evento){const o=activos().filter(x=>x.st==='atento');const y=o[Math.floor(Math.random()*o.length)];if(y)cands=[{id:y.id,urgencia:2,dice:['Uy… bueno, sigamos, profe.','Jum, bueno, ¿en qué íbamos?','Ay, pobre. Bueno, profe, siga.'][Math.floor(Math.random()*3)]}]}}
  if(sample)$('estIA').textContent='';
  if(r.fase&&['inicio','desarrollo','actividad','cierre'].includes(r.fase)){fase=r.fase;$('faseT').textContent='Momento: '+fase}
- if(!evento)marcar(r.cumple,r.motivo);
+ if(!evento){marcar((r.cumple||[]).filter(k=>k!=='grupo'),r.motivo);revisaLlamado(txt,r)}
  const hablan=moderar(cands,tipoT,txt||'');
  // quienes no hablan pueden reaccionar con el cuerpo (máximo dos gestos a la vez)
  let g=0;for(const c of cands){if(g>=2)break;const s=est.find(e=>e.id===c.id);if(!s||mente(s).fuera||hablan.includes(c)||!c.gesto||!(s.beh||[]).includes(c.gesto))continue;gesto(s,c.gesto);g++}
@@ -620,16 +638,41 @@ async function turno(txt,evento){
  if(!evento&&seg>90&&!turno.ev1){turno.ev1=1;const s=activos().find(x=>x.st==='atento'&&x.id!=='valentina');if(s){setEst(s.id,s.id==='rosa'?'confundido':'celular');logR('Situación: '+s.n+' perdió el hilo.')}}
  ocupado=false;if(turno.cola&&turno.cola.length){const n=turno.cola.shift();setTimeout(()=>turno(n),300)}
 }
+// ===== Situación de sabotaje (una por clase, igual para todos) =====
+// A los 2 o 3 minutos, un participante reactivo empieza a interrumpir y no deja avanzar.
+// Si el formador le llama la atención, gana el criterio «grupo». Si vuelve a sabotear después del llamado, el moderador lo saca.
+const SABO={valentina:'interrumpe para contestar todo antes que los demás y no deja hablar',mateo:'se burla en voz alta, pone música desde el celular y distrae a los demás',ernesto:'cuestiona que eso sirva para algo y se va por una anécdota larga de la finca',daniela:'se pone a hablar de otra cosa con sus compañeros por el micrófono abierto'};
+const SABOL={valentina:['¡Profe, profe, yo sé, yo sé! Déjeme a mí, que los demás no saben.','Ay, pero eso ya lo dije yo, profe. ¿Podemos pasar a otra cosa?','Jaja, Gloria, eso no es así. Profe, mejor le explico yo.'],mateo:['Jaja, profe, ¿y si uno no tiene plata pa\' presupuestar? Jaja.','Uy, esperen que esta canción está buenísima… ¿la oyen?','Qué pereza esto, profe. ¿Ya casi acabamos?'],ernesto:['Mire, profe, eso de anotar es cuento. En la finca uno sabe lo que tiene y ya.','Le cuento una cosa, profe: cuando yo era joven, mi papá nunca anotó nada y vivió bien…','Eso no sirve pa\' nada, profe. La plata se va y ya.'],daniela:['Marcela, ¿viste lo que pasó ayer en la bodega? Jajaja.','Ay, sí, oye, ¿y qué te dijo el jefe? Cuéntame.','Profe, ya, ya, perdón… Marcela, después te cuento.']};
+let sabT=null;
+function iniciarSabotaje(){clearTimeout(sabT);const c=POB[pob].e.filter(x=>SABO[x.id]);const x=c[Math.floor(Math.random()*c.length)];sab=x?{id:x.id,n:0,llamado:false,recaida:false,fuera:false}:null;
+ if(sab)sabT=setTimeout(saboAct,(120+Math.random()*60)*1000)}
+async function saboAct(){if(!sab||sab.fuera||!$('sal').classList.contains('on'))return;const x=est.find(e=>e.id===sab.id);if(!x||mente(x).fuera){sab.fuera=true;return}
+ if(ocupado){sabT=setTimeout(saboAct,4000);return}
+ if(sab.llamado&&sab.recaida)return;
+ const despues=sab.llamado;sab.n++;if(despues)sab.recaida=true;
+ if(x.mute){hist.push('['+x.n+' intenta interrumpir, pero tiene el micrófono silenciado]');logR('Situación: '+x.n+' quiere interrumpir; tiene el micrófono silenciado.');}
+ else{let linea=null;
+  if(sample){try{const r=await sample.json(`Aula simulada de una clase sobre presupuesto personal. ${x.n} (${x.x}; ${x.p}) ${despues?'ya recibió un llamado de atención del formador, pero vuelve a':'empieza a'} sabotear la clase: ${SABO[x.id]}. Lo último que pasó:\n${hist.slice(-8).join('\n')}\nEscribe lo que dice ${x.n} ahora, en español colombiano coloquial, máximo 20 palabras, sin groserías. Devuelve SOLO JSON {"dice":"..."}`,{modelTier:'default'});if(r&&r.dice)linea=String(r.dice)}catch(e){}}
+  if(!linea){const o=SABOL[x.id];linea=o[Math.min(sab.n-1,o.length-1)]}
+  hist.push('['+x.n+' interrumpe y no deja avanzar la clase]');logR('Situación: '+x.n+' no deja avanzar la clase.');
+  ocupado=true;await hablar([{id:x.id,dice:linea}]);ocupado=false}
+ if(despues){setTimeout(()=>{if(!mente(x).fuera){sacar(x,'moderador');logR('El moderador retiró a '+x.n+': siguió interrumpiendo después del llamado de atención.')}},2500);return}
+ if(sab.n<3)sabT=setTimeout(saboAct,(45+Math.random()*20)*1000)}
+function revisaLlamado(txt,r){if(!sab||sab.n<1||sab.llamado||sab.fuera)return;const x=est.find(e=>e.id===sab.id);if(!x)return;const t=norm(txt);
+ const nombra=t.includes(norm(x.n)),orden=/(respet|por favor|permit|dej[ae]|escuch|silencio|calma|esper|turno|atencion|interrump|concentr|apag|guard|despues|en privado|hablamos)/.test(t);
+ if((nombra&&orden)||clasifica(txt)==='orden'||(r&&r.llamado===true)){sab.llamado=true;clearTimeout(sabT);marcar(['grupo'],'le llamó la atención a '+x.n+' cuando no dejaba avanzar');hist.push('[El formador le llama la atención a '+x.n+']');
+  if(Math.random()<.5)sabT=setTimeout(saboAct,(50+Math.random()*30)*1000);else{const m=mente(x);m.mem.push('el formador me llamó la atención; mejor me calmo')}}}
+window.__sim.sabo=()=>{clearTimeout(sabT);return saboAct()};window.__sim.estado=()=>({sab,hechos:[...hechos],p:p100()});
 // Si el formador calla un buen rato, alguien puede tomar la palabra (con tope, para no tomarse la clase)
 function iniciarEspont(){clearInterval(espontT);espontN=0;espontT=setInterval(()=>{
  if(ocupado||!$('sal').classList.contains('on'))return;const quieto=(Date.now()-ultFormador)/1000;
  if(quieto<40||espontN>=4)return;espontN++;ultFormador=Date.now();
  turno('',`El formador lleva ${Math.round(quieto)} segundos sin hablar. Alguien puede preguntar si se cayó la conexión, comentar algo o seguir en lo suyo; casi siempre habla una sola persona o nadie.`)},10000)}
-function sacar(x){const m=mente(x);if(m.fuera)return;m.fuera=true;x.mute=true;if(x.ruido)quitarRuido(x);
+function sacar(x,quien){const m=mente(x);if(m.fuera)return;if(sab&&sab.id===x.id){sab.fuera=true;clearTimeout(sabT);if(quien!=='moderador'&&sab.n>0&&!sab.llamado)marcar(['grupo'],'sacó a '+x.n+' de la clase cuando no dejaba avanzar')}m.fuera=true;x.mute=true;if(x.ruido)quitarRuido(x);
  const el=$('e-'+x.id);el.classList.add('fuera');el.classList.remove('habla','camoff');$('g-'+x.id).textContent='';
  const c=el.querySelector('.cam');if(c)c.querySelectorAll('video').forEach(v=>{v.pause();v.classList.remove('on')});
- hist.push('[El formador saca a '+x.n+' de la clase]');logR('Sacó a '+x.n+' de la clase');
- setTimeout(()=>turno('','El formador acaba de sacar a '+x.n+' de la clase. Los demás lo notan: algunos se incomodan, otros se ríen nerviosos o se quedan callados. Como mucho dos reaccionan, corto, y luego esperan a que el formador siga.'),600)}
+ const porM=quien==='moderador';hist.push(porM?'[El moderador saca a '+x.n+' de la clase por seguir interrumpiendo]':'[El formador saca a '+x.n+' de la clase]');if(!porM)logR('Sacó a '+x.n+' de la clase');
+ setTimeout(()=>turno('',(porM?'El moderador acaba de sacar a '+x.n+' de la clase por seguir interrumpiendo después del llamado de atención.':'El formador acaba de sacar a '+x.n+' de la clase.')+' Los demás lo notan: algunos se incomodan, otros se ríen nerviosos o se quedan callados. Como mucho dos reaccionan, corto, y luego esperan a que el formador siga.'),600)}
 $('lanzar').addEventListener('click',async()=>{
  if(ocupado)return;ocupado=true;$('lanzar').disabled=true;fase='actividad';$('faseT').textContent='Momento: actividad';
  const acts=$('act').value;hist.push('[El formador lanza la actividad: '+acts+']');
@@ -659,7 +702,7 @@ ${grupo?`Se arman en grupos (por ejemplo dos parejas, o todos juntos, según ten
  ocupado=false;
 });
 $('frm').addEventListener('submit',e=>{e.preventDefault();const v=$('txt').value.trim();$('txt').value='';if(!v)return;chat('Usted',v,true);turno('(por el chat) '+v)});
-$('terminar').addEventListener('click',async()=>{clearInterval(espontT);if(grab)grab.stop();parar();clearTimeout(vida);clearTimeout(gestoT);est.forEach(x=>x.ruido&&quitarRuido(x));cerrarMenus();if(yoStream){yoStream.getTracks().forEach(t=>t.stop());yoStream=null}
+$('terminar').addEventListener('click',async()=>{clearInterval(espontT);clearTimeout(sabT);if(grab)grab.stop();parar();clearTimeout(vida);clearTimeout(gestoT);est.forEach(x=>x.ruido&&quitarRuido(x));cerrarMenus();if(yoStream){yoStream.getTracks().forEach(t=>t.stop());yoStream=null}
  clearInterval(tick);if(dict&&dict.stop){try{await dict.stop()}catch(e){}}if(window.__pausaMic)window.__pausaMic();if(tts)try{tts.stop()}catch(e){}
  finUpd();finDescargas();
  $('trans').textContent=hist.join('\n')||'Sin intervenciones.';
@@ -667,8 +710,10 @@ $('terminar').addEventListener('click',async()=>{clearInterval(espontT);if(grab)
  entregas.forEach((x,i)=>{$('r'+i).textContent=x.respuesta});
  show('fin');turno.ev1=0;
 });
-const finUpd=()=>{$('finPts').textContent=p100()+' de 100';$('finAp').textContent=p100()>=70?'Alcanza el mínimo para aprobar (70 de 100).':'Todavía no alcanza el mínimo para aprobar (70 de 100).';$('finItems').innerHTML=RUB.map(r=>`<li>${hechos.has(r.id)?'Cumplido':'Pendiente'} · ${r.id==='retro'&&tipo!=='grupo'?'Retroalimenta cada entrega':r.t}</li>`).join('')};
-$('calif').addEventListener('input',()=>{if(!entregas.length)return;const ok=entregas.every((x,i)=>$('f'+i).value.trim().length>15&&$('n'+i).value!=='');if(ok)hechos.add('retro');else hechos.delete('retro');finUpd()});
+const porQueNo=r=>{if(r.id==='grupo'){if(!sab||sab.n===0)return 'En esta clase no se alcanzó a presentar nadie que interrumpiera, así que este criterio no se pudo observar.';const n=(est.find(e=>e.id===sab.id)||{}).n;return n+' interrumpió '+(sab.n===1?'una vez':sab.n+' veces')+' y no dejaba avanzar, pero no se le llamó la atención.'}
+ if(r.id==='retro'&&tipo!=='grupo')return 'Falta escribir la nota y la retroalimentación de cada entrega, aquí abajo.';return 'No se observó en la clase: '+r.d.charAt(0).toLowerCase()+r.d.slice(1)};
+const finUpd=()=>{$('finPts').textContent=p100()+' de 100';$('finAp').textContent=(p100()>=70?'Alcanza el mínimo para aprobar (70 de 100).':'Todavía no alcanza el mínimo para aprobar (70 de 100).')+' Logró '+hechos.size+' de '+RUB.length+' criterios.';$('finItems').className='fin-crit';$('finItems').innerHTML=RUB.map(r=>{const si=hechos.has(r.id);return `<li class="${si?'si':'no'}"><b class="fp">${si?r.p:0} de ${r.p}</b><div><b>${r.id==='retro'&&tipo!=='grupo'?'Retroalimenta cada entrega':r.t}</b><span>${si?'Lo logró'+(motivos[r.id]?': '+motivos[r.id]:'.'):porQueNo(r)}</span></div></li>`}).join('')};
+$('calif').addEventListener('input',()=>{if(!entregas.length)return;const ok=entregas.every((x,i)=>$('f'+i).value.trim().length>15&&$('n'+i).value!=='');if(ok){hechos.add('retro');motivos.retro='calificó y retroalimentó cada entrega'}else hechos.delete('retro');finUpd()});
 $('copiar').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(hist.join('\n'));e.target.textContent='Copiada'}catch(x){e.target.textContent='No se pudo copiar'}});
 $('otra').addEventListener('click',()=>{$('enviar').disabled=false;$('envEst').textContent='';show('ini')});
 // envío de evidencia
@@ -692,6 +737,7 @@ $('enviar').addEventListener('click',async()=>{
  }catch(e){est.textContent='No se pudo enviar: '+(e&&e.message?e.message:'error desconocido')+'. Intente de nuevo.';b.disabled=false}
 });
 
+$('rubPrev').innerHTML=RUB.map(r=>`<li><b class="rp-p">${r.p}</b><div><b>${r.t}</b><span>${r.d}</span></div></li>`).join('');
 // ===== Oportunidades (3 por persona). El conteo real lo lleva la plataforma; esta página solo lo muestra =====
 const OPORT={total:3,usadas:Math.max(0,Math.min(3,parseInt((location.search.match(/[?&]usadas=(\d)/)||[])[1]||window.TVET_OPORT_USADAS||0,10)||0))};
 (function pintaOport(){const q=OPORT.total-OPORT.usadas;$('opCuadros').innerHTML=[1,2,3].map(n=>`<i class="${n<=OPORT.usadas?'usada':''}">${n}</i>`).join('');
