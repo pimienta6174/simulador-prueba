@@ -901,7 +901,33 @@ html body .ej-aire{padding-right:54px!important}
 @media (prefers-reduced-motion:reduce){html body .ej-mano{animation:none}}
 /* Personaje al lado de su globo: arriba, a la altura del globo, no al fondo */
 html body .mm,html body .guia{align-items:flex-start!important}
-</style><style id="guia-busto">.guia .guia-busto{flex:none;align-self:flex-start;width:64px;height:64px;margin:4px 0 0;border-radius:50%;overflow:hidden;border:3px solid var(--navy);background:#fff;box-shadow:0 6px 0 -2px rgba(31,38,73,.14)}.guia .guia-busto img{width:100%;height:100%;object-fit:cover;display:block}</style><style id="datos-fila">.portada .datos li:first-child{flex:none}.portada .datos li:first-child .t,.portada .datos li:first-child .v{white-space:nowrap}.portada .datos li+li{flex:1;min-width:0}@media (max-width:400px){.portada .datos{gap:22px}.portada .datos .v{font-size:20px}}</style></head>
+</style><style id="guia-busto">.guia .guia-busto{flex:none;align-self:flex-start;width:64px;height:64px;margin:4px 0 0;border-radius:50%;overflow:hidden;border:3px solid var(--navy);background:#fff;box-shadow:0 6px 0 -2px rgba(31,38,73,.14)}.guia .guia-busto img{width:100%;height:100%;object-fit:cover;display:block}</style><style id="datos-fila">.portada .datos li:first-child{flex:none}.portada .datos li:first-child .t,.portada .datos li:first-child .v{white-space:nowrap}.portada .datos li+li{flex:1;min-width:0}@media (max-width:400px){.portada .datos{gap:22px}.portada .datos .v{font-size:20px}}</style><style id="resp-arriba-css">
+.ra .ra-fila{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:nowrap}
+.ra .ra-fila .paso{flex:1;min-width:0;white-space:nowrap}
+.ra .ra-fila{overflow:hidden}
+.ra .ra-zona{display:grid;margin-bottom:12px}
+.ra .ra-zona>.ra-sit,.ra .ra-zona>.ra-resp{grid-area:1/1;min-width:0}
+.ra .ra-sit>:last-child{margin-bottom:0}
+.ra .ra-resp{display:grid;align-content:start}
+.ra .ra-resp>*{grid-area:1/1;min-width:0}
+.ra .ra-resp>[hidden]{display:block!important;visibility:hidden}
+.ra .ra-resp>[hidden] *{visibility:hidden!important}
+.ra .ra-resp .resultado,.ra .ra-resp .resultado-tb{margin:0}
+.ra .sit.ra-con .ra-sit{visibility:hidden}
+.ra.ra-ver-sit .sit.ra-con .ra-sit{visibility:visible}
+.ra.ra-ver-sit .sit.ra-con .ra-resp>*,.ra.ra-ver-sit .sit.ra-con .ra-resp>* *{visibility:hidden!important}
+.ra .ra-ver{flex:none;background:none;border:0;padding:4px 0;margin:-4px 0;font:700 14px/1 var(--t-mono);color:var(--teal-d,#0f766e);text-decoration:underline;text-underline-offset:3px;cursor:pointer;visibility:hidden}
+.ra.ra-con-act .ra-ver{visibility:visible}
+.ra .ej-cab{flex-wrap:nowrap}
+.ra .ej-cab .pract-k{white-space:nowrap;flex:none}
+.ra .sit,.ra .paso-fin{margin-top:0!important}
+.ra .paso-fin{box-sizing:border-box}
+.ra .ra-fila .paso{margin-bottom:12px}
+.ra .ra-pie{margin-top:12px}
+.ra .ra-pie>.paso-sig[hidden]{display:inline-block!important;visibility:hidden}
+.ra .ra-pie>.paso-sig{margin:0}
+@media (max-width:400px){.ra .instr{line-height:1.45}.ra .opciones .op{padding:10px 12px;font-size:16px;line-height:1.3;gap:10px}.ra .opciones{gap:8px}}
+</style></head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <div class="proto" role="note">Prototipo de plantilla para revisión interna. Por aprobar, no publicar.</div>
@@ -2083,5 +2109,33 @@ function arma(c){if(c.querySelector(':scope>.ej-mano')||c.parentElement&&c.paren
  if(window.ResizeObserver)new ResizeObserver(pon).observe(c);
  if(window.IntersectionObserver)new IntersectionObserver(function(en){if(en[0].isIntersecting){pon();setTimeout(pon,450);setTimeout(pon,1200)}}).observe(c);c.addEventListener('animationend',pon);c.addEventListener('transitionend',pon)}
 function todo(){[].forEach.call(document.querySelectorAll('.pract,.video-intro'),arma)}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',todo);else todo()})();</script></body>
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',todo);else todo()})();</script><script id="resp-arriba-js">
+(function(){var IDS=["p4"];
+function arma(P){P.classList.add('ra');var sits=[].slice.call(P.querySelectorAll('.sit'));
+ var paso=P.querySelector('.paso');var v=document.createElement('button');v.type='button';v.className='ra-ver';
+ var fila=document.createElement('div');fila.className='ra-fila';paso.parentNode.insertBefore(fila,paso);fila.appendChild(paso);fila.appendChild(v);
+ function vis(){for(var i=0;i<sits.length;i++)if(!sits[i].hidden)return sits[i];return null}
+ function rotula(){v.textContent=P.classList.contains('ra-ver-sit')?'Ver respuesta':'Ver situación'}
+ function act(){var s=vis();P.classList.toggle('ra-con-act',!!(s&&s.classList.contains('ra-con')))}
+ v.addEventListener('click',function(){P.classList.toggle('ra-ver-sit');rotula()});
+ sits.forEach(function(sit){var fs=sit.querySelector('fieldset.opciones');var live=null;
+  [].slice.call(sit.children).forEach(function(c){if(c.querySelector&&c.querySelector('.resultado,.resultado-tb'))live=c});
+  if(!fs||!live)return;var z=document.createElement('div');z.className='ra-zona';var zs=document.createElement('div');zs.className='ra-sit';
+  [].slice.call(sit.children).forEach(function(c){if(c!==fs&&c!==live&&!(c.compareDocumentPosition(fs)&Node.DOCUMENT_POSITION_PRECEDING))zs.appendChild(c)});
+  live.classList.add('ra-resp');z.appendChild(zs);z.appendChild(live);sit.insertBefore(z,fs);
+  function est(){var a=[].some.call(live.querySelectorAll('.resultado,.resultado-tb'),function(r){return !r.hidden});sit.classList.toggle('ra-con',a);P.classList.remove('ra-ver-sit');rotula();act()}
+  new MutationObserver(est).observe(live,{subtree:true,attributes:true,attributeFilter:['hidden']});
+  new MutationObserver(function(){P.classList.remove('ra-ver-sit');rotula();act()}).observe(sit,{attributes:true,attributeFilter:['hidden']});est();});
+ var sig=P.querySelector('.paso-sig'),fin=P.querySelector('.paso-fin'),pie=null;
+ if(sig){pie=document.createElement('div');pie.className='ra-pie';sig.parentNode.insertBefore(pie,sig);pie.appendChild(sig);if(fin)pie.parentNode.insertBefore(fin,pie)}
+ function mide(){var est=sits.map(function(s){return s.hidden}),mx=0;
+  sits.forEach(function(s){s.style.minHeight=''});
+  sits.forEach(function(s,k){sits.forEach(function(x,j){x.hidden=j!==k});mx=Math.max(mx,s.getBoundingClientRect().height)});
+  sits.forEach(function(s,k){s.hidden=est[k];s.style.minHeight=mx+'px'});if(fin)fin.style.minHeight=mx+'px';cabe()}
+ function cabe(){v.style.display='';if(paso.scrollWidth>paso.clientWidth+1)v.style.display='none'}
+ new MutationObserver(cabe).observe(paso,{childList:true,characterData:true,subtree:true});
+ rotula();mide();var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(mide,150)});if(document.fonts)document.fonts.ready.then(mide);}
+function ini(){IDS.forEach(function(id){var P=document.getElementById(id);if(P&&!P.classList.contains('ra'))arma(P)})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini();})();
+</script></body>
 </html>
