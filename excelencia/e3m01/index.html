@@ -1751,9 +1751,9 @@ var p=document.querySelector('.pie'),f=document.querySelector('.nav-fab');if(p&&
 })();
 </script>
 <div class="real-ov" id="real-ov" role="dialog" aria-modal="true" aria-labelledby="real-tit" hidden>
-  <div class="real-bar"><span id="real-tit">Práctica</span><button type="button" class="real-x" id="real-x" aria-label="Cerrar y volver al módulo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
+  <div class="real-bar"><span id="real-tit">Cámara</span><button type="button" class="real-x" id="real-x" aria-label="Cerrar y volver al módulo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button></div>
   <p class="real-aviso" id="real-aviso" hidden></p>
-  <iframe id="real-fr" title="Práctica" allow="camera; microphone; autoplay"></iframe>
+  <iframe id="real-fr" title="Herramienta del módulo" allow="camera; microphone; autoplay"></iframe>
   <div class="real-volver"><button type="button" id="real-volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Volver al módulo</button></div>
 </div>
 <script>
@@ -1767,7 +1767,7 @@ var p=document.querySelector('.pie'),f=document.querySelector('.nav-fab');if(p&&
     if(a.parentNode.classList.contains('cam-real')&&a.parentNode.children.length===1){a.classList.add('real-btn');
     a.innerHTML='<span class="ri" aria-hidden="true">'+IC[t]+'</span>'+a.textContent+'<span class="rm" aria-hidden="true">'+MANO+'</span>'}
     a.addEventListener('click',function(e){e.preventDefault();a.classList.add('usado');abrir(a.href,t)})});
-  function abrir(u,t){vuelta=document.activeElement;tit.textContent=t==='voz'?'Revisor de notas de voz':'Práctica con su cámara';av.hidden=true;
+  function abrir(u,t){vuelta=document.activeElement;tit.textContent=t==='voz'?'Revisor de notas de voz':'Su cámara';av.hidden=true;
     var g=window.__guion?('&guion='+encodeURIComponent(JSON.stringify(window.__guion()))):'';
     fr.src=u+(u.indexOf('?')<0?'?':'&')+'embed=1'+g;ov.hidden=false;document.documentElement.classList.add('real-abierta');x.focus()}
   function cerrar(){fr.src='about:blank';ov.hidden=true;document.documentElement.classList.remove('real-abierta');if(vuelta&&vuelta.focus)vuelta.focus({preventScroll:true})}
