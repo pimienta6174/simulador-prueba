@@ -1192,7 +1192,7 @@ html body .ej-aire{padding-right:54px!important}
 @media (prefers-reduced-motion:reduce){html body .ej-mano{animation:none}}
 /* Personaje al lado de su globo: arriba, a la altura del globo, no al fondo */
 html body .mm,html body .guia{align-items:flex-start!important}
-</style><style id="datos-fila">.portada .datos li:first-child{flex:none}.portada .datos li:first-child .t,.portada .datos li:first-child .v{white-space:nowrap}.portada .datos li+li{flex:1;min-width:0}@media (max-width:400px){.portada .datos{gap:22px}.portada .datos .v{font-size:20px}}</style><style id="resp-arriba-css">
+</style><style id="datos-fila">.portada .datos li:first-child{flex:none}.portada .datos li:first-child .t,.portada .datos li:first-child .v{white-space:nowrap}.portada .datos li+li{flex:1;min-width:0}@media (max-width:400px){.portada .datos{gap:22px}.portada .datos .v{font-size:20px}}</style><style id="tip-fig">.tips2 .tip.tip-con-fig{display:grid!important;grid-template-columns:1fr!important;gap:0!important;text-align:left}.tips2 .tip.tip-con-fig>.tip-ic{display:none!important}.tip-fig{margin:0 0 14px}.tip-fig img{display:block;width:100%;height:auto;border:2.5px solid #1F2649;border-radius:12px;box-shadow:5px 5px 0 #1F2649;background:#fff}.tips2 .tip.tip-con-fig .tip-t{justify-content:flex-start}@media (min-width:700px){.tips2:has(.tip-con-fig){grid-template-columns:1fr!important;gap:48px!important}.tips2 .tip.tip-con-fig{grid-template-columns:minmax(0,44%) minmax(0,1fr)!important;column-gap:32px!important;align-items:center;align-content:center}.tips2 .tip.tip-con-fig>.tip-fig{grid-column:1;grid-row:1/span 3;margin:0;align-self:center}.tips2 .tip.tip-con-fig>:not(.tip-fig){grid-column:2}}</style><style id="resp-arriba-css">
 .ra .ra-fila{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:nowrap}
 .ra .ra-fila .paso{flex:1;min-width:0;white-space:nowrap}
 .ra .ra-fila{overflow:hidden}
@@ -1229,7 +1229,7 @@ html body .mm,html body .guia{align-items:flex-start!important}
 .ra .ra-pie>.paso-sig[hidden]{display:inline-block!important;visibility:hidden}
 .ra .ra-pie>.paso-sig{margin:0}
 @media (max-width:400px){.ra .paso-sig{min-height:44px;padding-top:8px;padding-bottom:8px}.ra .opciones .op{line-height:1.25!important}.ra .resultado-tb .guia{gap:8px}.ra .resultado-tb .tbit.mini{width:50px;height:68px;padding:4px}.ra .resultado-tb .globo{padding:8px 12px}.ra .resultado-tb .globo p:not(.quien){font-size:15.5px;line-height:1.33}.ra .ra-fila{margin:2px 0 10px}.ra .ra-fila .paso{margin:0!important}.ra .guia.pp-jairo{margin-top:0!important;margin-bottom:10px!important}.ra .pp-jairo .guia-busto{width:52px;height:52px}.ra .pp-jairo .globo{font-size:15px!important;line-height:1.3!important;padding:8px 12px!important}.ra .pp-fig,.ra .pp-fig.ob-fig{width:84px!important;height:84px!important}.ra .pp-fig svg{max-width:72px!important;max-height:64px!important}.ra .instr{line-height:1.45}.ra .opciones .op{padding:10px 12px;font-size:16px;line-height:1.3;gap:10px}.ra .opciones{gap:8px}}
-</style><style id="tip-fig">.tips2 .tip.tip-con-fig{display:grid!important;grid-template-columns:1fr!important;gap:0!important;text-align:left}.tips2 .tip.tip-con-fig>.tip-ic{display:none!important}.tip-fig{margin:0 0 14px}.tip-fig img{display:block;width:100%;height:auto;border:2.5px solid #1F2649;border-radius:12px;box-shadow:5px 5px 0 #1F2649;background:#fff}.tips2 .tip.tip-con-fig .tip-t{justify-content:flex-start}@media (min-width:700px){.tips2:has(.tip-con-fig){grid-template-columns:1fr!important;gap:48px!important}.tips2 .tip.tip-con-fig{grid-template-columns:minmax(0,44%) minmax(0,1fr)!important;column-gap:32px!important;align-items:center;align-content:center}.tips2 .tip.tip-con-fig>.tip-fig{grid-column:1;grid-row:1/span 3;margin:0;align-self:center}.tips2 .tip.tip-con-fig>:not(.tip-fig){grid-column:2}}</style></head>
+</style></head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <div class="proto" role="note">Prototipo de plantilla para revisión interna. Por aprobar, no publicar.</div>
@@ -2043,6 +2043,8 @@ function arma(P){P.classList.add('ra');
  var hm=P.querySelector(':scope>.ej-mano');if(hm)new MutationObserver(centra).observe(hm,{attributes:true,attributeFilter:['style']});
  rotula();mide();centra();setTimeout(centra,600);var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(mide,150)});if(document.fonts)document.fonts.ready.then(mide);P.addEventListener('load',function(e){if(e.target.tagName==='IMG'){clearTimeout(t);t=setTimeout(mide,60)}},true);}
 function ini(){IDS.forEach(function(id){var P=document.getElementById(id);if(P&&!P.classList.contains('ra'))arma(P)})}
+/* La manito se retira con el primer toque (clic) en cualquier parte de la pantalla; bajar la pagina con el dedo no la quita */
+addEventListener('click',function(){var H=innerHeight;IDS.forEach(function(id){var P=document.getElementById(id);if(!P||P.classList.contains('ej-tocado'))return;var r=P.getBoundingClientRect();if(r.bottom>0&&r.top<H)P.classList.add('ej-tocado')})},true);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini();})();
 </script></body>
 </html>

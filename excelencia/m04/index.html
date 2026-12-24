@@ -2069,6 +2069,8 @@ function arma(P){P.classList.add('ra');
  var hm=P.querySelector(':scope>.ej-mano');if(hm)new MutationObserver(centra).observe(hm,{attributes:true,attributeFilter:['style']});
  rotula();mide();centra();setTimeout(centra,600);var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(mide,150)});if(document.fonts)document.fonts.ready.then(mide);P.addEventListener('load',function(e){if(e.target.tagName==='IMG'){clearTimeout(t);t=setTimeout(mide,60)}},true);}
 function ini(){IDS.forEach(function(id){var P=document.getElementById(id);if(P&&!P.classList.contains('ra'))arma(P)})}
+/* La manito se retira con el primer toque (clic) en cualquier parte de la pantalla; bajar la pagina con el dedo no la quita */
+addEventListener('click',function(){var H=innerHeight;IDS.forEach(function(id){var P=document.getElementById(id);if(!P||P.classList.contains('ej-tocado'))return;var r=P.getBoundingClientRect();if(r.bottom>0&&r.top<H)P.classList.add('ej-tocado')})},true);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini();})();
 </script></body>
 </html>
