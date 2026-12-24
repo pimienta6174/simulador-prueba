@@ -53,6 +53,7 @@ header .r{display:flex;gap:8px;align-items:center}
 .pizarra{background:var(--board);color:#eef6ee;border-radius:12px;padding:10px 14px;min-height:64px;display:grid;gap:2px;border:6px solid light-dark(#8a6a45,#5b4630)}
 .pizarra small{opacity:.75;font-size:13px}
 .pizarra div{font-size:15px}.pizarra .pizAct{font-size:13px;opacity:.85}
+.ests.compacta .est.vid .ini{display:none}.ests.compacta .est .nom small{display:none}.ests.compacta .est>.cam{grid-row:1;grid-column:1}.ests.compacta .est .globo{display:none}
 .ests{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:8px;align-content:start;overflow:auto}
 @media(max-width:1100px){.ests{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.ests{grid-template-columns:repeat(2,minmax(0,1fr))}.aula{position:relative}.aula:not(.compartiendo) .pizarra{padding-right:124px;min-height:78px}.aula:not(.compartiendo) .est.yo{position:absolute;right:24px;top:20px;width:104px;z-index:4;padding:0;border:2px solid #fff;box-shadow:0 4px 16px #0005}.aula:not(.compartiendo) .est.yo .cab{display:none}.aula:not(.compartiendo) .est.yo .sincam{font-size:0}.aula:not(.compartiendo) .est.yo .sincam b{font-size:16px;width:34px;height:34px;margin:0}.aula:not(.compartiendo) .est.yo .rot{font-size:10px}}
@@ -79,7 +80,7 @@ header .r{display:flex;gap:8px;align-items:center}
 .est{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:8px;transition:border-color .3s}
 .est.habla{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue2)}
 .cam{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#1f2328;transition:transform .35s ease,box-shadow .35s ease}
-.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease}
+.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease}.cam video[data-k="hablando"]{transition-duration:.16s}
 .cam video.on{opacity:1}
 .cam .rot{position:absolute;left:6px;bottom:6px;background:#000a;color:#fff;font-size:12px;padding:1px 8px;border-radius:6px}
 .est.habla .cam{box-shadow:0 0 0 3px var(--blue),0 0 18px var(--blue2)}
@@ -411,18 +412,163 @@ const VIDA={
  gloria:{al:['doña gloria','señora gloria','gloriecita'],vive:'en Ciudad Bolívar',con:'con mi nieta, que tiene 12 años',hace:'trabajo en servicios generales en una oficina',gusta:'las plantas y las novelas',porque:'quiero que la plata me alcance para el colegio de mi nieta',hoy:['está nerviosa porque no se le da hablar','está tranquila y con ganas de aprender']},
  rosa:{al:['doña rosa','señora rosa','rosita','doña rosita'],vive:'en Chapinero, en el mismo barrio hace 40 años',con:'sola, con mi gatica Mota; mis hijas me visitan los domingos',hace:'soy jubilada, fui modista toda la vida',gusta:'coser, la misa y hablar con las vecinas',porque:'la pensión no me alcanza y no quiero pedirles a mis hijas',hoy:['está contenta de que la incluyan','tiene los audífonos con poca batería']},
  ernesto:{al:['don ernesto','señor ernesto','ernestico'],vive:'en una vereda de Fusagasugá, en la finca',con:'con mi señora; los hijos viven en Bogotá',hace:'soy campesino, siembro café y plátano',gusta:'la finca, el radio y contar historias',porque:'mi hija me conectó, dice que me sirve para la cosecha',hoy:['está de buen genio y con ganas de contar cosas','desconfía y está algo impaciente']}};
-const HOYYO={"está feliz porque sacó buena nota en matemáticas": "ando feliz porque saqué buena nota en matemáticas", "tiene afán porque luego va donde su tía": "tengo afán porque después voy donde mi tía", "está aburrido y con sueño": "ando con sueño", "anda pendiente de un partido en el celular": "ando pendiente de un partido", "viene del turno y tiene hambre": "vengo del turno y con hambre", "está contenta porque mañana le pagan": "ando contenta porque mañana me pagan", "está pendiente de un pedido que le pueden asignar": "ando pendiente de un pedido que me pueden mandar", "está tranquilo, hoy no tuvo tantos domicilios": "ando tranquilo, hoy no tuve tantos domicilios", "está algo cansada pero con ganas": "ando cansadita, pero con ganas", "está preocupada por el recibo de la luz": "ando preocupada por el recibo de la luz", "viene muy cansado del turno": "vengo muy cansado del turno", "está de buen genio porque hoy descansa": "ando de buen genio porque hoy descanso", "está escéptico pero de buen humor": "ando de buen humor", "acaba de llegar de una ruta larga": "acabo de llegar de una ruta larga", "está nerviosa porque no se le da hablar": "ando nerviosa, a mí no se me da hablar", "está tranquila y con ganas de aprender": "ando tranquila y con ganas de aprender", "está contenta de que la incluyan": "ando contenta de que me tengan en cuenta", "tiene los audífonos con poca batería": "tengo los audífonos con poca batería", "está de buen genio y con ganas de contar cosas": "ando de buen genio", "desconfía y está algo impaciente": "ando algo impaciente"};
-let HOY={},dicho=new Set();window.__aula={get hist(){return hist}};
+// Ficha de vida de cada participante. La inteligencia improvisa desde aquí, no desde una lista de preguntas.
+// fam: familia · antes: su pasado · sueño · miedo · gusta · opina · pena: lo que le da pena · rie: lo que lo hace reír
+// grupo: cómo se lleva con los demás · espera: qué espera de la clase · habla: cómo habla · plata: su relación con la plata
+// pausa: segundos que suele tardar en contestar
+const PERSONAS={
+ valentina:{fam:'Vive con su mamá, Liliana, que es manicurista a domicilio, y su hermanito Santiago, de 9 años, al que recoge del colegio. Su papá vive en Villavicencio y llama poco.',
+  antes:'Siempre ha sido la de la primera fila; en primaria ganó un concurso de oratoria del colegio y desde entonces le encanta hablar en público.',
+  sueño:'Estudiar comunicación social en la Nacional y tener su propio canal.',miedo:'No pasar a la universidad pública y que a su mamá no le alcance para una privada.',
+  gusta:'Bailar champeta y reguetón, grabar videos con las amigas, el maquillaje, las series coreanas.',opina:'Cree que los jóvenes saben más de plata de lo que los adultos creen, porque ven a influenciadores de finanzas.',
+  pena:'Que se le note que no sabe algo; entonces habla rápido para taparlo.',rie:'Los audios de WhatsApp de su abuela y los chistes malos.',
+  grupo:'Le cae bien Daniela (la ve como hermana mayor); a Mateo lo encuentra inmaduro; con doña Rosa es muy tierna.',espera:'Aprender a ahorrar para la matrícula y tener algo que contar en TikTok.',
+  habla:'Rápida, de Bosa: «o sea», «literal», «qué oso», «jaja», «profe, profe», «¿sí me entiende?». A veces se adelanta y luego se corrige.',
+  plata:{anota:'Anoto en las notas del celular lo que me dan, pero se me olvida lo que gasto en onces.',fijos:'No pago nada fijo, solo el plan de datos de 20 mil que me recarga mi mamá.',deuda:'Le debo 15 mil a una amiga, de unas uñas.',ahorra:'Tengo una alcancía con 80 mil para el preicfes.'},pausa:.4},
+ mateo:{fam:'Vive con su papá, Fredy, que tiene un taller de motos, y con su abuela Carmen, que lo crio. Su mamá se fue a Chile cuando él tenía 8 años y le manda plata en diciembre.',
+  antes:'Perdió noveno y le dio mucha rabia; desde ahí su papá lo pone a trabajar en el taller los sábados.',
+  sueño:'Ser mecánico de motos de alto cilindraje o jugador de fútbol, aunque sabe que lo segundo es difícil.',miedo:'Quedarse en el taller toda la vida sin haber salido de Soacha; también le da miedo que la abuela se enferme.',
+  gusta:'El fútbol (hincha del Santa Fe), los videojuegos de carros, las motos, el rap.',opina:'Le parece que el colegio no enseña nada útil; el taller sí.',
+  pena:'Leer en voz alta y que lo vean con la abuela regañándolo.',rie:'Los memes, los videos de caídas, cuando alguien se equivoca de micrófono.',
+  grupo:'Le cae bien Jhon por las motos; Valentina le parece intensa; con don Wilson se siente regañado.',espera:'Que acabe rápido; si le muestran algo de motos o de plata real, se engancha.',
+  habla:'Monosílabos y frases cortas: «sí», «normal», «ajá», «qué pereza», «parce», «jaja», «¿ah?». Cuando algo le interesa habla más y de corrido.',
+  plata:{anota:'No anoto nada; la plata del taller se me va en datos, gaseosa y el fútbol de los domingos.',fijos:'Nada fijo; a veces le paso a mi abuela 20 mil.',deuda:'Le debo 30 mil a mi papá, de unos guayos.',ahorra:'Ahorro para una moto, pero llevo como 50 mil.'},pausa:.9},
+ daniela:{fam:'Vive con su novio, Kevin, que es domiciliario, en un apartaestudio en Kennedy. Su mamá vive en Bucaramanga con sus dos hermanas menores; la llama todas las noches.',
+  antes:'Terminó el bachillerato hace un año; quería estudiar enfermería pero se vino a Bogotá a trabajar.',
+  sueño:'Estudiar auxiliar de enfermería de noche y, algún día, irse a vivir sola.',miedo:'Que la deuda de la tarjeta siga creciendo y que le dañen la vida crediticia.',
+  gusta:'Salir a comer hamburguesa los viernes, las series de narcos, el gimnasio cuando puede, su perrita de peluche.',opina:'Cree que los bancos se aprovechan de los jóvenes con las tarjetas.',
+  pena:'Contar cuánto debe; la tarjeta ya va en 1 millón 800.',rie:'Los chismes de la bodega y las bobadas de Kevin.',
+  grupo:'Se lleva bien con Marcela (ambas manejan inventario y plata ajena); le da ternura doña Gloria; Valentina le parece chistosa.',espera:'Saber cómo salir de la tarjeta sin dejar de comer.',
+  habla:'Rápida y práctica, de Bogotá: «ay, sí», «obvio», «uy, no», «qué pena con usted», «parce» con los jóvenes. Contesta corto si está cansada.',
+  plata:{anota:'Anoto en una app, pero solo los primeros días del mes.',fijos:'La mitad del arriendo, 450 mil, y el plan del celular.',deuda:'La tarjeta de crédito: 1 millón 800, y pagando el mínimo.',ahorra:'Nada; todo se me va en la cuota.'},pausa:.6},
+ jhon:{fam:'Casado con Yuri, que trabaja en una panadería, y papá de Sofía, de 3 años. Tienen un perro criollo, Tyson. Su mamá vive en el mismo barrio y les cuida a la niña.',
+  antes:'Fue ayudante de construcción hasta que se compró la moto a crédito; hace 5 años es mensajero por aplicación.',
+  sueño:'Pagar la moto, sacar el pase de carro y montar un negocito de domicilios con dos motos.',miedo:'Un accidente en la moto y que la niña quede sin nada; también que le bloqueen la cuenta de la aplicación.',
+  gusta:'Millonarios, la moto, el parqués con los amigos, la música popular, jugar con la niña.',opina:'Dice que al independiente nadie le enseña a manejar la plata.',
+  pena:'Que lo vean conectado desde la bodega, con ruido de fondo.',rie:'Los apodos que se ponen entre mensajeros y las cosas que dice su hija.',
+  grupo:'Habla de motos con Mateo; respeta a don Wilson porque también vive de la vía; con Luis se entiende bien.',espera:'Saber cuánto le entra de verdad al mes, porque un día gana 120 y otro 40.',
+  habla:'Popular bogotano, tranquilo: «qué más, profe», «de una», «parce», «pues sí», «la verdad». Se le corta a veces porque mira el celular.',
+  plata:{anota:'Anoto en un cuaderno lo de cada día, pero no lo sumo.',fijos:'Arriendo de 600, la cuota de la moto de 380, servicios y el jardín de la niña.',deuda:'Me faltan 11 cuotas de la moto.',ahorra:'Guardo en una cajita las monedas de las propinas.'},pausa:.7},
+ marcela:{fam:'Separada, vive con sus hijos Juan Esteban, de 16, y Laura, de 14. El papá de los niños aporta poco y tarde. Nació en Cali y llegó a Bogotá hace 15 años.',
+  antes:'Trabajó en un almacén de ropa en el centro de Cali; en Bogotá entró al supermercado de cajera y ya lleva 9 años.',
+  sueño:'Tener casa propia con un patiecito para sus matas y que sus hijos estudien en la universidad.',miedo:'Que no le alcance el día que la echen o que la cambien de turno; que su hijo se meta en malos pasos.',
+  gusta:'Cocinar sancocho de gallina los domingos, la salsa de Grupo Niche, bailar, las matas.',opina:'Cree que el problema no es cuánto se gana sino los gastos hormiga, porque los ve todo el día en la caja.',
+  pena:'Que le rebotó una vez la cuadratura de la caja y la descontaron delante de todos.',rie:'Las ocurrencias de los clientes y los chistes de doble sentido, aunque se tapa la boca.',
+  grupo:'Habla con Daniela de trabajo; a doña Gloria la anima; le gusta que don Wilson diga las cosas de frente.',espera:'Un método concreto que pueda seguir con los hijos.',
+  habla:'Caleña con años en Bogotá, cálida y directa: «mirá», «ve», «ay, no», «uy, profe», «me entendés». No exagera el acento; se le sale cuando se emociona.',
+  plata:{anota:'Anoto en una libreta el mercado, pero los gastos de los muchachos se me escapan.',fijos:'Arriendo de 850, servicios, el internet, transporte y las onces de los hijos.',deuda:'Tuve una deuda con un gota a gota que me dio mucho susto; ya la pagué, ahora debo en la tienda.',ahorra:'Pago una natillera con las compañeras, 50 mil a la quincena.'},pausa:.6},
+ luis:{fam:'Casado con Esperanza hace 22 años. Tiene dos hijos ya grandes: Andrés, que es policía en Tunja, y Natalia, que estudia contaduría y vive con el novio. Nació en San Gil, Santander.',
+  antes:'Llegó a Bogotá a los 19 a trabajar de ayudante de bodega; hace 18 años está en la fábrica de empaques.',
+  sueño:'Echar la plancha de la casa, poner un local abajo y pensionarse para irse a San Gil.',miedo:'Que lo saquen de la fábrica antes de pensionarse, porque a su edad nadie lo contrata.',
+  gusta:'Montar en bicicleta los domingos, el ciclismo en televisión, arreglar cosas en la casa, el mute santandereano.',opina:'Cree que lo práctico sirve más que la teoría; no le gustan las charlas largas.',
+  pena:'Que no maneja bien el computador y a veces no encuentra el botón del micrófono.',rie:'Las historias de cuando era joven en la fábrica.',
+  grupo:'Se entiende con Jhon y con don Wilson; le parece buena muchacha Valentina aunque habla mucho.',espera:'Algo corto y útil para ahorrar para la plancha.',
+  habla:'Santandereano franco y pausado, pocas palabras: «hágale», «¡qué hubo!», «claro, señor», «eso sí», «¿sí ve?». Sin rodeos.',
+  plata:{anota:'Llevo las cuentas en la cabeza; mi señora es la que anota.',fijos:'Servicios, mercado y lo de mi hija; la casa ya es propia.',deuda:'Un préstamo de libranza de 4 millones, para el carro viejo.',ahorra:'Tengo las cesantías guardadas para la plancha.'},pausa:1},
+ wilson:{fam:'Casado con Marleny, que es modista en la casa; viven con la suegra, doña Inés, de 80 años. Tienen un hijo, Brayan, que vive en España hace 6 años.',
+  antes:'Nació en Duitama, Boyacá. Fue ayudante de bus intermunicipal y hace 20 años maneja camión de reparto.',
+  sueño:'Comprar su propio camión y trabajar para él, y visitar al hijo en España.',miedo:'Que le quiten el pase por un comparendo o que la vista ya no le dé para manejar de noche.',
+  gusta:'El tejo, la carranga, la arepa boyacense, ver noticias, el fútbol en la radio.',opina:'Dice que él lleva las cuentas en la cabeza y nunca le ha faltado; desconfía de las aplicaciones.',
+  pena:'Que no terminó el bachillerato.',rie:'Los dichos de la tierra y las historias de carretera.',
+  grupo:'Le cae bien Jhon (los dos viven de la vía); le tiene respeto a don Ernesto; Mateo le parece un vago pero le tiene paciencia.',espera:'Que le demuestren con números que anotar sirve.',
+  habla:'Boyacense, con «sumercé» al hablar con mayores o con el profe, «¡ala!», «ve», «eso sí es cierto», «pues mire». Firme, a veces terco.',
+  plata:{anota:'No anoto nada, yo todo lo llevo en la cabeza.',fijos:'Arriendo de 900, servicios, los remedios de mi suegra y el celular.',deuda:'Ninguna… bueno, dos cuotas del televisor.',ahorra:'Guardo en un CDT lo que me manda mi hijo, para el camión.'},pausa:.9},
+ gloria:{fam:'Viuda hace 10 años. Cría a su nieta Mariana, de 12, porque su hija trabaja en Medellín. Tiene un hijo, Óscar, que trabaja en construcción y la visita poco.',
+  antes:'Nació en el Líbano, Tolima. Llegó a Bogotá a los 16 a trabajar en casas de familia; hace 14 años hace aseo en una oficina.',
+  sueño:'Que Mariana termine el colegio y sea la primera profesional de la familia.',miedo:'Equivocarse delante de la gente y enfermarse sin quién cuide a la niña.',
+  gusta:'Sus matas (tiene más de 40 en la terraza), las novelas, la iglesia, hacer tamales en diciembre.',opina:'Cree que uno pobre no puede ahorrar, pero quiere que le muestren que sí.',
+  pena:'Hablar en público y que no estudió sino hasta tercero de primaria.',rie:'Las ocurrencias de la nieta y cuando doña Rosa le habla como a una amiga.',
+  grupo:'Admira a Marcela; se siente en confianza con doña Rosa; Valentina la intimida un poco.',espera:'Entender sin que la hagan quedar mal.',
+  habla:'Tolimense, despacito y bajito: «ay, sumercé», «ay, profe, qué pena», «pues… no sé», «Dios le pague». Se autocorrige mucho y pide perdón.',
+  plata:{anota:'Guardo los recibos en una bolsa, pero no anoto.',fijos:'Servicios, el colegio de la niña, el transporte y la cuota de la terraza que dejó mi esposo.',deuda:'Debo un mercado en la tienda de don Álvaro.',ahorra:'Escondo billeticos en una media para diciembre.'},pausa:1.5},
+ rosa:{fam:'Viuda. Vive sola con su gatica Mota. Tiene dos hijas, Patricia y Claudia, que la visitan los domingos, y cuatro nietos. El esposo, Hernando, era sastre.',
+  antes:'Bogotana de toda la vida, fue modista 45 años; cosió vestidos de novia para medio barrio y hoy recibe pensión de un salario mínimo.',
+  sueño:'Ir a conocer el mar con las nietas y dejar la casa arreglada para las hijas.',miedo:'Volverse una carga para las hijas y quedarse sorda del todo.',
+  gusta:'Coser, la misa de seis, el tinto con las vecinas, las rancheras y el bolero.',opina:'Cree que antes la plata rendía más y que la gente de ahora gasta en bobadas.',
+  pena:'No oír bien y tener que pedir que le repitan.',rie:'Los cuentos de su esposo y los nietos haciéndole bromas.',
+  grupo:'Trata a todos de «mijo» y «mija»; se siente amiga de Gloria; Ernesto le parece un señor muy formal.',espera:'Que le enseñen a que la pensión le alcance sin pedirles a las hijas.',
+  habla:'Rola de antes, tierna y despacio: «ay, mijo», «sumercé», «Dios mío», «¿cómo me dijo?», «qué pena con usted». Pide que le repitan cuando no oye.',
+  plata:{anota:'Anoto todo en un cuaderno cuadriculado, hasta el pan.',fijos:'Servicios, la EPS, la administración y la comida de Mota.',deuda:'Ninguna, a mí me da miedo deber.',ahorra:'Tengo una alcancía de barro para la novena de diciembre.'},pausa:1.6},
+ ernesto:{fam:'Casado con doña Aurora hace 48 años. Tienen cinco hijos que viven en Bogotá; la menor, Liliana, fue la que lo conectó a la clase. Doce nietos.',
+  antes:'Nació en la misma vereda de Fusagasugá. Siembra café y plátano desde los 10 años; perdió una cosecha entera con la roya en 2012.',
+  sueño:'Que algún nieto quiera seguir con la finca.',miedo:'Que la finca se pierda cuando él falte y que los intermediarios sigan pagando mal el café.',
+  gusta:'La finca, el radio en la madrugada, el aguardiente en las fiestas, contar historias, los gallos.',opina:'Desconfía de lo nuevo y de los bancos; cree que la tierra es la única plata segura.',
+  pena:'No saber manejar el computador y que la hija tenga que ayudarle.',rie:'Sus propias historias de la finca y las bromas con la señora.',
+  grupo:'Respeta a doña Rosa; con don Wilson habla de carreteras; a los jóvenes les da consejos que nadie pidió.',espera:'Ver si eso le sirve para la cosecha; si no, lo dice.',
+  habla:'Campesino cundinamarqués, despacio: «sumercé», «jum», «pues vea», «¿sí o qué?», «en mis tiempos». Cuenta historias largas si lo dejan.',
+  plata:{anota:'La señora anota en un cuaderno la venta del café; yo lo llevo en la memoria.',fijos:'Los jornaleros en cosecha, el abono, la luz y el gas.',deuda:'Un crédito con el Banco Agrario, para abono.',ahorra:'Guardo en la cooperativa de caficultores.'},pausa:1.3}};
+// El «hoy» de cada uno: cambia en cada clase y no cambia durante la clase.
+// d: lo que le pasó (para la inteligencia) · r: cómo lo cuenta · pq: si le preguntan por qué o qué pasó · ya: si le preguntan cómo sigue · a: ánimo al llegar
+const HOYS={
+ valentina:[
+  {d:'Sacó 4,8 en el examen de matemáticas que creía perdido y viene feliz; en el recreo le contó a todas.',r:['¡Súper bien, profe! Saqué 4,8 en mate.','Ay, profe, literal, el mejor día. Pasé el examen de matemáticas que creía perdido, saqué 4,8.'],pq:'Porque estudié con unos videos toda la noche, o sea, no dormí casi, jaja.',ya:'Sí, profe, ando feliz. Le mandé la foto a mi mamá y todo.',a:15},
+  {d:'Tuvo que recoger a su hermanito, que se cayó en el colegio y se raspó la rodilla; llegó corriendo a la clase.',r:['Uy, profe, corriendo.','Ay, profe, un caos. Me tocó ir por mi hermanito porque se cayó en el colegio y se raspó toda la rodilla.'],pq:'Porque mi mamá estaba atendiendo una clienta y no podía salir, entonces me tocó a mí.',ya:'Sí, ya está bien, está viendo televisión con una curita de Spiderman, jaja.',a:-5},
+  {d:'Se peleó con su mejor amiga por un video que subió sin permiso; está un poco triste pero lo disimula.',r:['Bien, profe… normal.','Pues… normal, profe. Me peleé con mi mejor amiga, pero ya, bobadas.'],pq:'Porque subí un video donde salía ella y no le pidió permiso… o sea, no le pedí permiso. Y se puso brava.',ya:'Más o menos, profe. Ya le escribí, a ver qué me dice.',a:-10},
+  {d:'Le dieron 50 mil por ayudar en la tienda de la tía todo el sábado pasado y ya se gastó la mitad.',r:['Bien, profe, gracias.','Bien, profe. Ayer me pagaron lo de la tienda de mi tía, pero ya me gasté la mitad, jaja, qué oso.'],pq:'Porque salí con las amigas a comer salchipapa y unas uñas… se me fue volando.',ya:'Sí, pues bien, pero ahora me arrepiento, jaja.',a:5}],
+ mateo:[
+  {d:'Se acostó a las 3 de la mañana jugando en línea y viene muerto de sueño.',r:['Normal.','Normal, profe… con sueño.'],pq:'Porque me quedé jugando con unos parceros hasta las tres.',ya:'Ahí, profe. Ya me tomé un tinto.',a:-10},
+  {d:'Ayudó al papá a armar un motor completo en el taller y el papá lo felicitó por primera vez en meses.',r:['Bien.','Bien, profe. Armé un motor con mi papá.'],pq:'Porque llegó una moto de un cliente y mi papá me dejó hacerlo casi todo solo. Hasta me dijo que bien.',ya:'Bien, profe, contento. Huelo a gasolina todavía, jaja.',a:15},
+  {d:'El Santa Fe perdió anoche y le tocó aguantar burlas de los del colegio; anda de mal genio.',r:['Mal.','Mal, profe. Perdió el Santa Fe.'],pq:'Por un penal en el último minuto. Y los del colegio fastidiando todo el día.',ya:'No, profe, todavía me da rabia. Pero ya, sigamos.',a:-10},
+  {d:'La abuela le hizo su almuerzo favorito, sudado de pollo, y está tranquilo.',r:['Bien.','Bien, profe. Mi abuela hizo sudado.'],pq:'Porque hoy es su día de hacer lo que a mí me gusta, jaja. Es una crack.',ya:'Bien, profe, lleno.',a:5}],
+ daniela:[
+  {d:'Le tocó turno doble descargando un camión en la bodega y le duele la espalda.',r:['Cansada, profe.','Uy, profe, cansadísima. Me tocó turno doble descargando un camión.'],pq:'Porque faltó un compañero y el jefe me pidió que me quedara. Y uno no puede decir que no.',ya:'Ahí, profe. Me tomé un ibuprofeno.',a:-10},
+  {d:'Le llegó un mensaje del banco recordándole que pague la tarjeta y se angustió.',r:['Más o menos.','Más o menos, profe. Me llegó el mensajito del banco por lo de la tarjeta.'],pq:'Porque ya va en 1 millón 800 y yo pagando el mínimo… y eso no baja, profe.',ya:'Pues por eso estoy aquí, a ver qué hago.',a:-5},
+  {d:'Mañana le pagan la quincena y anoche vio con Kevin una serie muy buena; está de buen genio.',r:['Bien, profe.','Bien, profe, contenta, mañana es quincena.'],pq:'Porque ya estaba en ceros, profe, jaja. Ya quiero pagar todo y comerme una hamburguesa.',ya:'Sí, bien, de buen genio.',a:10},
+  {d:'La mamá la llamó llorando porque una de sus hermanas se enfermó y le pidió plata prestada.',r:['Preocupada, profe.','Preocupada, profe. Mi mamá me llamó porque mi hermana está enferma y necesita plata.'],pq:'Porque la niña tiene una infección y la EPS no le da la cita, entonces toca particular.',ya:'Más tranquila, le mandé 100 mil por Nequi. Pero quedé en ceros.',a:-10}],
+ jhon:[
+  {d:'Hizo 18 domicilios desde las 6 de la mañana y se mojó con un aguacero en la 30.',r:['Mojado, profe, jaja.','Uy, profe, me cogió un aguacero en la 30. Llevo 18 domicilios desde las seis.'],pq:'Porque hoy había incentivo por lluvia, entonces toca aprovechar.',ya:'Ya me cambié la chaqueta, profe. Ahí vamos.',a:0},
+  {d:'Casi no tuvo pedidos y solo hizo 40 mil en todo el día; está preocupado.',r:['Flojo, profe.','Flojo, profe. Hoy solo hice como 40 lucas.'],pq:'Porque la aplicación no me tiró pedidos casi, no sé, dicen que metieron mucha gente.',ya:'Preocupado, profe. Con eso no completo el arriendo de la semana.',a:-10},
+  {d:'La hija dijo su primera frase completa en el desayuno y él anda feliz.',r:['¡Bien, profe!','Bien, profe. La niña dijo hoy «papá, te quiero» completico.'],pq:'Porque estaba aprendiendo a hablar y hoy en el desayuno me lo dijo. Uno se derrite.',ya:'Feliz, profe. Todo el día con eso en la cabeza.',a:15},
+  {d:'Le pusieron un comparendo por parquear la moto en un andén mientras entregaba un pedido.',r:['Mal, profe.','Mal, profe. Me pusieron un comparendo por parquear en el andén.'],pq:'Porque fue un minuto, profe, a entregar un pedido, y llegó el agente justo.',ya:'Todavía con rabia, son como 600 mil. No sé de dónde los voy a sacar.',a:-15}],
+ marcela:[
+  {d:'Le cuadró la caja perfecto y la supervisora la felicitó delante de todos.',r:['¡Bien, profe!','Ay, profe, bien. Hoy me cuadró la caja al peso y la supervisora me felicitó.'],pq:'Porque hace como un mes me faltaron 20 mil y me descontaron. Hoy sí, perfecta.',ya:'Contenta, profe, me lo merecía, ¿cierto?',a:10},
+  {d:'Le llegó el recibo de la luz en 210 mil, el doble de lo normal, y está preocupada.',r:['Preocupada, profe.','Ay, profe, preocupada. Me llegó el recibo de la luz en 210 mil.'],pq:'Porque mi hijo se la pasa con el computador y el ventilador prendido. Y yo no sé cómo pagarlo.',ya:'Más o menos, profe. Ya le dije al muchacho que apague todo.',a:-10},
+  {d:'El hijo sacó mala nota en matemáticas y la llamaron del colegio; llegó cansada y molesta.',r:['Cansada, profe.','Cansada, profe. Me llamaron del colegio por mi hijo.'],pq:'Porque perdió matemáticas otra vez. Y yo trabajando todo el día no le puedo estar encima.',ya:'Ahí voy, profe. Esta noche hablamos.',a:-10},
+  {d:'Fue a bailar salsa el sábado con las compañeras y todavía está de buen genio.',r:['Bien, profe, de buen genio.','Bien, profe. El sábado fui a bailar salsa con las compañeras y todavía ando feliz.'],pq:'Porque hacía como un año no salía, ve. Siempre es trabajo y casa.',ya:'Bien, profe, contenta.',a:10}],
+ luis:[
+  {d:'Salió del turno de noche a las 6 de la mañana, no ha dormido y tiene los ojos rojos.',r:['Cansado.','Cansado, profe. Vengo del turno.'],pq:'Porque salí a las seis de la mañana y no me he podido acostar.',ya:'Ahí, profe. Aguantando.',a:-10},
+  {d:'Hoy descansa; salió en bicicleta temprano hasta La Calera y está de buen genio.',r:['Bien, profe.','Bien, profe. Hoy descanso; subí en bicicleta a La Calera temprano.'],pq:'Porque los domingos que descanso salgo en la cicla con unos compañeros. Eso es salud.',ya:'Bien, con las piernas cansadas pero bien.',a:10},
+  {d:'En la fábrica anunciaron que van a recortar personal y está inquieto.',r:['Más o menos.','Más o menos, profe. En la fábrica dijeron que van a sacar gente.'],pq:'Porque bajaron los pedidos. Y a mi edad, si me sacan, ¿quién me contrata?',ya:'Preocupado, profe, pero hay que seguir.',a:-10},
+  {d:'Terminó de arreglar la puerta del baño que tenía meses dañada y Esperanza le hizo mute.',r:['Bien.','Bien, profe. Arreglé la puerta del baño y la señora hizo mute.'],pq:'Porque llevaba meses dañada y ella ya me tenía cantaleta, jaja.',ya:'Bien, profe, tranquilo.',a:5}],
+ wilson:[
+  {d:'Acaba de llegar de una ruta larga a Villavicencio, 10 horas manejando con trancón en la vía.',r:['Cansado, sumercé.','Cansado, profe. Vengo de Villavicencio, diez horas manejando.'],pq:'Por un derrumbe en la vía, nos tuvieron parados como tres horas.',ya:'Ahí, profe, con la espalda molida.',a:-5},
+  {d:'El hijo lo llamó desde España a contarle que le dieron los papeles y está contento.',r:['Bien, profe.','Bien, profe, contento. Mi hijo me llamó de España, le dieron los papeles.'],pq:'Porque llevaba años esperando eso. Ya puede trabajar legal allá.',ya:'Muy bien, profe. Uno de papá se alegra.',a:15},
+  {d:'Le salió un gasto que no esperaba: cambiar las llantas del carro particular, 800 mil.',r:['Pues ahí, profe.','Pues ahí, profe. Me tocó cambiar llantas, 800 mil que no tenía pensados.'],pq:'Porque una se estalló en la autopista y las otras estaban lisas.',ya:'Ya, profe, ya pasó. Pero eso duele.',a:-5},
+  {d:'Ganó un torneíto de tejo con los compañeros el fin de semana.',r:['Bien, sumercé.','¡Ala, profe, bien! Ganamos el torneo de tejo con los compañeros.'],pq:'Porque mi equipo estaba bueno y yo eché dos mechas seguidas, jaja.',ya:'Bien, profe, todavía me dura el gusto.',a:10}],
+ gloria:[
+  {d:'Madrugó a las 4 a hacerle el almuerzo a la nieta y está cansada pero contenta de estar en la clase.',r:['Bien, profe, gracias.','Bien, profe, gracias a Dios. Madrugué a las cuatro a hacerle el almuerzo a la niña.'],pq:'Porque la niña entra temprano al colegio y yo salgo a las cinco y media al trabajo.',ya:'Bien, profe, cansadita pero contenta de estar aquí.',a:5},
+  {d:'A la nieta le fue mal en un examen y la regañaron; Gloria está triste.',r:['Ahí, profe.','Ahí, profe… un poquito triste. A la niña le fue mal en un examen.'],pq:'Porque no entendió lo de los fraccionarios y yo no le pude ayudar, porque yo no sé eso.',ya:'Ya un poquito mejor, sumercé, gracias por preguntar.',a:-10},
+  {d:'Una mata que cuidaba hace años dio flor por primera vez y está feliz.',r:['Bien, profe.','Bien, profe. Una orquídea que tengo hace años dio flor hoy.'],pq:'Porque le cambié la tierra y le hablo todos los días, jaja, eso dicen que sirve.',ya:'Contenta, profe.',a:10},
+  {d:'En la oficina la regañaron por algo que no hizo y está apenada.',r:['Pues… más o menos.','Más o menos, profe. En el trabajo me llamaron la atención por algo que yo no hice.'],pq:'Porque se perdió una taza de la jefe y pensaron que yo la había partido.',ya:'Ya, profe, ya pasó… pero uno queda con eso.',a:-10}],
+ rosa:[
+  {d:'Fue a misa de seis y luego se tomó un tinto con la vecina, doña Teresa; está contenta.',r:['Bien, mijo.','Ay, bien, mijo, gracias. Fui a misa de seis y después me tomé un tinto con mi vecina.'],pq:'Porque doña Teresa y yo nos vemos todas las mañanas. Somos amigas hace cuarenta años.',ya:'Muy bien, mijo, contenta de estar aquí.',a:10},
+  {d:'Los audífonos se le quedaron sin pila y oye menos de lo normal.',r:['¿Cómo me dijo? Ah… bien, mijo.','Ay, sumercé, bien, pero estoy con los audífonos sin pila, entonces me repite si no oigo.'],pq:'Porque se me olvidó comprar las pilitas en la droguería.',ya:'Pues ahí, mijo, si me habla duro le entiendo.',a:0},
+  {d:'La gatica Mota se escapó por la mañana y volvió a mediodía; pasó un susto.',r:['Bien, ya bien.','Ay, mijo, pasé un susto. Mi gatica Mota se me voló esta mañana y volvió al mediodía.'],pq:'Porque dejé la ventana abierta. Y yo buscándola por toda la cuadra, imagínese.',ya:'Ya tranquila, mijo. Está aquí dormida al lado mío.',a:-5},
+  {d:'Terminó de coserle un vestido de primera comunión a una nieta y está orgullosa.',r:['Bien, mijo.','Bien, mijo. Terminé el vestido de primera comunión de mi nieta.'],pq:'Porque la niña hace la comunión el sábado y yo le dije que se lo hacía yo.',ya:'Contenta, mijo, quedó muy lindo.',a:10}],
+ ernesto:[
+  {d:'Madrugó a las 4 a recoger café con los jornaleros y llegó de la finca con barro en las botas.',r:['Bien, sumercé.','Bien, sumercé, madrugué a recoger café con los muchachos.'],pq:'Porque estamos en cosecha, y el café no espera, si no se cae.',ya:'Cansado, pero contento. Ha estado buena la cosecha.',a:5},
+  {d:'El intermediario le pagó la carga de café más barata de lo acordado y está bravo.',r:['Jum, más o menos.','Más o menos, sumercé. El intermediario me pagó el café más barato.'],pq:'Porque dice que bajó el precio. Siempre dicen lo mismo cuando uno les vende.',ya:'Todavía bravo, sumercé. Pero bueno, sigamos.',a:-10},
+  {d:'Llovió fuerte en la vereda y se fue la luz un rato; casi no se puede conectar.',r:['Pues aquí, sumercé.','Pues aquí, sumercé, que se fue la luz por el aguacero y casi no me conecto.'],pq:'Porque cayó un palo de agua y en la vereda la luz se va con nada.',ya:'Ya volvió, gracias a Dios.',a:-5},
+  {d:'Un nieto le dijo que quiere estudiar agronomía y él anda orgulloso.',r:['Bien, sumercé.','Bien, sumercé. Mi nieto me dijo que quiere estudiar agronomía.'],pq:'Porque le gusta la finca desde chiquito, me acompaña a fumigar.',ya:'Contento, sumercé. A ver si la finca no se pierde.',a:10}]};
+let HOY={},dicho=new Set(),conQuien=null,destT=new Set(),rapido=false;window.__aula={get hist(){return hist},get ocupado(){return ocupado}};
 const nombres=s=>[s.n].concat((VIDA[s.id]||{}).al||[]);
 const nombra=(t,s)=>nombres(s).some(n=>new RegExp('(^|[^a-z])'+norm(n).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-z]|$)').test(t));
-function vidaResp(s,txt){const v=VIDA[s.id];if(!v)return null;const t=norm(txt);const R=a=>a[Math.floor(Math.random()*a.length)];
+const DIA=/(como (estuvo|ha estado|va|le fue|te fue|le ha ido|te ha ido|le va|te va) (tu|su|el) dia|que tal (tu|su|el) dia|como te fue hoy|como le fue hoy|que hiciste hoy|que hizo hoy|como esta(s)? hoy|como amaneci|como te sientes|como se siente|como esta(s)?\b|como le va\b|como te va\b|que mas pues|que mas,|como vas|como va todo)/;
+const REPQ=/^(y )?(eso )?(por que|como asi|que paso|y que paso|en serio|de verdad|y eso\b|cuenteme|cuentame|y entonces|y ya se siente mejor|y ya te sientes mejor|ya se siente mejor|ya te sientes mejor|y ahora como (esta|estas)|y como sigue|y como sigues|y ya esta bien|y ya estas bien|y que hizo|y que hiciste|ay no|uy no|que pena|que bien|que chevere|felicitaciones)/;
+function vidaResp(s,txt){const v=VIDA[s.id];if(!v)return null;const t=norm(txt).replace(/^\(por el chat\)\s*/,'').replace(/[¿?¡!.,]/g,' ').replace(/\s+/g,' ').trim();const R=a=>a[Math.floor(Math.random()*a.length)];const P=PERSONAS[s.id]||{},pl=P.plata||{},h=HOY[s.id];
+ const sinNombre=nombres(s).reduce((a,n)=>a.replace(new RegExp('(^|\\s)'+norm(n)+'(\\s|$)','g'),' '),t).replace(/^(oye|oiga|ey|hola|y usted|y tu|don|dona|senora|senor)\s+/,'').trim();
+ if(h&&REPQ.test(sinNombre)&&conQuien&&conQuien.id===s.id){if(/(mejor|ahora|sigue|bien)/.test(sinNombre)&&!/(por que|que paso)/.test(sinNombre))return h.ya;if(/(que bien|que chevere|felicitaciones)/.test(sinNombre))return R(['Gracias, profe.','Jaja, gracias, profe.','Sí, ¿cierto? Gracias.']);if(/(ay no|uy no|que pena)/.test(sinNombre))return R(['Sí, profe… pero bueno, ahí vamos.','Así es, profe. Pero sigamos.']);return dicho.has(norm(h.pq))?h.ya:h.pq}
+ if(h&&DIA.test(t)){const largo=/(dia|hoy|amaneci|que hiciste|que hizo)/.test(t)&&!/^como (esta|estas)\b/.test(sinNombre);return dicho.has(norm(h.r[1]))?h.ya:(largo?h.r[1]:h.r[0])}
  if(/(donde vive|de donde es|de donde eres|donde vives|en que barrio|de que parte|de donde nos)/.test(t))return R(['Yo vivo ','Vivo ','Pues vivo '])+v.vive+'.';
- if(/(con quien vive|con quien vives|tiene hijos|tienes hijos|su familia|tu familia|es casad|eres casad)/.test(t))return R(['Vivo ','Pues vivo '])+v.con+'.';
- if(/(a que se dedica|a que te dedicas|en que trabaja|en que trabajas|que hace usted|que haces|su trabajo|tu trabajo|de que trabaja)/.test(t))return 'Pues '+v.hace+'.';
- if(/(que le gusta|que te gusta|sus gustos|tus gustos|que hace en su tiempo|hobby|pasatiempo)/.test(t))return R(['A mí me gusta ','Me encanta '])+v.gusta+'.';
+ if(/(con quien vive|con quien vives|tiene hijos|tienes hijos|su familia|tu familia|es casad|eres casad|tiene novio|tienes novio|tiene nietos)/.test(t))return R(['Vivo ','Pues vivo '])+v.con+'.';
+ if(/(a que se dedica|a que te dedicas|en que trabaja|en que trabajas|que hace usted|que haces(?! con)|su trabajo|tu trabajo|de que trabaja)/.test(t))return 'Pues '+v.hace+'.';
+ if(/(que le gusta|que te gusta|sus gustos|tus gustos|que hace en su tiempo|que haces en tu tiempo|hobby|pasatiempo)/.test(t))return R(['A mí me gusta ','Me encanta ','Pues… '])+v.gusta+'.';
  if(/(por que esta aqui|por que estas aqui|por que vino|por que esta en|por que tomo|por que hace|por que viniste|por que se inscrib|por que entro|que espera|que esperas|para que le sirve)/.test(t))return 'Porque '+v.porque+'.';
  if(/(cuantos anos|que edad)/.test(t))return 'Tengo '+(s.x.match(/\d+/)||['…'])[0]+' años, profe.';
- if(/(como esta|como estas|como amanecio|como amaneciste|como le va|como te va|como se siente)/.test(t))return R(['Bien, profe, gracias. ','Ahí vamos, profe. ','Muy bien, gracias. '])+(HOY[s.id]?'Hoy '+(HOYYO[HOY[s.id]]||'ando bien')+'.':'');
+ if(/(anota|lleva (las )?cuentas|llevas (las )?cuentas|apunta|registra|hace(s)? con (la|su|tu) plata|que hace(s)? con lo que)/.test(t)&&pl.anota)return R(['Pues… ','La verdad, profe, ','Mmm… '])+pl.anota.charAt(0).toLowerCase()+pl.anota.slice(1);
+ if(/(gastos? fijos?|que paga cada mes|que pagas cada mes|cuales son sus gastos|cuales son tus gastos|cuanto paga de|en que se le va|en que se te va)/.test(t)&&pl.fijos)return R(['Pues… ','A ver, profe: ','Uy, '])+pl.fijos.charAt(0).toLowerCase()+pl.fijos.slice(1);
+ if(/(debe|deuda|deudas|prestamo|tarjeta|credito)/.test(t)&&pl.deuda)return R(['Ay, profe… ','Pues sí, ','Jum… '])+pl.deuda.charAt(0).toLowerCase()+pl.deuda.slice(1);
+ if(/(ahorra|ahorras|ahorro|guarda plata|guardas plata|alcancia)/.test(t)&&pl.ahorra)return R(['Pues… ','Algo, profe: ','Poquito: '])+pl.ahorra.charAt(0).toLowerCase()+pl.ahorra.slice(1);
  return null}
 function vidaUnica(s,txt){const v=vidaResp(s,txt);if(!v)return null;return dicho.has(norm(v))?'Como le decía, profe: '+v.charAt(0).toLowerCase()+v.slice(1):v}
 const MOM=[{k:'inicio',n:'Inicio'},{k:'desarrollo',n:'Desarrollo'},{k:'actividad',n:'Actividad'},{k:'cierre',n:'Cierre'},{k:'toda',n:'Toda la clase'}];
@@ -449,7 +595,7 @@ const TIPOS=[{k:'grupo',n:'Trabajo en grupo en clase',d:'Se hace dentro del sal�
 let tipo=null,entregas=[];
 const ESTT={atento:'Atento',distraido:'Distraído',celular:'Con el celular',confundido:'Confundido'};
 const $=i=>document.getElementById(i);
-let hablando=false,pob='mixta',est=[],hechos=new Set(),hist=[],t0=0,tick=null,fase='inicio',sample=null,tts=null,dict=null,ocupado=false;
+let bocaPend=null,hablando=false,pob='mixta',est=[],hechos=new Set(),hist=[],t0=0,tick=null,fase='inicio',sample=null,tts=null,dict=null,ocupado=false;
 const show=id=>{document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));document.documentElement.classList.toggle('en-sal',id==='sal');try{window.scrollTo(0,0)}catch(e){}};
 $('pobs').innerHTML=Object.entries(POB).map(([k,o])=>`<button class="pob" data-k="${k}" aria-pressed="true"><b>${o.n}</b><span>${o.d}</span><span class="quien">${o.e.map(x=>x.n+' ('+x.x.split(',')[0]+')').join(' · ')}</span></button>`).join('');
 const listo=()=>{const f=!pob?'Primero elija una población (paso 1).':!tipo?'Elija el tipo de actividad.':$('act').value.trim().length<=10?'Escriba la actividad.':'';$('entrar').disabled=!!f||$('entrar').dataset.agotado==='1';const x=$('falta');if(x)x.textContent=f};
@@ -481,7 +627,7 @@ const marcar=(ids,porque)=>{for(const id of ids||[]){const r=RUB.find(x=>x.id===
   hechos.add(id);ptsDe[id]=p;motivos[id]=(porque||'')+(tarde?'|tarde':'');logR('+'+p+' · '+r.t+(porque?': '+porque:'')+(tarde?' (fuera de su momento: vale la mitad)':''))}drawRub()};
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 $('entrar').addEventListener('click',()=>{
- est=POB[pob].e.map(s=>({...s,st:s.s,m:null,mute:false}));calma=0;motivos={};iniciarSabotaje();ultFormador=Date.now();hechos=new Set();ptsDe={};trabajando=false;hist=[];fase='inicio';dicho=new Set();HOY={};for(const k in VIDA){const h=VIDA[k].hoy;HOY[k]=h[Math.floor(Math.random()*h.length)]}entregas=[];$('lanzar').disabled=false;$('lanzar').querySelector('span').textContent='Actividad';$('log').textContent='';
+ est=POB[pob].e.map(s=>({...s,st:s.s,m:null,mute:false}));calma=0;motivos={};iniciarSabotaje();ultFormador=Date.now();hechos=new Set();ptsDe={};trabajando=false;hist=[];fase='inicio';dicho=new Set();HOY={};conQuien=null;for(const k in HOYS){const h=HOYS[k];HOY[k]=h[Math.floor(Math.random()*h.length)]}for(const x of est){const h=HOY[x.id];if(h)mente(x).animo=clamp(60+h.a)}entregas=[];$('lanzar').disabled=false;$('lanzar').querySelector('span').textContent='Actividad';$('log').textContent='';
  $('tit').textContent='Aula simulada · '+POB[pob].n;$('pizAct').textContent='Actividad: '+$('act').value.trim().split(/[.:]/)[0];drawEst();drawRub();show('sal');est.forEach(x=>verClip(x.id,clipDe(x.st)));
  t0=Date.now();clearInterval(tick);tick=setInterval(()=>{const sg=Math.round((Date.now()-t0)/1000);$('reloj').textContent=fmt(sg)+' de 30:00';$('reloj').classList.toggle('poco',sg>=AVISO);if(sg===AVISO)chat('Sistema','Le quedan 5 minutos. Es buen momento para verificar, retroalimentar y cerrar con un resumen.');if(sg>=MAXS){clearInterval(tick);chat('Sistema','Se cumplieron los 30 minutos. La clase termina aquí.');setTimeout(()=>$('terminar').click(),1500)}},1000);
  camara();iniciarVida();iniciarGestos();iniciarEspont();esperaSalon();chat('Sistema','Le damos la bienvenida al salón. Sus participantes ya están conectados y lo esperan. Toque el micrófono para hablarles o escríbales aquí. Un buen comienzo es saludar y contarles qué van a aprender hoy.');
@@ -568,14 +714,18 @@ async function hablar(lineas){
   document.querySelectorAll('.est').forEach(x=>x.classList.remove('habla'));
   const el=$('e-'+s.id);el.classList.remove('camoff');
   // La boca se mueve solo mientras suena la voz: el bucle «hablando» entra con la voz y sale con ella
-  if(s.cam&&!(s.sin||[]).includes('mano')){verClip(s.id,'mano');await new Promise(r=>setTimeout(r,1600))}
+  // Tiempo humano: piensa un momento antes de hablar (distinto según la persona y lo que le preguntaron)
+  {const base=(PERSONAS[s.id]||{}).pausa||.8;let pz=typeof l.pausa==='number'?l.pausa:base*(.7+Math.random()*.6);pz=Math.max(.25,Math.min(2.5,pz));if(rapido)pz=.1;
+   if(s.cam&&pz>=1.1&&!(s.sin||[]).includes('mano')&&Math.random()<.5){verClip(s.id,'mano');pz=Math.max(pz,1.6)}
+   await new Promise(r=>setTimeout(r,pz*1000))}
   el.classList.add('habla');
   if(s.mute){if(s.cam)verClip(s.id,'atento');$('g-'+s.id).textContent='Quiere hablar, pero tiene el micrófono silenciado.';await new Promise(r=>setTimeout(r,2200))}
   else{$('g-'+s.id).textContent=l.dice;$('vivo').textContent=s.n+': '+l.dice;
    const boca=()=>{if(s.cam)verClip(s.id,'hablando')};
-   if(tts){if(!tts.conInicio)boca();try{await tts.speak(l.dice,{voice:s.v,language:'es',quien:s.id,alEmpezar:boca})}catch(e){await new Promise(r=>setTimeout(r,1200))}}
+   if(rapido){if(s.cam)verClip(s.id,'hablando');await new Promise(r=>setTimeout(r,250))}
+   else if(tts){if(!tts.conInicio){if(tts.onLine||tts.onState)bocaPend=boca;else boca()}try{await tts.speak(l.dice,{voice:s.v,language:'es',quien:s.id,alEmpezar:boca})}catch(e){await new Promise(r=>setTimeout(r,1200))}}
    else{if(s.cam)verClip(s.id,'atento');await new Promise(r=>setTimeout(r,2400))}}
-  el.classList.remove('habla');if(s.cam)verClip(s.id,clipDe(s.st))}
+  bocaPend=null;el.classList.remove('habla');if(s.cam)verClip(s.id,clipDe(s.st))}
 }
 // reglas locales: se usan si la IA no está disponible
 
@@ -595,16 +745,17 @@ function local(txt){
  const libre=()=>est.filter(x=>!r.reacciones.some(y=>y.id===x.id));
  const dice=(s,txt,st)=>{if(s&&txt&&r.reacciones.length<3&&!r.reacciones.some(y=>y.id===s.id))r.reacciones.push({id:s.id,dice:txt,estado:st||s.st})};
  const at=()=>libre().filter(x=>x.st==='atento'),dis=()=>libre().filter(x=>x.st!=='atento');
- for(const s of activos()){if(nombra(norm(txt),s)){if(s.st!=='atento'||s.id==='gloria')r.cumple.push('todos');const vr=vidaUnica(s,txt);
+ for(const s of activos()){if(nombra(norm(txt),s)||destT.has(s.id)){if(s.st!=='atento'||s.id==='gloria')r.cumple.push('todos');const vr=vidaUnica(s,txt);
   if(vr){dice(s,vr,'atento');continue}
   const tema=/(plata|gast|presupuest|ingres|ahorr|deud|cuenta|mes|sueldo|pago|pagan|arriendo|recibo|fijo|variable|guardar|anota|opina|piensa|cree|ejemplo|entend|estrategia|grupo)/.test(norm(txt));
   if(!tema){dice(s,norm(txt).split(/\s+/).length<3?salida(s):(pick(claseResp(s))||salida(s)),'atento');continue}
   dice(s,s.st==='atento'?pick(claseResp(s)):s.st==='confundido'?pick(['Ay, profe, la verdad no he entendido bien… ¿me lo explica otra vez?','Pues… no estoy segura, profe. ¿Me da un ejemplo?','Uy, profe, ahí me perdí un poquito.'])||salida(s):pick(['Ay, perdón, profe. Sí, aquí estoy. ¿Me repite?','Uy, sí, profe, ¿me repite la pregunta?','Perdón, estaba con el celular. Ya le pongo atención.','Sí, sí, profe, aquí estoy, es que se me fue la señal.'])||salida(s),'atento')}}
+ if(!r.reacciones.length&&clasifica(txt)==='pregunta_uno'){const c=at().concat(dis()).filter(x=>HOY[x.id]);const s=c[Math.floor(Math.random()*c.length)];if(s){const v=vidaResp(s,txt.replace(/\b(tu|su) (dia|semana)\b/i,'tu día'));if(v)dice(s,v,'atento')}}
  if(has('buenos días','buenas tardes','buenas noches','hola','bienvenid','cómo están','como están','cómo les ha ido')){r.cumple.push('saludo');const op=['Buenos días, profe.','Bien, profe, gracias. ¿Y usted cómo está?','Muy bien, profe, aquí juiciosos, jaja.','Bien, bien. Con sueñito, pero bien.','Hola, profe, ¿cómo le va?'].sort(()=>Math.random()-.5);at().slice(0,3).forEach((s,i)=>dice(s,op[i]))}
  if(has('me llamo','mi nombre','soy ','les habla'))r.cumple.push('saludo');
  if(has('objetivo','vamos a aprender','al final de','propósito','aprenderemos','hoy vamos','van a aprender','vamos a ver')){r.cumple.push('objetivo');dice(pick(at()),pick(['Listo, eso me sirve, porque a mí nunca me alcanza.','Ah, bueno. ¿Y eso es difícil?','Me parece bien.']))}
  if(has('qué saben','que saben','alguna vez','cómo lo hacen','como lo hacen','qué hacen','que hacen','qué creen','que creen','quién ha','quien ha','ustedes')){r.cumple.push('previos');dice(pick(at()),pick(['Yo anoto en un cuaderno, pero no sé si eso es un presupuesto.','Yo hago las cuentas en la cabeza nomás.','La verdad no, profe, uno gasta y ya.']))}
- if(has('paso','primero','segundo','luego','por ejemplo','ingreso','gasto','ahorro','fijo','variable')){r.cumple.push('explica');const c=libre().find(x=>x.st==='confundido');if(c)dice(c,pick(['Profe, ¿y qué es un gasto fijo?','No entendí bien la diferencia, ¿me la explica otra vez?']));else if(Math.random()<.5)dice(pick(at()),pick(['O sea que primero se anota lo que entra.','¿Y el arriendo cuenta como gasto fijo?']))}
+ if(clasifica(txt)!=='pregunta_persona'&&has('paso','primero','segundo','luego','por ejemplo','ingreso','gasto','ahorro','fijo','variable')){r.cumple.push('explica');const c=libre().find(x=>x.st==='confundido');if(c)dice(c,pick(['Profe, ¿y qué es un gasto fijo?','No entendí bien la diferencia, ¿me la explica otra vez?']));else if(Math.random()<.5)dice(pick(at()),pick(['O sea que primero se anota lo que entra.','¿Y el arriendo cuenta como gasto fijo?']))}
  if(has('entendieron','quedó claro','quedo claro','me pueden decir','alguien me explica','alguna pregunta','dudas','me cuentan')){r.cumple.push('verifica');dice(pick(at()),pick(['Sí, más o menos.','Yo sí entendí: lo que entra menos lo que sale.','¿Me repite la parte del ahorro?']))}
  if(has('norma','acuerdo','acordemos','pidamos la palabra','levantar la mano','levanten la mano','micrófono','celular en silencio'))r.cumple.push('normas');
  if(has('primero vamos','luego vamos','después vamos','despues vamos','la agenda','minutos para','al final vamos','la ruta'))r.cumple.push('ruta');
@@ -630,15 +781,16 @@ const clamp=v=>Math.max(0,Math.min(100,Math.round(v)));
 function clasifica(txt){const t=norm(txt),w=t.split(/\s+/).length;
  if(/(esperen|un momento|silencio|levanten la mano|dejemos que|respetemos|uno a la vez|por turnos|calma)/.test(t))return 'orden';
  if(/(buenos dias|buenas tardes|buenas noches|hola|bienvenid)/.test(t)&&w<25)return 'saludo';
- if(activos().some(s=>nombra(t,s)))return 'pregunta_persona';
+ if(activos().some(s=>nombra(t,s))||destT.size)return 'pregunta_persona';
+ if(/\b(tu|su) (dia|semana|fin de semana|familia|trabajo|casa)\b|\b(como estas|como esta usted|que hiciste|que hizo usted)\b/.test(t))return 'pregunta_uno';
  if(t.includes('?')||/(que saben|alguien|quien|como les|ustedes que|me cuentan|dudas|entendieron|preguntas)/.test(t))return 'pregunta_grupo';
  if(/(van a|les voy a pedir|formen|en grupos|la actividad)/.test(t))return 'instruccion';
  if(w>=16)return 'explica';return 'charla'}
-const CUPO={saludo:4,pregunta_grupo:3,pregunta_persona:2,charla:2,explica:1,instruccion:1,orden:1,evento:2,espontaneo:1};
+const CUPO={pregunta_uno:1,saludo:4,pregunta_grupo:3,pregunta_persona:2,charla:2,explica:1,instruccion:1,orden:1,evento:2,espontaneo:1};
 function moderar(cands,tipoT,txt){
- const t=norm(txt),ahora=Date.now(),nombrados=new Set(activos().filter(s=>nombra(t,s)).map(s=>s.id));
+ const t=norm(txt),ahora=Date.now(),nombrados=new Set(activos().filter(s=>nombra(t,s)||destT.has(s.id)).map(s=>s.id));
  let cupo=CUPO[tipoT]??2;if(calma>0&&!nombrados.size)cupo=Math.max(1,cupo-1);if((Date.now()-t0)/1000>AVISO&&!nombrados.size)cupo=Math.min(cupo,1);
- const pedido=['saludo','pregunta_grupo','pregunta_persona','charla','evento'].includes(tipoT);
+ const pedido=['saludo','pregunta_grupo','pregunta_persona','pregunta_uno','charla','evento'].includes(tipoT);
  const sal=[];
  for(const c of cands){const s=est.find(e=>e.id===c.id);if(!s||!c.dice||!c.dice.trim())continue;const m=mente(s);if(m.fuera)continue;
   const r=RASGO[s.id]||{reac:.4,tope:2};const nombrado=nombrados.has(s.id);
@@ -660,7 +812,7 @@ const gestosDe=s=>(s.beh||[]).map(k=>k+' ('+(k==='propio'&&s.pr?s.pr:BEHT[k]||k)
 function promptMentes(txt,tipoT,seg,evento){
  return `Eres el motor de un aula simulada para formar formadores. Simulas a ${activos().length} participantes de una clase virtual de 15 a 30 minutos sobre "Cómo hacer un presupuesto personal". Población: ${POB[pob].n}.
 Cada participante es una persona distinta, con su propia mente. Para cada uno tienes su perfil, su ánimo (0 aburrido o molesto, 100 muy animado), cuánto ha entendido del tema (0 nada, 100 todo), su estado y lo que recuerda de la clase:
-${activos().map(s=>{const m=mente(s);return `- ${s.id} | ${s.n}, ${s.x} | ${s.p} | estado: ${s.st}${s.mute?' (micrófono silenciado por el formador)':''} | ánimo ${m.animo} | entiende ${m.entiende} | recuerda: ${m.mem.join(' / ')||'nada aún'} | su vida: vive ${(VIDA[s.id]||{}).vive||'?'}; ${(VIDA[s.id]||{}).con||''}; ${(VIDA[s.id]||{}).hace||''}; le gusta ${(VIDA[s.id]||{}).gusta||''}; está en el curso porque ${(VIDA[s.id]||{}).porque||''} | hoy ${HOY[s.id]||''} | ya dijo en esta clase: ${(m.dijo||[]).join(' / ')||'nada'} | gestos posibles: ${gestosDe(s)}`}).join('\n')}
+${activos().map(s=>{const m=mente(s),v=VIDA[s.id]||{},P=PERSONAS[s.id]||{},pl=P.plata||{},h=HOY[s.id]||{};return `- ${s.id} | ${s.n}, ${s.x} | ${s.p} | estado: ${s.st}${s.mute?' (micrófono silenciado por el formador)':''} | ánimo ${m.animo} | entiende ${m.entiende} | recuerda: ${m.mem.join(' / ')||'nada aún'} | vive ${v.vive||'?'}, ${v.con||''}; ${v.hace||''} | familia: ${P.fam||''} | su pasado: ${P.antes||''} | sueño: ${P.sueño||''} | miedo: ${P.miedo||''} | le gusta: ${P.gusta||v.gusta||''} | opina: ${P.opina||''} | le da pena: ${P.pena||''} | lo hace reír: ${P.rie||''} | con el grupo: ${P.grupo||''} | espera de la clase: ${P.espera||''} | su plata: ${[pl.anota,pl.fijos,pl.deuda,pl.ahorra].filter(Boolean).join(' ')} | cómo habla: ${P.habla||''} | HOY, antes de la clase: ${h.d||''} | ya dijo en esta clase: ${(m.dijo||[]).join(' / ')||'nada'} | gestos posibles: ${gestosDe(s)}`}).join('\n')}
 ${est.filter(s=>mente(s).fuera).length?'Ya no están en la clase (el formador los sacó): '+est.filter(s=>mente(s).fuera).map(s=>s.n).join(', ')+'.':''}
 Actividad que preparó el formador (${TIPOS.find(x=>x.k===tipo).n}): ${$('act').value.slice(0,500)}
 Momento: ${fase}. Tiempo: ${seg} s de un máximo de 1800. ${sab&&sab.n>0&&!sab.fuera?(sab.llamado?est.find(e=>e.id===sab.id).n+' ya recibió un llamado de atención del formador.':est.find(e=>e.id===sab.id).n+' está interrumpiendo y no deja avanzar; los demás lo notan (algunos se incomodan, otros se ríen).'):''} ${calma>0?'El formador acaba de poner orden: el grupo está más calmado y respeta los turnos.':''}
@@ -669,26 +821,37 @@ ${hist.slice(-14).join('\n')}
 
 ${evento?`Acaba de pasar: ${evento}`:`El formador acaba de decir: "${txt.replace(/"/g,"'")}" (tipo de intervención: ${tipoT}).`}
 
-Decide qué haría CADA participante, como personas reales en una videollamada, en español colombiano coloquial y cálido (muletillas como «uy, profe», «pues», «jaja»), frases de máximo 20 palabras, sin repetir frases entre ellos. Reglas de realismo:
+Decide qué haría CADA participante. Son personas de verdad en una videollamada, no asistentes. Reglas de realismo:
+- Hablan como gente corriente de Colombia, cada uno a su manera (mira «cómo habla»): frases cortas, a veces sin terminar, con sus propias muletillas, dudas y autocorrecciones («o sea… no, espere»), sin exagerar ni caricaturizar. Nunca suenan a asistente: nada de listas, frases redondas, definiciones de manual, «excelente pregunta», ni repetir la pregunta del formador.
+- El largo cambia: muchas veces basta «ajá», «sí, profe», «mmm, no sé» o una frase; a veces alguien cuenta una anécdota corta de su vida (máximo 35 palabras). La mayoría de las respuestas son cortas.
+- La emoción se arrastra: el ánimo dura. Si el formador lo regañó, lo trató mal o lo ignoró, queda serio y seco varios turnos (contesta corto, sin chistes); si lo animó o lo nombró con cariño, se suelta. El «HOY» de cada uno pesa en cómo llega (cansado, preocupado, contento) y no cambia durante la clase.
+- Memoria: retoman lo que dijo el formador o un compañero minutos antes, a veces nombrándolo («como dijo Marcela…», «profe, lo de hace rato…»). Nunca se contradicen con lo que ya dijeron de su vida.
+- No todos saben ni están de acuerdo: según «entiende», se equivocan, confunden ingreso con gasto, dicen algo a medias, no están de acuerdo o se distraen. Que no respondan todos bien.
+- Si el formador nombra a alguien (también «doña Rosa», «don Ernesto», «Rosita», «Lucho»…), esa persona SIEMPRE responde, ella y no otro, de lo que le preguntaron, desde su propia vida, con detalles concretos coherentes con su ficha; si le preguntan algo que no está en la ficha, improvisa algo creíble para su edad, oficio y región, o dice que no sabe. Si no oyó (Rosa oye poco), pide que le repitan; nunca se queda callada.
+- Si le preguntan cómo está o cómo estuvo su día, cuenta su HOY con sus palabras (corto si es «¿cómo está?», con detalle si es «¿cómo estuvo su día?»). Las repreguntas («¿y eso por qué?», «¿y ya se siente mejor?», «¿qué pasó?») las contesta la persona con la que el formador venía hablando${conQuien&&destT.has(conQuien.id)?' (ahora: '+(est.find(e=>e.id===conQuien.id)||{}).n+')':''}, profundizando, sin repetir lo que ya contó.
+- Si la pregunta es personal y no nombra a nadie («oye, ¿cómo estuvo tu día?»), contesta UNA sola persona.
 - Mientras el formador explica, casi todos escuchan en silencio; solo hablaría quien tenga una duda real o algo urgente.
-- Si el formador nombra a alguien (también «doña Rosa», «don Ernesto», «Rosita», «Lucho»…), esa persona SIEMPRE responde, ella y no otro, aunque sea una pregunta personal: contesta corto con su vida (dónde vive, con quién, en qué trabaja, qué le gusta, por qué está en el curso), en su estilo, y la clase sigue. Si no entendió (Rosa oye poco), pide que le repitan; nunca se queda callada.
-- Nadie repite una frase que ya dijo él u otro en esta clase; cada respuesta es nueva y suena a esa persona.
-- Espontaneidad: de vez en cuando (no en cada turno) una sola persona puede tener una iniciativa propia corta: un comentario de su vida, un chiste, responderle a un compañero o algo que le pasa ahora (según su «hoy»), con urgencia 2. Nunca varios a la vez ni mientras el formador explica.
+- Nadie repite una frase que ya dijo él u otro en esta clase.
+- Espontaneidad: de vez en cuando (no en cada turno) una sola persona tiene una iniciativa propia corta (un comentario de su vida, un chiste, responderle a un compañero, algo de su HOY), con urgencia 2. Nunca varios a la vez ni mientras el formador explica.
 - Un saludo o una pregunta al grupo la contestan varios, cada uno distinto.
 - Cada uno sigue su perfil: quien es reactivo opina o interrumpe más, pero se calma si el formador pone orden; quien es tímido no habla si no lo invitan con amabilidad; quien está con el celular sigue distraído hasta que lo involucren.
 - Escuchan a los compañeros: pueden apoyar, contradecir o reírse de lo que dijo otro.
+- Trato: los mayores pueden notar si el formador los tutea, pero no lo corrigen.
 - Nadie más se pone a sabotear la clase: la única interrupción fuerte es la que ya se describe arriba, si la hay.
 - Su ánimo y lo que entienden cambian según cómo los trata y explica el formador.
 - "urgencia" es las ganas de hablar ahora: 0 nada, 1 poco, 2 quiere decir algo, 3 necesita hablar (duda fuerte, molestia, algo que le pasa).
-- "gesto" es uno de SUS gestos posibles (solo la clave) si su cuerpo reacciona, o "".
+- "pausa" es cuántos segundos tarda en empezar a hablar, como una persona que piensa: entre 0,3 y 2,5, según la persona (Valentina rápida; Gloria, Rosa y Ernesto más lentos) y la pregunta (algo personal o difícil tarda más; un «sí, profe» casi nada).
+- "gesto" es uno de SUS gestos posibles (solo la clave) si su cuerpo reacciona, y debe ir de acuerdo con lo que siente y dice, o "".
 Además, evalúa SOLO la última intervención del formador y marca en "cumple" las claves de estos pasos que cumplió CLARAMENTE con lo que dijo o hizo (no premies intenciones vagas):
 ${RUB.filter(r=>r.id!=='grupo').map(r=>'- '+r.id+': '+r.d).join('\n')}
 Notas: "explica" exige pasos y un ejemplo concreto; "guiada" es resolver un caso CON el grupo antes de soltarlos; "verifica" no se cumple con un simple «¿entendieron?» y nunca en la misma intervención que "guiada": exige que el formador pida a alguien explicar o resolver solo para ver si entendió; "acompana" solo cuenta mientras los grupos trabajan${trabajando?' (están trabajando AHORA: si el formador responde una duda con una pregunta que los hace pensar, sin darles la respuesta, cumple "acompana")':' (ahora NO están trabajando)'}; "comprueba" se cumple cuando pide a cada uno, o a varios por su nombre, que digan o muestren lo que ya pueden hacer; "todos" es invitar por su nombre a quien está callado o distraído o ajustar la explicación a su necesidad. En "motivo" escribe en una frase corta qué dijo o hizo el formador que lo cumple. En "llamado" pon true solo si en esta intervención el formador le llamó la atención o puso orden a quien estaba interrumpiendo.
-Devuelve SOLO JSON: {"mentes":[{"id":"...","urgencia":0,"dice":"... o vacío","a_quien":"formador o id de un compañero","gesto":"","estado":"atento|distraido|celular|confundido","animo":0,"entiende":0,"nota":"lo que esta persona se lleva de este momento, máximo 12 palabras"}],"cumple":[],"llamado":false,"motivo":"frase corta"}
+Devuelve SOLO JSON: {"mentes":[{"id":"...","urgencia":0,"pausa":0.8,"dice":"... o vacío","a_quien":"formador o id de un compañero","gesto":"","estado":"atento|distraido|celular|confundido","animo":0,"entiende":0,"nota":"lo que esta persona se lleva de este momento, máximo 12 palabras"}],"cumple":[],"llamado":false,"motivo":"frase corta"}
 En "animo" y "entiende" va el CAMBIO (por ejemplo 5 o -10), no el valor nuevo. Incluye a todos los participantes activos.`}
 async function turno(txt,evento){
  if(!txt.trim()&&!evento)return;if(ocupado){turno.cola=(turno.cola||[]).concat(evento?[]:[txt]);return}ocupado=true;
  const seg=Math.round((Date.now()-t0)/1000);
+ destT=new Set();if(!evento){const tn=norm(txt),nm=activos().filter(s=>nombra(tn,s));const sn=tn.replace(/^\(por el chat\)\s*/,'').replace(/[¿?¡!.,]/g,' ').replace(/\s+/g,' ').trim();
+  if(!nm.length&&conQuien&&Date.now()-conQuien.t<90000&&(REPQ.test(sn)||sn.split(' ').length<=4&&/\?|^(y|ah|uy|ay)\b/.test(sn+(txt.includes('?')?'?':'')))){const q=est.find(e=>e.id===conQuien.id);if(q&&!mente(q).fuera)destT.add(q.id)}}
  let tipoT=evento?'evento':clasifica(txt);
  if(!evento){hist.push('Formador: '+txt);$('vivo').textContent='Usted: '+txt;ultFormador=Date.now();
   if(tipoT==='orden'){calma=3;hist.push('[El formador pone orden en la clase]')}else if(calma>0)calma--}
@@ -698,7 +861,7 @@ async function turno(txt,evento){
   if(!r||!Array.isArray(r.mentes)){$('estIA').textContent='La inteligencia no respondió a tiempo: esta vez contestaron con respuestas básicas.';clearTimeout(turno.av);turno.av=setTimeout(()=>{if($('estIA').textContent.startsWith('La inteligencia'))$('estIA').textContent=''},6000)}}
  let cands;
  if(r&&Array.isArray(r.mentes)){actualizaMentes(r.mentes);cands=r.mentes;
-  if(!evento){const tn=norm(txt);for(const s of activos()){if(!nombra(tn,s)||s.mute)continue;let c=cands.find(x=>x.id===s.id);if(!c){c={id:s.id};cands.push(c)}
+  if(!evento){const tn=norm(txt);for(const s of activos()){if(!(nombra(tn,s)||destT.has(s.id))||s.mute)continue;let c=cands.find(x=>x.id===s.id);if(!c){c={id:s.id};cands.push(c)}
    if(!c.dice||!c.dice.trim()||dicho.has(norm(c.dice))){c.dice=vidaUnica(s,txt)||salida(s);c.urgencia=3}}}
   cands=cands.filter(c=>!c.dice||!dicho.has(norm(c.dice)))}
  else{const l=evento?{reacciones:[],cumple:[]}:local(txt);r=l;cands=(l.reacciones||[]).map((x,i)=>({...x,urgencia:x.id&&norm(txt).includes(norm((est.find(e=>e.id===x.id)||{}).n))?3:2-i*.3}));
@@ -709,7 +872,8 @@ async function turno(txt,evento){
  // quienes no hablan pueden reaccionar con el cuerpo (máximo dos gestos a la vez)
  let g=0;for(const c of cands){if(g>=2)break;const s=est.find(e=>e.id===c.id);if(!s||mente(s).fuera||hablan.includes(c)||!c.gesto||!(s.beh||[]).includes(c.gesto))continue;gesto(s,c.gesto);g++}
  for(const c of hablan)if(c.gesto){const s=est.find(e=>e.id===c.id);if(s&&(s.beh||[]).includes(c.gesto))c._g=c.gesto}
- await hablar(hablan.map(c=>({id:c.id,dice:c.dice})));
+ await hablar(hablan.map(c=>({id:c.id,dice:c.dice,pausa:c.pausa})));
+ if(!evento){const nmb=activos().filter(s=>nombra(norm(txt),s)||destT.has(s.id));if(nmb.length===1)conQuien={id:nmb[0].id,t:Date.now()};else if(hablan.length===1&&tipoT==='pregunta_uno')conQuien={id:hablan[0].id,t:Date.now()};else if(nmb.length>1||tipoT==='pregunta_grupo'||tipoT==='saludo')conQuien=null}
  if(!evento&&seg>90&&!turno.ev1){turno.ev1=1;const s=activos().find(x=>x.st==='atento'&&x.id!=='valentina');if(s){setEst(s.id,s.id==='rosa'?'confundido':'celular');logR('Situación: '+s.n+' perdió el hilo.')}}
  ocupado=false;if(turno.cola&&turno.cola.length){const n=turno.cola.shift();setTimeout(()=>turno(n),300)}
 }
@@ -796,6 +960,14 @@ const finUpd=()=>{$('finPts').textContent=p100()+' de 100';$('finAp').textConten
 $('calif').addEventListener('input',()=>{if(!entregas.length)return;const ok=entregas.every((x,i)=>$('f'+i).value.trim().length>15&&$('n'+i).value!=='');if(ok){hechos.add('retro');ptsDe.retro=RUB.find(r=>r.id==='retro').p;motivos.retro='calificó y retroalimentó cada entrega'}else hechos.delete('retro');finUpd()});
 $('copiar').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(hist.join('\n'));e.target.textContent='Copiada'}catch(x){e.target.textContent='No se pudo copiar'}});
 $('otra').addEventListener('click',()=>{$('enviar').disabled=false;$('envEst').textContent='';show('ini')});
+// Revisión automática de la clase desde el marco que la contiene (la usa el equipo de TvetLABS para probar el aula)
+window.addEventListener('message',e=>{const d=e.data;if(!d||typeof d!=='object'||!d.tvetPrueba)return;const resp=x=>{try{e.source.postMessage(Object.assign({tvetResp:d.id||1},x),'*')}catch(_){}};
+ try{if(d.tvetPrueba==='rapido'){rapido=!!d.v;resp({ok:true})}
+ else if(d.tvetPrueba==='decir'){$('txt').value=String(d.txt||'');$('frm').requestSubmit();resp({ok:true})}
+ else if(d.tvetPrueba==='clic'){const b=document.querySelector(d.sel);if(b)b.click();resp({ok:!!b})}
+ else if(d.tvetPrueba==='valor'){const b=document.querySelector(d.sel);if(b){b.value=d.v;b.dispatchEvent(new Event('input',{bubbles:true}));b.dispatchEvent(new Event('change',{bubbles:true}))}resp({ok:!!b})}
+ else if(d.tvetPrueba==='estado'){resp({hist:hist.slice(),ocupado,cola:(turno.cola||[]).length,hechos:[...hechos],p:p100(),motivos,sal:$('sal').classList.contains('on'),ia:!!sample,hoy:Object.fromEntries(Object.entries(HOY).map(([k,v])=>[k,v.d])),mentes:est.map(x=>({id:x.id,animo:(x.m||{}).animo,entiende:(x.m||{}).entiende,fuera:(x.m||{}).fuera,mem:(x.m||{}).mem})),sab,fase})}
+ else if(d.tvetPrueba==='final'){resp({fin:$('finItems').innerText,pts:$('finPts').textContent,ap:$('finAp').textContent})}}catch(err){resp({error:String(err)})}});
 // envío de evidencia
 let db=null,assets=null,user=null;
 (async()=>{try{db=await claude.use('db')}catch(e){}})();
@@ -834,7 +1006,10 @@ function pcAbrir(t){PC.el.hidden=false;PC.el.classList.remove('va');PC.bar.style
  (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>sube(null));
  gente.forEach(s=>{if(!s.cam){sube(s);return}fetch(s.cam+'-atento.mp4').then(r=>r.blob()).catch(()=>{}).finally(()=>sube(s))});
  setTimeout(cierra,15000)})();
-function esperaSalon(){pcAbrir('Entrando al salón…');pcGente(est);let fin=false;const t1=Date.now();
+// En escritorio, los diez participantes y el formador caben a la vista, como en una videollamada
+function ajustaRejilla(){const g=$('ests');if(!g)return;if(innerWidth<=1100){g.style.gridTemplateColumns='';return}g.classList.remove('compacta');for(const n of [5,6]){g.style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;if(g.scrollHeight<=g.clientHeight+2)return}g.classList.add('compacta')}
+addEventListener('resize',()=>{clearTimeout(ajustaRejilla.t);ajustaRejilla.t=setTimeout(ajustaRejilla,150)});
+function esperaSalon(){setTimeout(ajustaRejilla,50);setTimeout(ajustaRejilla,800);pcAbrir('Entrando al salón…');pcGente(est);let fin=false;const t1=Date.now();
  const mira=()=>{if(fin)return;let ok=0;for(const s of est){const v=document.querySelector(`#e-${s.id} .cam video.on`);const y=!s.cam||(v&&v.readyState>=3);if(y){ok++;$('pc-'+s.id)?.classList.add('ya')}}
   PC.bar.style.width=Math.round(ok/est.length*100)+'%';PC.t.textContent=ok<est.length?'Sus participantes se están conectando · '+ok+' de '+est.length:'Todos conectados. ¡Adelante!';
   if(ok>=est.length||Date.now()-t1>10000){fin=true;setTimeout(pcFin,500)}else setTimeout(mira,250)};mira()}
@@ -852,7 +1027,7 @@ const webTts=()=>{if(!window.speechSynthesis)return null;
   const lista=gen.length?gen:pool;if(lista.length)u.voice=lista[i%lista.length];u.lang=u.voice?u.voice.lang:'es-CO';
   const viejo=VIEJ.includes(q);u.pitch=(f?1.15:.85)+((i%5)-2)*.05-(viejo?.08:0);u.rate=viejo?.9:1+((i%3)-1)*.06;
   u.onstart=()=>{if(o.alEmpezar)o.alEmpezar()};u.onend=res;u.onerror=res;speechSynthesis.speak(u)}),stop:()=>speechSynthesis.cancel(),conInicio:true}};
-(async()=>{try{tts=await claude.use('tts')}catch(e){}if(!tts)tts=webTts()})();
+(async()=>{try{tts=await claude.use('tts')}catch(e){}if(!tts)tts=webTts();else{const ya=()=>{if(bocaPend){const b=bocaPend;bocaPend=null;b()}};try{tts.onLine&&tts.onLine(ya)}catch(e){}try{tts.onState&&tts.onState(({state})=>{if(state==='speaking')ya()})}catch(e){}}})();
 (async()=>{try{dict=await claude.use('dictation')}catch(e){}if(!dict)dict=webDict();if(!dict)return;
  const m=$('mic');m.disabled=false;m.title='';
  if(dict.web){
