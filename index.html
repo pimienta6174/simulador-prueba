@@ -19,6 +19,12 @@ h1,h2{font-family:Jost,sans-serif;font-weight:600;line-height:1.1;margin:0}
 .scr.on{display:flex}
 /* inicio */
 #ini{overflow:auto;padding:24px 16px}
+/* páginas de texto en el flujo normal: así el dedo desplaza la página también dentro de un marco en el celular */
+html:not(.en-sal){height:auto;overflow-y:auto}html:not(.en-sal) body{height:auto;min-height:100%;overflow:visible;touch-action:pan-y}
+#ini.scr.on,#fin.scr.on{position:static;inset:auto;display:block;overflow:visible;min-height:100vh}
+.rubprev p+p{margin-top:13px}
+.aviso-basico{border-left:0;color:#8A3B2A}
+.entrar-bar{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px 13px;padding:13px 16px calc(13px + env(safe-area-inset-bottom));margin:0 -16px;background:var(--bg);border-top:2px solid #222;box-shadow:0 -6px 18px #0000001a}
 #ini .wrap{max-width:860px;margin:auto;display:grid;gap:18px}
 #ini h1{font-size:clamp(30px,5vw,44px)}
 #ini p{margin:0;color:var(--mut);max-width:65ch}
@@ -309,7 +315,9 @@ header{background:var(--card);border-bottom:2px solid var(--ink)}
 <section class="oport" aria-labelledby="oportT"><div class="op-cuadros" id="opCuadros" aria-hidden="true"></div><div><h2 id="oportT">Usted tiene 3 oportunidades para dar su clase</h2>
 <p id="opQueda">Le quedan 3 de 3.</p>
 <p>Una oportunidad se cuenta en el momento en que entra al salón y empieza su clase, así que entre cuando tenga lista su planeación y un lugar tranquilo. Si se le cae el internet o algo falla de nuestro lado, esa clase no se le descuenta. Si después de las tres quiere volver a intentarlo, puede pedir oportunidades adicionales, que tienen un costo.</p></div></section>
-<div><button class="pri" id="entrar" disabled>Entrar al salón</button> <span class="nota" id="falta"></span></div>
+<p class="rp-tiempo" id="reqCuaderno">Para entrar al salón debe tener completa la planeación de su clase en el Cuaderno del formador. En esta copia de prueba puede entrar sin ella.</p>
+<p class="rp-tiempo aviso-basico" id="avisoBasico" hidden>En esta página de prueba los participantes no tienen inteligencia artificial: contestan con respuestas básicas, así que pueden sonar más simples que en la versión final del diplomado.</p>
+<div class="entrar-bar"><button class="pri" id="entrar" disabled>Entrar al salón</button> <span class="nota" id="falta"></span></div>
 <p><button class="sec" id="verRev" type="button">Ver los gestos de cada participante, uno por uno</button></p>
 <div id="rev" hidden role="dialog" aria-modal="true" aria-labelledby="revT"><div class="caja">
 <h2 id="revT">Los gestos de cada participante</h2>
@@ -390,6 +398,33 @@ const POB={
   {id:'rosa',cam:'rosa/rosa',n:'Rosa',x:'68 años, jubilada',p:'Muy dispuesta y amable, pero oye poco: si el formador habla rápido o no repite, pide que repita.',s:'atento',c:'#8C6A2E',v:'airy',beh:["hombros", "menton", "propio", "pulgar", "risa"],pr:"se acomoda las gafas"},
   {id:'ernesto',cam:'ernesto/ernesto',n:'Ernesto',x:'72 años, campesino',p:'Desconfía de lo nuevo. Cuenta anécdotas de la finca y cuestiona si eso es necesario.',s:'atento',c:'#222222',v:'rounded',pr:"se acomoda el sombrero"}]}
 };
+
+// Vida de cada participante: lo que recuerda de sí mismo y contesta si le preguntan
+const VIDA={
+ valentina:{al:['vale','valen'],vive:'en Bosa, Bogotá',con:'con mi mamá y mi hermanito de 9 años',hace:'estoy en once en el colegio y los sábados ayudo en la tienda de mi tía',gusta:'bailar y hacer videos para TikTok',porque:'quiero aprender a manejar la plata para cuando entre a la universidad',hoy:['está feliz porque sacó buena nota en matemáticas','tiene afán porque luego va donde su tía']},
+ mateo:{al:['mateito','teo'],vive:'en Soacha',con:'con mi papá y mi abuela',hace:'estudio en la tarde y a veces ayudo a mi papá en el taller de motos',gusta:'el fútbol y los videojuegos',porque:'mi papá me inscribió, dice que me sirve',hoy:['está aburrido y con sueño','anda pendiente de un partido en el celular']},
+ daniela:{al:['dani'],vive:'en Kennedy',con:'con mi novio, en un apartaestudio',hace:'soy auxiliar de bodega en una distribuidora',gusta:'salir a comer y ver series',porque:'me endeudé con la tarjeta y quiero salir de eso',hoy:['viene del turno y tiene hambre','está contenta porque mañana le pagan']},
+ jhon:{al:['jhoncito','john','yon'],vive:'en Usme',con:'con mi esposa y mi hija de 3 años',hace:'soy mensajero en moto, me pagan por días',gusta:'la moto y el fútbol, soy hincha de Millonarios',porque:'nunca sé cuánto me entra al mes y quiero organizarme por la niña',hoy:['está pendiente de un pedido que le pueden asignar','está tranquilo, hoy no tuvo tantos domicilios']},
+ marcela:{al:['marce','mar'],vive:'en Suba',con:'con mis dos hijos adolescentes',hace:'soy cajera en un supermercado',gusta:'cocinar y escuchar salsa',porque:'manejo plata todo el día y en la casa nunca me alcanza',hoy:['está algo cansada pero con ganas','está preocupada por el recibo de la luz']},
+ luis:{al:['lucho','don luis','señor luis'],vive:'en Engativá',con:'con mi esposa; mis hijos ya se fueron de la casa',hace:'soy operario en una fábrica de empaques, en turno de noche',gusta:'el ciclismo y arreglar cosas de la casa',porque:'la empresa lo pidió y yo quiero ahorrar para el techo de la casa',hoy:['viene muy cansado del turno','está de buen genio porque hoy descansa']},
+ wilson:{al:['don wilson','señor wilson','wilsito'],vive:'en Fontibón',con:'con mi esposa y mi suegra',hace:'soy conductor de un camión de reparto hace 20 años',gusta:'el tejo y la música carranguera',porque:'mi esposa me dijo que viniera, yo llevo las cuentas en la cabeza',hoy:['está escéptico pero de buen humor','acaba de llegar de una ruta larga']},
+ gloria:{al:['doña gloria','señora gloria','gloriecita'],vive:'en Ciudad Bolívar',con:'con mi nieta, que tiene 12 años',hace:'trabajo en servicios generales en una oficina',gusta:'las plantas y las novelas',porque:'quiero que la plata me alcance para el colegio de mi nieta',hoy:['está nerviosa porque no se le da hablar','está tranquila y con ganas de aprender']},
+ rosa:{al:['doña rosa','señora rosa','rosita','doña rosita'],vive:'en Chapinero, en el mismo barrio hace 40 años',con:'sola, con mi gatica Mota; mis hijas me visitan los domingos',hace:'soy jubilada, fui modista toda la vida',gusta:'coser, la misa y hablar con las vecinas',porque:'la pensión no me alcanza y no quiero pedirles a mis hijas',hoy:['está contenta de que la incluyan','tiene los audífonos con poca batería']},
+ ernesto:{al:['don ernesto','señor ernesto','ernestico'],vive:'en una vereda de Fusagasugá, en la finca',con:'con mi señora; los hijos viven en Bogotá',hace:'soy campesino, siembro café y plátano',gusta:'la finca, el radio y contar historias',porque:'mi hija me conectó, dice que me sirve para la cosecha',hoy:['está de buen genio y con ganas de contar cosas','desconfía y está algo impaciente']}};
+const HOYYO={"está feliz porque sacó buena nota en matemáticas": "ando feliz porque saqué buena nota en matemáticas", "tiene afán porque luego va donde su tía": "tengo afán porque después voy donde mi tía", "está aburrido y con sueño": "ando con sueño", "anda pendiente de un partido en el celular": "ando pendiente de un partido", "viene del turno y tiene hambre": "vengo del turno y con hambre", "está contenta porque mañana le pagan": "ando contenta porque mañana me pagan", "está pendiente de un pedido que le pueden asignar": "ando pendiente de un pedido que me pueden mandar", "está tranquilo, hoy no tuvo tantos domicilios": "ando tranquilo, hoy no tuve tantos domicilios", "está algo cansada pero con ganas": "ando cansadita, pero con ganas", "está preocupada por el recibo de la luz": "ando preocupada por el recibo de la luz", "viene muy cansado del turno": "vengo muy cansado del turno", "está de buen genio porque hoy descansa": "ando de buen genio porque hoy descanso", "está escéptico pero de buen humor": "ando de buen humor", "acaba de llegar de una ruta larga": "acabo de llegar de una ruta larga", "está nerviosa porque no se le da hablar": "ando nerviosa, a mí no se me da hablar", "está tranquila y con ganas de aprender": "ando tranquila y con ganas de aprender", "está contenta de que la incluyan": "ando contenta de que me tengan en cuenta", "tiene los audífonos con poca batería": "tengo los audífonos con poca batería", "está de buen genio y con ganas de contar cosas": "ando de buen genio", "desconfía y está algo impaciente": "ando algo impaciente"};
+let HOY={},dicho=new Set();window.__aula={get hist(){return hist}};
+const nombres=s=>[s.n].concat((VIDA[s.id]||{}).al||[]);
+const nombra=(t,s)=>nombres(s).some(n=>new RegExp('(^|[^a-z])'+norm(n).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-z]|$)').test(t));
+function vidaResp(s,txt){const v=VIDA[s.id];if(!v)return null;const t=norm(txt);const R=a=>a[Math.floor(Math.random()*a.length)];
+ if(/(donde vive|de donde es|de donde eres|donde vives|en que barrio|de que parte|de donde nos)/.test(t))return R(['Yo vivo ','Vivo ','Pues vivo '])+v.vive+'.';
+ if(/(con quien vive|con quien vives|tiene hijos|tienes hijos|su familia|tu familia|es casad|eres casad)/.test(t))return R(['Vivo ','Pues vivo '])+v.con+'.';
+ if(/(a que se dedica|a que te dedicas|en que trabaja|en que trabajas|que hace usted|que haces|su trabajo|tu trabajo|de que trabaja)/.test(t))return 'Pues '+v.hace+'.';
+ if(/(que le gusta|que te gusta|sus gustos|tus gustos|que hace en su tiempo|hobby|pasatiempo)/.test(t))return R(['A mí me gusta ','Me encanta '])+v.gusta+'.';
+ if(/(por que esta aqui|por que estas aqui|por que vino|por que esta en|por que tomo|por que hace|por que viniste|por que se inscrib|por que entro|que espera|que esperas|para que le sirve)/.test(t))return 'Porque '+v.porque+'.';
+ if(/(cuantos anos|que edad)/.test(t))return 'Tengo '+(s.x.match(/\d+/)||['…'])[0]+' años, profe.';
+ if(/(como esta|como estas|como amanecio|como amaneciste|como le va|como te va|como se siente)/.test(t))return R(['Bien, profe, gracias. ','Ahí vamos, profe. ','Muy bien, gracias. '])+(HOY[s.id]?'Hoy '+(HOYYO[HOY[s.id]]||'ando bien')+'.':'');
+ return null}
+function vidaUnica(s,txt){const v=vidaResp(s,txt);if(!v)return null;return dicho.has(norm(v))?'Como le decía, profe: '+v.charAt(0).toLowerCase()+v.slice(1):v}
 const MOM=[{k:'inicio',n:'Inicio'},{k:'desarrollo',n:'Desarrollo'},{k:'actividad',n:'Actividad'},{k:'cierre',n:'Cierre'},{k:'toda',n:'Toda la clase'}];
 const MO={inicio:0,desarrollo:1,actividad:2,cierre:3};
 const RUB=[
@@ -415,7 +450,7 @@ let tipo=null,entregas=[];
 const ESTT={atento:'Atento',distraido:'Distraído',celular:'Con el celular',confundido:'Confundido'};
 const $=i=>document.getElementById(i);
 let hablando=false,pob='mixta',est=[],hechos=new Set(),hist=[],t0=0,tick=null,fase='inicio',sample=null,tts=null,dict=null,ocupado=false;
-const show=id=>{document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id))};
+const show=id=>{document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));document.documentElement.classList.toggle('en-sal',id==='sal');try{window.scrollTo(0,0)}catch(e){}};
 $('pobs').innerHTML=Object.entries(POB).map(([k,o])=>`<button class="pob" data-k="${k}" aria-pressed="true"><b>${o.n}</b><span>${o.d}</span><span class="quien">${o.e.map(x=>x.n+' ('+x.x.split(',')[0]+')').join(' · ')}</span></button>`).join('');
 const listo=()=>{const f=!pob?'Primero elija una población (paso 1).':!tipo?'Elija el tipo de actividad.':$('act').value.trim().length<=10?'Escriba la actividad.':'';$('entrar').disabled=!!f||$('entrar').dataset.agotado==='1';const x=$('falta');if(x)x.textContent=f};
 $('pobs').addEventListener('click',e=>{const b=e.target.closest('.pob');if(!b)return;pob=b.dataset.k;document.querySelectorAll('.pob').forEach(x=>x.setAttribute('aria-pressed',x===b));listo()});
@@ -446,7 +481,7 @@ const marcar=(ids,porque)=>{for(const id of ids||[]){const r=RUB.find(x=>x.id===
   hechos.add(id);ptsDe[id]=p;motivos[id]=(porque||'')+(tarde?'|tarde':'');logR('+'+p+' · '+r.t+(porque?': '+porque:'')+(tarde?' (fuera de su momento: vale la mitad)':''))}drawRub()};
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 $('entrar').addEventListener('click',()=>{
- est=POB[pob].e.map(s=>({...s,st:s.s,m:null,mute:false}));calma=0;motivos={};iniciarSabotaje();ultFormador=Date.now();hechos=new Set();ptsDe={};trabajando=false;hist=[];fase='inicio';entregas=[];$('lanzar').disabled=false;$('lanzar').querySelector('span').textContent='Actividad';$('log').textContent='';
+ est=POB[pob].e.map(s=>({...s,st:s.s,m:null,mute:false}));calma=0;motivos={};iniciarSabotaje();ultFormador=Date.now();hechos=new Set();ptsDe={};trabajando=false;hist=[];fase='inicio';dicho=new Set();HOY={};for(const k in VIDA){const h=VIDA[k].hoy;HOY[k]=h[Math.floor(Math.random()*h.length)]}entregas=[];$('lanzar').disabled=false;$('lanzar').querySelector('span').textContent='Actividad';$('log').textContent='';
  $('tit').textContent='Aula simulada · '+POB[pob].n;$('pizAct').textContent='Actividad: '+$('act').value.trim().split(/[.:]/)[0];drawEst();drawRub();show('sal');est.forEach(x=>verClip(x.id,clipDe(x.st)));
  t0=Date.now();clearInterval(tick);tick=setInterval(()=>{const sg=Math.round((Date.now()-t0)/1000);$('reloj').textContent=fmt(sg)+' de 30:00';$('reloj').classList.toggle('poco',sg>=AVISO);if(sg===AVISO)chat('Sistema','Le quedan 5 minutos. Es buen momento para verificar, retroalimentar y cerrar con un resumen.');if(sg>=MAXS){clearInterval(tick);chat('Sistema','Se cumplieron los 30 minutos. La clase termina aquí.');setTimeout(()=>$('terminar').click(),1500)}},1000);
  camara();iniciarVida();iniciarGestos();iniciarEspont();esperaSalon();chat('Sistema','Le damos la bienvenida al salón. Sus participantes ya están conectados y lo esperan. Toque el micrófono para hablarles o escríbales aquí. Un buen comienzo es saludar y contarles qué van a aprender hoy.');
@@ -528,7 +563,7 @@ function finDescargas(){const d=$('descargas');d.innerHTML='';
 $('verRub').addEventListener('click',()=>{verPanel('rub');if(matchMedia('(max-width:820px)').matches)$('rub').classList.toggle('ver')});
 async function hablar(lineas){
  for(const l of lineas){const s=est.find(x=>x.id===l.id);if(!s||!l.dice||(s.m&&s.m.fuera))continue;
-  hist.push(s.n+': '+l.dice);
+  hist.push(s.n+': '+l.dice);dicho.add(norm(l.dice));{const m=mente(s);(m.dijo=m.dijo||[]).push(l.dice.slice(0,80));if(m.dijo.length>4)m.dijo.shift()}
   if(!s.cam&&Math.random()<.6){chat(s.n,l.dice);$('g-'+s.id).textContent='(escribió en el chat)';await new Promise(r=>setTimeout(r,900));continue}
   document.querySelectorAll('.est').forEach(x=>x.classList.remove('habla'));
   const el=$('e-'+s.id);el.classList.remove('camoff');
@@ -543,16 +578,28 @@ async function hablar(lineas){
   el.classList.remove('habla');if(s.cam)verClip(s.id,clipDe(s.st))}
 }
 // reglas locales: se usan si la IA no está disponible
+
+function salida(s){const R=a=>{const f=a.filter(x=>!dicho.has(norm(x)));return (f.length?f:a)[Math.floor(Math.random()*(f.length?f:a).length)]};
+ if(s.id==='rosa')return R(['¿Perdón, profe? No le oí bien, ¿me repite despacito?','Ay, mijo, se me cortó. ¿Qué me preguntó?','Espere, profe, que tengo los audífonos bajitos… ¿me repite?']);
+ if(s.id==='ernesto')return R(['¿Cómo así, profe? Explíqueme eso más clarito.','Jum, esa no se la entendí, profe.']);
+ if(s.id==='mateo')return R(['¿Ah? ¿Qué, profe?','Eh… ¿cómo así?']);
+ if(s.id==='gloria')return R(['Ay, profe, perdón, no le entendí bien…','¿Me lo pregunta otra vez, profe? Es que me puse nerviosa.']);
+ return R(['Uy, profe, ¿cómo así? No le entendí bien la pregunta.','¿Me repite, profe? Creo que no le entendí.','Jaja, ¿cómo así, profe? ¿Me lo pregunta otra vez?'])}
+function claseResp(s){const v=VIDA[s.id]||{};const h=(v.hace||'').replace(/^(soy|estoy|trabajo|estudio)\s/,'');
+ return [`Pues yo, que ${v.hace||'trabajo'}, nunca he anotado bien lo que gasto.`,`En mi caso ${v.porque?'vine porque '+v.porque:'quiero aprender'}, profe.`,'Yo creo que primero hay que saber cuánto le entra a uno.','La verdad, profe, uno gasta y ya, no lleva cuentas.','Yo anoto algunas cosas, pero se me olvidan las pequeñas.','Eso de separar lo fijo me sirve, profe.']}
 function local(txt){
  const est=activos();
  const t=txt.toLowerCase(),r={reacciones:[],cumple:[],fase};
  const has=(...w)=>w.some(x=>t.includes(x));
- const pick=a=>a[Math.floor(Math.random()*a.length)];
+ const pick=a=>{const f=(a||[]).filter(x=>x&&(typeof x!=='string'||(!dicho.has(norm(x))&&!r.reacciones.some(y=>y.dice===x))));return f.length?f[Math.floor(Math.random()*f.length)]:null};
  const libre=()=>est.filter(x=>!r.reacciones.some(y=>y.id===x.id));
- const dice=(s,txt,st)=>{if(s&&r.reacciones.length<3)r.reacciones.push({id:s.id,dice:txt,estado:st||s.st})};
+ const dice=(s,txt,st)=>{if(s&&txt&&r.reacciones.length<3&&!r.reacciones.some(y=>y.id===s.id))r.reacciones.push({id:s.id,dice:txt,estado:st||s.st})};
  const at=()=>libre().filter(x=>x.st==='atento'),dis=()=>libre().filter(x=>x.st!=='atento');
- for(const s of est){if(t.includes(s.n.toLowerCase())){if(s.st!=='atento'||s.id==='gloria')r.cumple.push('todos');
-  dice(s,s.st==='atento'?pick(['Sí, profe, yo en mi casa anoto lo que gasto, pero a veces se me olvida.','Pues yo creo que primero hay que saber cuánto le entra a uno.','Yo nunca he hecho uno, la verdad.']):pick(['Ay, perdón, profe. Sí, aquí estoy.','Uy, sí, profe, ¿me repite la pregunta?','Perdón, estaba con el celular. Ya le pongo atención.']),'atento')}}
+ for(const s of activos()){if(nombra(norm(txt),s)){if(s.st!=='atento'||s.id==='gloria')r.cumple.push('todos');const vr=vidaUnica(s,txt);
+  if(vr){dice(s,vr,'atento');continue}
+  const tema=/(plata|gast|presupuest|ingres|ahorr|deud|cuenta|mes|sueldo|pago|pagan|arriendo|recibo|fijo|variable|guardar|anota|opina|piensa|cree|ejemplo|entend|estrategia|grupo)/.test(norm(txt));
+  if(!tema){dice(s,salida(s),'atento');continue}
+  dice(s,s.st==='atento'?pick(claseResp(s)):s.st==='confundido'?pick(['Ay, profe, la verdad no he entendido bien… ¿me lo explica otra vez?','Pues… no estoy segura, profe. ¿Me da un ejemplo?','Uy, profe, ahí me perdí un poquito.'])||salida(s):pick(['Ay, perdón, profe. Sí, aquí estoy. ¿Me repite?','Uy, sí, profe, ¿me repite la pregunta?','Perdón, estaba con el celular. Ya le pongo atención.','Sí, sí, profe, aquí estoy, es que se me fue la señal.'])||salida(s),'atento')}}
  if(has('buenos días','buenas tardes','buenas noches','hola','bienvenid','cómo están','como están','cómo les ha ido')){r.cumple.push('saludo');const op=['Buenos días, profe.','Bien, profe, gracias. ¿Y usted cómo está?','Muy bien, profe, aquí juiciosos, jaja.','Bien, bien. Con sueñito, pero bien.','Hola, profe, ¿cómo le va?'].sort(()=>Math.random()-.5);at().slice(0,3).forEach((s,i)=>dice(s,op[i]))}
  if(has('me llamo','mi nombre','soy ','les habla'))r.cumple.push('saludo');
  if(has('objetivo','vamos a aprender','al final de','propósito','aprenderemos','hoy vamos','van a aprender','vamos a ver')){r.cumple.push('objetivo');dice(pick(at()),pick(['Listo, eso me sirve, porque a mí nunca me alcanza.','Ah, bueno. ¿Y eso es difícil?','Me parece bien.']))}
@@ -583,13 +630,13 @@ const clamp=v=>Math.max(0,Math.min(100,Math.round(v)));
 function clasifica(txt){const t=norm(txt),w=t.split(/\s+/).length;
  if(/(esperen|un momento|silencio|levanten la mano|dejemos que|respetemos|uno a la vez|por turnos|calma)/.test(t))return 'orden';
  if(/(buenos dias|buenas tardes|buenas noches|hola|bienvenid)/.test(t)&&w<25)return 'saludo';
- if(activos().some(s=>t.includes(norm(s.n))))return 'pregunta_persona';
+ if(activos().some(s=>nombra(t,s)))return 'pregunta_persona';
  if(t.includes('?')||/(que saben|alguien|quien|como les|ustedes que|me cuentan|dudas|entendieron|preguntas)/.test(t))return 'pregunta_grupo';
  if(/(van a|les voy a pedir|formen|en grupos|la actividad)/.test(t))return 'instruccion';
  if(w>=16)return 'explica';return 'charla'}
 const CUPO={saludo:4,pregunta_grupo:3,pregunta_persona:2,charla:2,explica:1,instruccion:1,orden:1,evento:2,espontaneo:1};
 function moderar(cands,tipoT,txt){
- const t=norm(txt),ahora=Date.now(),nombrados=new Set(activos().filter(s=>t.includes(norm(s.n))).map(s=>s.id));
+ const t=norm(txt),ahora=Date.now(),nombrados=new Set(activos().filter(s=>nombra(t,s)).map(s=>s.id));
  let cupo=CUPO[tipoT]??2;if(calma>0&&!nombrados.size)cupo=Math.max(1,cupo-1);if((Date.now()-t0)/1000>AVISO&&!nombrados.size)cupo=Math.min(cupo,1);
  const pedido=['saludo','pregunta_grupo','pregunta_persona','charla','evento'].includes(tipoT);
  const sal=[];
@@ -613,7 +660,7 @@ const gestosDe=s=>(s.beh||[]).map(k=>k+' ('+(k==='propio'&&s.pr?s.pr:BEHT[k]||k)
 function promptMentes(txt,tipoT,seg,evento){
  return `Eres el motor de un aula simulada para formar formadores. Simulas a ${activos().length} participantes de una clase virtual de 15 a 30 minutos sobre "Cómo hacer un presupuesto personal". Población: ${POB[pob].n}.
 Cada participante es una persona distinta, con su propia mente. Para cada uno tienes su perfil, su ánimo (0 aburrido o molesto, 100 muy animado), cuánto ha entendido del tema (0 nada, 100 todo), su estado y lo que recuerda de la clase:
-${activos().map(s=>{const m=mente(s);return `- ${s.id} | ${s.n}, ${s.x} | ${s.p} | estado: ${s.st}${s.mute?' (micrófono silenciado por el formador)':''} | ánimo ${m.animo} | entiende ${m.entiende} | recuerda: ${m.mem.join(' / ')||'nada aún'} | gestos posibles: ${gestosDe(s)}`}).join('\n')}
+${activos().map(s=>{const m=mente(s);return `- ${s.id} | ${s.n}, ${s.x} | ${s.p} | estado: ${s.st}${s.mute?' (micrófono silenciado por el formador)':''} | ánimo ${m.animo} | entiende ${m.entiende} | recuerda: ${m.mem.join(' / ')||'nada aún'} | su vida: vive ${(VIDA[s.id]||{}).vive||'?'}; ${(VIDA[s.id]||{}).con||''}; ${(VIDA[s.id]||{}).hace||''}; le gusta ${(VIDA[s.id]||{}).gusta||''}; está en el curso porque ${(VIDA[s.id]||{}).porque||''} | hoy ${HOY[s.id]||''} | ya dijo en esta clase: ${(m.dijo||[]).join(' / ')||'nada'} | gestos posibles: ${gestosDe(s)}`}).join('\n')}
 ${est.filter(s=>mente(s).fuera).length?'Ya no están en la clase (el formador los sacó): '+est.filter(s=>mente(s).fuera).map(s=>s.n).join(', ')+'.':''}
 Actividad que preparó el formador (${TIPOS.find(x=>x.k===tipo).n}): ${$('act').value.slice(0,500)}
 Momento: ${fase}. Tiempo: ${seg} s de un máximo de 1800. ${sab&&sab.n>0&&!sab.fuera?(sab.llamado?est.find(e=>e.id===sab.id).n+' ya recibió un llamado de atención del formador.':est.find(e=>e.id===sab.id).n+' está interrumpiendo y no deja avanzar; los demás lo notan (algunos se incomodan, otros se ríen).'):''} ${calma>0?'El formador acaba de poner orden: el grupo está más calmado y respeta los turnos.':''}
@@ -624,7 +671,10 @@ ${evento?`Acaba de pasar: ${evento}`:`El formador acaba de decir: "${txt.replace
 
 Decide qué haría CADA participante, como personas reales en una videollamada, en español colombiano coloquial y cálido (muletillas como «uy, profe», «pues», «jaja»), frases de máximo 20 palabras, sin repetir frases entre ellos. Reglas de realismo:
 - Mientras el formador explica, casi todos escuchan en silencio; solo hablaría quien tenga una duda real o algo urgente.
-- Si el formador nombra a alguien, esa persona responde. Un saludo o una pregunta al grupo la contestan varios, cada uno distinto.
+- Si el formador nombra a alguien (también «doña Rosa», «don Ernesto», «Rosita», «Lucho»…), esa persona SIEMPRE responde, ella y no otro, aunque sea una pregunta personal: contesta corto con su vida (dónde vive, con quién, en qué trabaja, qué le gusta, por qué está en el curso), en su estilo, y la clase sigue. Si no entendió (Rosa oye poco), pide que le repitan; nunca se queda callada.
+- Nadie repite una frase que ya dijo él u otro en esta clase; cada respuesta es nueva y suena a esa persona.
+- Espontaneidad: de vez en cuando (no en cada turno) una sola persona puede tener una iniciativa propia corta: un comentario de su vida, un chiste, responderle a un compañero o algo que le pasa ahora (según su «hoy»), con urgencia 2. Nunca varios a la vez ni mientras el formador explica.
+- Un saludo o una pregunta al grupo la contestan varios, cada uno distinto.
 - Cada uno sigue su perfil: quien es reactivo opina o interrumpe más, pero se calma si el formador pone orden; quien es tímido no habla si no lo invitan con amabilidad; quien está con el celular sigue distraído hasta que lo involucren.
 - Escuchan a los compañeros: pueden apoyar, contradecir o reírse de lo que dijo otro.
 - Nadie más se pone a sabotear la clase: la única interrupción fuerte es la que ya se describe arriba, si la hay.
@@ -644,12 +694,16 @@ async function turno(txt,evento){
   if(tipoT==='orden'){calma=3;hist.push('[El formador pone orden en la clase]')}else if(calma>0)calma--}
  let r=null;
  if(sample){$('estIA').textContent=evento?'Los participantes reaccionan…':'Los participantes están pensando…';
-  try{r=await sample.json(promptMentes(txt,tipoT,seg,evento),{modelTier:'default'})}catch(e){r=null;if(e&&e.code==='not_granted')sample=null;$('estIA').textContent='Sin IA: el simulador usa reglas básicas.'}}
+  try{r=await sample.json(promptMentes(txt,tipoT,seg,evento),{modelTier:'default'})}catch(e){r=null;if(e&&e.code==='not_granted')sample=null}
+  if(!r||!Array.isArray(r.mentes)){$('estIA').textContent='La inteligencia no respondió a tiempo: esta vez contestaron con respuestas básicas.';clearTimeout(turno.av);turno.av=setTimeout(()=>{if($('estIA').textContent.startsWith('La inteligencia'))$('estIA').textContent=''},6000)}}
  let cands;
- if(r&&Array.isArray(r.mentes)){actualizaMentes(r.mentes);cands=r.mentes}
+ if(r&&Array.isArray(r.mentes)){actualizaMentes(r.mentes);cands=r.mentes;
+  if(!evento){const tn=norm(txt);for(const s of activos()){if(!nombra(tn,s)||s.mute)continue;let c=cands.find(x=>x.id===s.id);if(!c){c={id:s.id};cands.push(c)}
+   if(!c.dice||!c.dice.trim()||dicho.has(norm(c.dice))){c.dice=vidaUnica(s,txt)||salida(s);c.urgencia=3}}}
+  cands=cands.filter(c=>!c.dice||!dicho.has(norm(c.dice)))}
  else{const l=evento?{reacciones:[],cumple:[]}:local(txt);r=l;cands=(l.reacciones||[]).map((x,i)=>({...x,urgencia:x.id&&norm(txt).includes(norm((est.find(e=>e.id===x.id)||{}).n))?3:2-i*.3}));
   if(evento){const o=activos().filter(x=>x.st==='atento');const y=o[Math.floor(Math.random()*o.length)];if(y)cands=[{id:y.id,urgencia:2,dice:['Uy… bueno, sigamos, profe.','Jum, bueno, ¿en qué íbamos?','Ay, pobre. Bueno, profe, siga.'][Math.floor(Math.random()*3)]}]}}
- if(sample)$('estIA').textContent='';
+ if(sample&&r&&Array.isArray(r.mentes))$('estIA').textContent='';
   if(!evento){let c=(r.cumple||[]).filter(k=>k!=='grupo');if(c.includes('guiada')&&c.includes('verifica')&&!hechos.has('guiada'))c=c.filter(k=>k!=='verifica');if(sample&&r&&Array.isArray(r.mentes)){const l=local(txt);const seg=['normas','ruta','acompana','comprueba'];const ex=((l&&l.cumple)||[]).filter(k=>seg.includes(k)&&!c.includes(k));if(ex.length){c=c.concat(ex);if(!r.motivo)r.motivo='Lo dijo con palabras claras: '+txt.slice(0,80)}}marcar(c,r.motivo);revisaLlamado(txt,r)}
  const hablan=moderar(cands,tipoT,txt||'');
  // quienes no hablan pueden reaccionar con el cuerpo (máximo dos gestos a la vez)
@@ -681,7 +735,7 @@ async function saboAct(){if(!sab||sab.fuera||!$('sal').classList.contains('on'))
  if(despues){setTimeout(()=>{if(!mente(x).fuera){sacar(x,'moderador');logR('El moderador retiró a '+x.n+': siguió interrumpiendo después del llamado de atención.')}},2500);return}
  if(sab.n<3)sabT=setTimeout(saboAct,(45+Math.random()*20)*1000)}
 function revisaLlamado(txt,r){if(!sab||sab.n<1||sab.llamado||sab.fuera)return;const x=est.find(e=>e.id===sab.id);if(!x)return;const t=norm(txt);
- const nombra=t.includes(norm(x.n)),orden=/(respet|por favor|permit|dej[ae]|escuch|silencio|calma|esper|turno|atencion|interrump|concentr|apag|guard|despues|en privado|hablamos)/.test(t);
+ const nombraX=nombra(t,x),orden=/(respet|por favor|permit|dej[ae]|escuch|silencio|calma|esper|turno|atencion|interrump|concentr|apag|guard|despues|en privado|hablamos)/.test(t);
  if((nombra&&orden)||clasifica(txt)==='orden'||(r&&r.llamado===true)){sab.llamado=true;clearTimeout(sabT);marcar(['grupo'],'le llamó la atención a '+x.n+' cuando no dejaba avanzar');hist.push('[El formador le llama la atención a '+x.n+']');
   if(Math.random()<.5)sabT=setTimeout(saboAct,(50+Math.random()*30)*1000);else{const m=mente(x);m.mem.push('el formador me llamó la atención; mejor me calmo')}}}
 window.__sim.sabo=()=>{clearTimeout(sabT);return saboAct()};window.__sim.estado=()=>({sab,hechos:[...hechos],p:p100()});
@@ -785,7 +839,7 @@ function esperaSalon(){pcAbrir('Entrando al salón…');pcGente(est);let fin=fal
   PC.bar.style.width=Math.round(ok/est.length*100)+'%';PC.t.textContent=ok<est.length?'Sus participantes se están conectando · '+ok+' de '+est.length:'Todos conectados. ¡Adelante!';
   if(ok>=est.length||Date.now()-t1>10000){fin=true;setTimeout(pcFin,500)}else setTimeout(mira,250)};mira()}
 // capacidades
-(async()=>{try{sample=await claude.use('sample')}catch(e){}if(!sample)$('estIA').textContent='Sin IA: el simulador usa reglas básicas.'})();
+(async()=>{try{sample=await claude.use('sample')}catch(e){}if(!sample){$('estIA').textContent='Respuestas básicas: en esta página los participantes no usan inteligencia artificial.';$('avisoBasico').hidden=false}})();
 
 // Respaldo fuera del visor de Claude: voz a texto y voces del navegador
 const webDict=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;return {web:true,SR}};
