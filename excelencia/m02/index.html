@@ -918,15 +918,26 @@ html body .mm,html body .guia{align-items:flex-start!important}
 .ra.ra-ver-sit .sit.ra-con .ra-resp>*,.ra.ra-ver-sit .sit.ra-con .ra-resp>* *{visibility:hidden!important}
 .ra .ra-ver{flex:none;background:none;border:0;padding:4px 0;margin:-4px 0;font:700 14px/1 var(--t-mono);color:var(--teal-d,#0f766e);text-decoration:underline;text-underline-offset:3px;cursor:pointer;visibility:hidden}
 .ra.ra-con-act .ra-ver{visibility:visible}
+.ra .resultado-tb{margin:0}
+.ra .resultado-tb .guia{display:flex;flex-direction:row;align-items:flex-start;gap:12px;margin:0}
+.ra .resultado-tb .tbit.mini{width:64px;height:88px;padding:6px;flex:none;margin:0}
+.ra .resultado-tb .globo{flex:1;margin:0;padding:10px 14px;box-shadow:4px 4px 0 #1F2649!important}
+.ra .resultado-tb .globo::before,.ra .resultado-tb .globo::after{display:none}
+.ra .resultado-tb .globo .quien{margin-bottom:2px}
+.ra .resultado-tb .globo p{margin:0}
+.ra .ra-sit>*:first-child,.ra .ra-sit>[hidden]+*,.ra .ra-sit .situacion:first-child{margin-top:0}
+.ra .ra-zona{align-items:start}
 .ra .ej-cab{flex-wrap:nowrap}
 .ra .ej-cab .pract-k{white-space:nowrap;flex:none}
 .ra .sit,.ra .paso-fin{margin-top:0!important}
 .ra .paso-fin{box-sizing:border-box}
-.ra .ra-fila .paso{margin-bottom:12px}
-.ra .ra-pie{margin-top:12px}
+
+.ra .ra-pie{margin-top:12px;display:grid}
+.ra .ra-pie>*{grid-area:1/1;align-self:start}
+.ra .ra-pie .paso-fin .fb-t{margin:0}
 .ra .ra-pie>.paso-sig[hidden]{display:inline-block!important;visibility:hidden}
 .ra .ra-pie>.paso-sig{margin:0}
-@media (max-width:400px){.ra .instr{line-height:1.45}.ra .opciones .op{padding:10px 12px;font-size:16px;line-height:1.3;gap:10px}.ra .opciones{gap:8px}}
+@media (max-width:400px){.ra .paso-sig{min-height:44px;padding-top:8px;padding-bottom:8px}.ra .opciones .op{line-height:1.25!important}.ra .resultado-tb .guia{gap:8px}.ra .resultado-tb .tbit.mini{width:50px;height:68px;padding:4px}.ra .resultado-tb .globo{padding:8px 12px}.ra .resultado-tb .globo p:not(.quien){font-size:15.5px;line-height:1.33}.ra .ra-fila{margin:2px 0 10px}.ra .ra-fila .paso{margin:0!important}.ra .guia.pp-jairo{margin-top:0!important;margin-bottom:10px!important}.ra .pp-jairo .guia-busto{width:52px;height:52px}.ra .pp-jairo .globo{font-size:15px!important;line-height:1.3!important;padding:8px 12px!important}.ra .pp-fig,.ra .pp-fig.ob-fig{width:84px!important;height:84px!important}.ra .pp-fig svg{max-width:72px!important;max-height:64px!important}.ra .instr{line-height:1.45}.ra .opciones .op{padding:10px 12px;font-size:16px;line-height:1.3;gap:10px}.ra .opciones{gap:8px}}
 </style></head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -1079,7 +1090,7 @@ html body .mm,html body .guia{align-items:flex-start!important}
         <div class="ej-cab"><p class="pract-k">Ejercicio 2 de 6</p><p class="dur-fila dur-ej"><span class="dur-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8" fill="#FFFDF6" stroke="currentColor" stroke-width="2.2"/><path d="M12 8.6V13l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 2.8h5M12 2.8v2.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="dur-tx"><span class="dur-k">Duración estimada</span><span class="dur-v">2 minutos</span></span></p></div><h3>¿A qué hora sale?</h3> <p class="instr instr-ini">Aquí va a practicar la regla del viaje más 15 minutos. Lea la situación y toque la hora a la que debe salir.</p>
         <p class="situacion">Tiene una cita a las 3:00 p. m. El viaje hasta la casa del cliente dura 35 minutos. Use la regla de la tarjeta 2: viaje más 15 minutos.</p>
         <fieldset class="opciones"><legend class="saltar">¿A qué hora sale?</legend><button class="op" type="button" aria-pressed="false" data-r="sal0"><span class="l">A</span><span>2:55 p. m.</span></button><button class="op" type="button" aria-pressed="false" data-r="sal1"><span class="l">B</span><span>2:25 p. m.</span></button><button class="op" type="button" aria-pressed="false" data-r="sal2"><span class="l">C</span><span>2:10 p. m.</span></button></fieldset>
-        <div aria-live="polite"><div class="resultado mal" id="sal0" hidden><span class="k">No exactamente</span><p>Así llega 30 minutos tarde: el viaje dura 35 minutos y no le quedó margen.</p></div><div class="resultado mal" id="sal1" hidden><span class="k">No exactamente</span><p>Llega justo a las 3:00 si nada sale mal. Pero si hay trancón, ya va tarde: falta el margen de 15 minutos.</p></div><div class="resultado bien" id="sal2" hidden><span class="k">Así es</span><p>Eso es: 35 minutos de viaje más 15 de margen son 50 minutos. Saliendo a las 2:10 llega con tiempo, aunque algo se complique.</p></div></div>
+        <div aria-live="polite"><div class="resultado-tb mal" id="sal0" hidden><div class="guia"><figure class="tbit mini"><svg viewBox="186 893 2507 3588" aria-hidden="true" focusable="false"><use href="#gtbsaludo"/></svg></figure><div class="globo g-izq"><p class="quien">T-bit</p><p>No exactamente. Así llega 30 minutos tarde: el viaje dura 35 minutos y no le quedó margen.</p></div></div></div><div class="resultado-tb mal" id="sal1" hidden><div class="guia"><figure class="tbit mini"><svg viewBox="186 893 2507 3588" aria-hidden="true" focusable="false"><use href="#gtbsaludo"/></svg></figure><div class="globo g-izq"><p class="quien">T-bit</p><p>No exactamente. Llega justo a las 3:00 si nada sale mal. Pero si hay trancón, ya va tarde: falta el margen de 15 minutos.</p></div></div></div><div class="resultado-tb bien" id="sal2" hidden><div class="guia"><figure class="tbit mini"><svg viewBox="186 893 2507 3588" aria-hidden="true" focusable="false"><use href="#gtbsaludo"/></svg></figure><div class="globo g-izq"><p class="quien">T-bit</p><p>Eso es: 35 minutos de viaje más 15 de margen son 50 minutos. Saliendo a las 2:10 llega con tiempo, aunque algo se complique.</p></div></div></div></div>
       </div>
       <p>Ese es el método. Ahora pruebe si distingue las ideas falsas que mucha gente tiene sobre la disciplina.</p>
       <div class="pract" id="p2">
@@ -1173,9 +1184,9 @@ html body .mm,html body .guia{align-items:flex-start!important}
             <button class="op" type="button" aria-pressed="false" data-r="rc"><span class="l">C</span><span>Lo remato rápido y mal, y salgo sin avisar.</span></button>
           </fieldset>
           <div aria-live="polite">
-            <div class="resultado mal" id="ra" hidden><span class="k">Riesgo con el tiempo</span><p>Gana tiempo hoy. Si ese detalle falla después, el cliente no sabrá por qué, solo que el trabajo quedó mal, y no lo recomendará.</p></div>
-            <div class="resultado bien" id="rb" hidden><span class="k">Respuesta profesional</span><p>El trabajo queda bien hecho y nadie se queda esperando sin saber qué pasa. No es lo más cómodo, pero es lo que hace que lo recomienden.</p></div>
-            <div class="resultado mal" id="rc" hidden><span class="k">Doble riesgo</span><p>Trabajo mal hecho y cliente sin aviso. Juntos, casi garantizan un mal comentario.</p></div>
+            <div class="resultado-tb mal" id="ra" hidden><div class="guia"><figure class="tbit mini"><svg viewBox="186 893 2507 3588" aria-hidden="true" focusable="false"><use href="#gtbsaludo"/></svg></figure><div class="globo g-izq"><p class="quien">T-bit</p><p>Riesgo con el tiempo. Gana tiempo hoy. Si ese detalle falla después, el cliente no sabrá por qué, solo que el trabajo quedó mal, y no lo recomendará.</p></div></div></div>
+            <div class="resultado-tb bien" id="rb" hidden><div class="guia"><figure class="tbit mini"><svg viewBox="186 893 2507 3588" aria-hidden="true" focusable="false"><use href="#gtbsaludo"/></svg></figure><div class="globo g-izq"><p class="quien">T-bit</p><p>Respuesta profesional. El trabajo queda bien hecho y nadie se queda esperando sin saber qué pasa. No es lo más cómodo, pero es lo que hace que lo recomienden.</p></div></div></div>
+            <div class="resultado-tb mal" id="rc" hidden><div class="guia"><figure class="tbit mini"><svg viewBox="186 893 2507 3588" aria-hidden="true" focusable="false"><use href="#gtbsaludo"/></svg></figure><div class="globo g-izq"><p class="quien">T-bit</p><p>Doble riesgo. Trabajo mal hecho y cliente sin aviso. Juntos, casi garantizan un mal comentario.</p></div></div></div>
           </div>
         </div>
         <div class="sit" data-sit="2">
@@ -1187,9 +1198,9 @@ html body .mm,html body .guia{align-items:flex-start!important}
             <button class="op" type="button" aria-pressed="false" data-r="rf"><span class="l">C</span><span>Le cobro una visita y veo qué sale.</span></button>
           </fieldset>
           <div aria-live="polite">
-            <div class="resultado mal" id="rd" hidden><span class="k">Riesgo</span><p>Si algo sale mal, Doña Marta pierde plata y usted pierde la clienta. Aprender está bien, pero no con el trabajo de un cliente que confió en que usted sí sabía.</p></div>
-            <div class="resultado bien" id="re" hidden><span class="k">Respuesta profesional</span><p>Decir con honestidad lo que no maneja genera confianza. Doña Marta lo vuelve a llamar para lo que sí sabe hacer, y quien la atienda sabrá que usted la recomendó.</p></div>
-            <div class="resultado mal" id="rf" hidden><span class="k">Doble riesgo</span><p>Cobra por algo que no va a poder resolver y la clienta se queda sin solución. Es la forma más rápida de que no lo recomienden.</p></div>
+            <div class="resultado-tb mal" id="rd" hidden><div class="guia"><figure class="tbit mini"><svg viewBox="186 893 2507 3588" aria-hidden="true" focusable="false"><use href="#gtbsaludo"/></svg></figure><div class="globo g-izq"><p class="quien">T-bit</p><p>Riesgo. Si algo sale mal, Doña Marta pierde plata y usted pierde la clienta. Aprender está bien, pero no con el trabajo de un cliente que confió en que usted sí sabía.</p></div></div></div>
+            <div class="resultado-tb bien" id="re" hidden><div class="guia"><figure class="tbit mini"><svg viewBox="186 893 2507 3588" aria-hidden="true" focusable="false"><use href="#gtbsaludo"/></svg></figure><div class="globo g-izq"><p class="quien">T-bit</p><p>Respuesta profesional. Decir con honestidad lo que no maneja genera confianza. Doña Marta lo vuelve a llamar para lo que sí sabe hacer, y quien la atienda sabrá que usted la recomendó.</p></div></div></div>
+            <div class="resultado-tb mal" id="rf" hidden><div class="guia"><figure class="tbit mini"><svg viewBox="186 893 2507 3588" aria-hidden="true" focusable="false"><use href="#gtbsaludo"/></svg></figure><div class="globo g-izq"><p class="quien">T-bit</p><p>Doble riesgo. Cobra por algo que no va a poder resolver y la clienta se queda sin solución. Es la forma más rápida de que no lo recomienden.</p></div></div></div>
           </div>
         </div>
         <button type="button" class="btn-s paso-sig" hidden>Siguiente</button>
@@ -1991,7 +2002,7 @@ Y al final me manda una nota de voz con un caso suyo. Eso sí: aquí nadie llega
 (function(){[].forEach.call(document.querySelectorAll('.vt-b'),function(b){b.addEventListener('click',function(){b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')==='true'?'false':'true')})});
 var p=document.getElementById('psal');if(!p)return;[].forEach.call(p.querySelectorAll('.op'),function(b){b.addEventListener('click',function(){
 [].forEach.call(p.querySelectorAll('.op'),function(x){x.setAttribute('aria-pressed',String(x===b))});
-[].forEach.call(p.querySelectorAll('.resultado'),function(r){r.hidden=r.id!==b.dataset.r})})})})();
+[].forEach.call(p.querySelectorAll('.resultado,.resultado-tb'),function(r){r.hidden=r.id!==b.dataset.r})})})})();
 </script>
 <style>
 /* Prácticas reales (cámara y voz) en una ventana dentro del módulo */
@@ -2110,8 +2121,12 @@ function arma(c){if(c.querySelector(':scope>.ej-mano')||c.parentElement&&c.paren
  if(window.IntersectionObserver)new IntersectionObserver(function(en){if(en[0].isIntersecting){pon();setTimeout(pon,450);setTimeout(pon,1200)}}).observe(c);c.addEventListener('animationend',pon);c.addEventListener('transitionend',pon)}
 function todo(){[].forEach.call(document.querySelectorAll('.pract,.video-intro'),arma)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',todo);else todo()})();</script><script id="resp-arriba-js">
-(function(){var IDS=["p4"];
-function arma(P){P.classList.add('ra');var sits=[].slice.call(P.querySelectorAll('.sit'));
+(function(){var IDS=["psal", "p4"];
+function arma(P){P.classList.add('ra');
+ if(!P.querySelector('.sit')){var fs0=P.querySelector('fieldset.opciones');if(!fs0)return;var lv=fs0.nextElementSibling,st=fs0.previousElementSibling;var w0=document.createElement('div');w0.className='sit';fs0.parentNode.insertBefore(w0,st&&st.classList.contains('situacion')?st:fs0);if(st&&st.classList.contains('situacion'))w0.appendChild(st);w0.appendChild(fs0);if(lv&&lv.querySelector('.resultado,.resultado-tb'))w0.appendChild(lv);
+  if(!P.querySelector('.paso')){var pp=document.createElement('p');pp.className='paso';pp.textContent='Situación';pp.style.visibility='hidden';w0.parentNode.insertBefore(pp,w0)}}
+ [].forEach.call(P.querySelectorAll('img[loading=lazy]'),function(i){i.loading='eager'});
+ var sits=[].slice.call(P.querySelectorAll('.sit'));
  var paso=P.querySelector('.paso');var v=document.createElement('button');v.type='button';v.className='ra-ver';
  var fila=document.createElement('div');fila.className='ra-fila';paso.parentNode.insertBefore(fila,paso);fila.appendChild(paso);fila.appendChild(v);
  function vis(){for(var i=0;i<sits.length;i++)if(!sits[i].hidden)return sits[i];return null}
@@ -2127,14 +2142,18 @@ function arma(P){P.classList.add('ra');var sits=[].slice.call(P.querySelectorAll
   new MutationObserver(est).observe(live,{subtree:true,attributes:true,attributeFilter:['hidden']});
   new MutationObserver(function(){P.classList.remove('ra-ver-sit');rotula();act()}).observe(sit,{attributes:true,attributeFilter:['hidden']});est();});
  var sig=P.querySelector('.paso-sig'),fin=P.querySelector('.paso-fin'),pie=null;
- if(sig){pie=document.createElement('div');pie.className='ra-pie';sig.parentNode.insertBefore(pie,sig);pie.appendChild(sig);if(fin)pie.parentNode.insertBefore(fin,pie)}
+ if(sig){pie=document.createElement('div');pie.className='ra-pie';sig.parentNode.insertBefore(pie,sig);pie.appendChild(sig);if(fin)pie.appendChild(fin)}
+ var MX=0;function finl(){if(!fin||!pie||fin.hidden)return;if(vis()){if(fin.parentNode!==pie)pie.appendChild(fin);fin.style.minHeight=''}else{if(fin.nextSibling!==pie)pie.parentNode.insertBefore(fin,pie);fin.style.minHeight=MX+'px'}}
+ if(fin)new MutationObserver(finl).observe(fin,{attributes:true,attributeFilter:['hidden']});
  function mide(){var est=sits.map(function(s){return s.hidden}),mx=0;
   sits.forEach(function(s){s.style.minHeight=''});
   sits.forEach(function(s,k){sits.forEach(function(x,j){x.hidden=j!==k});mx=Math.max(mx,s.getBoundingClientRect().height)});
-  sits.forEach(function(s,k){s.hidden=est[k];s.style.minHeight=mx+'px'});if(fin)fin.style.minHeight=mx+'px';cabe()}
+  sits.forEach(function(s,k){s.hidden=est[k];s.style.minHeight=mx+'px'});MX=mx;finl();cabe()}
  function cabe(){v.style.display='';if(paso.scrollWidth>paso.clientWidth+1)v.style.display='none'}
  new MutationObserver(cabe).observe(paso,{childList:true,characterData:true,subtree:true});
- rotula();mide();var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(mide,150)});if(document.fonts)document.fonts.ready.then(mide);}
+ function centra(){var h=P.querySelector(':scope>.ej-mano'),s=vis();if(!h||!s||h.style.display==='none')return;var o=s.querySelector('.op');if(!o)return;var a=P.getBoundingClientRect(),b=o.getBoundingClientRect();var x=Math.round(b.left+b.width/2-a.left)+'px',y=Math.round(b.top+b.height/2-a.top)+'px';if(h.style.left!==x)h.style.left=x;if(h.style.top!==y)h.style.top=y}
+ var hm=P.querySelector(':scope>.ej-mano');if(hm)new MutationObserver(centra).observe(hm,{attributes:true,attributeFilter:['style']});
+ rotula();mide();centra();setTimeout(centra,600);var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(mide,150)});if(document.fonts)document.fonts.ready.then(mide);P.addEventListener('load',function(e){if(e.target.tagName==='IMG'){clearTimeout(t);t=setTimeout(mide,60)}},true);}
 function ini(){IDS.forEach(function(id){var P=document.getElementById(id);if(P&&!P.classList.contains('ra'))arma(P)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini();})();
 </script></body>

@@ -1179,7 +1179,44 @@ html body .ej-aire{padding-right:54px!important}
 @media (prefers-reduced-motion:reduce){html body .ej-mano{animation:none}}
 /* Personaje al lado de su globo: arriba, a la altura del globo, no al fondo */
 html body .mm,html body .guia{align-items:flex-start!important}
-</style><style id="datos-fila">.portada .datos li:first-child{flex:none}.portada .datos li:first-child .t,.portada .datos li:first-child .v{white-space:nowrap}.portada .datos li+li{flex:1;min-width:0}@media (max-width:400px){.portada .datos{gap:22px}.portada .datos .v{font-size:20px}}</style></head>
+</style><style id="datos-fila">.portada .datos li:first-child{flex:none}.portada .datos li:first-child .t,.portada .datos li:first-child .v{white-space:nowrap}.portada .datos li+li{flex:1;min-width:0}@media (max-width:400px){.portada .datos{gap:22px}.portada .datos .v{font-size:20px}}</style><style id="resp-arriba-css">
+.ra .ra-fila{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:nowrap}
+.ra .ra-fila .paso{flex:1;min-width:0;white-space:nowrap}
+.ra .ra-fila{overflow:hidden}
+.ra .ra-zona{display:grid;margin-bottom:12px}
+.ra .ra-zona>.ra-sit,.ra .ra-zona>.ra-resp{grid-area:1/1;min-width:0}
+.ra .ra-sit>:last-child{margin-bottom:0}
+.ra .ra-resp{display:grid;align-content:start}
+.ra .ra-resp>*{grid-area:1/1;min-width:0}
+.ra .ra-resp>[hidden]{display:block!important;visibility:hidden}
+.ra .ra-resp>[hidden] *{visibility:hidden!important}
+.ra .ra-resp .resultado,.ra .ra-resp .resultado-tb{margin:0}
+.ra .sit.ra-con .ra-sit{visibility:hidden}
+.ra.ra-ver-sit .sit.ra-con .ra-sit{visibility:visible}
+.ra.ra-ver-sit .sit.ra-con .ra-resp>*,.ra.ra-ver-sit .sit.ra-con .ra-resp>* *{visibility:hidden!important}
+.ra .ra-ver{flex:none;background:none;border:0;padding:4px 0;margin:-4px 0;font:700 14px/1 var(--t-mono);color:var(--teal-d,#0f766e);text-decoration:underline;text-underline-offset:3px;cursor:pointer;visibility:hidden}
+.ra.ra-con-act .ra-ver{visibility:visible}
+.ra .resultado-tb{margin:0}
+.ra .resultado-tb .guia{display:flex;flex-direction:row;align-items:flex-start;gap:12px;margin:0}
+.ra .resultado-tb .tbit.mini{width:64px;height:88px;padding:6px;flex:none;margin:0}
+.ra .resultado-tb .globo{flex:1;margin:0;padding:10px 14px;box-shadow:4px 4px 0 #1F2649!important}
+.ra .resultado-tb .globo::before,.ra .resultado-tb .globo::after{display:none}
+.ra .resultado-tb .globo .quien{margin-bottom:2px}
+.ra .resultado-tb .globo p{margin:0}
+.ra .ra-sit>*:first-child,.ra .ra-sit>[hidden]+*,.ra .ra-sit .situacion:first-child{margin-top:0}
+.ra .ra-zona{align-items:start}
+.ra .ej-cab{flex-wrap:nowrap}
+.ra .ej-cab .pract-k{white-space:nowrap;flex:none}
+.ra .sit,.ra .paso-fin{margin-top:0!important}
+.ra .paso-fin{box-sizing:border-box}
+
+.ra .ra-pie{margin-top:12px;display:grid}
+.ra .ra-pie>*{grid-area:1/1;align-self:start}
+.ra .ra-pie .paso-fin .fb-t{margin:0}
+.ra .ra-pie>.paso-sig[hidden]{display:inline-block!important;visibility:hidden}
+.ra .ra-pie>.paso-sig{margin:0}
+@media (max-width:400px){.ra .paso-sig{min-height:44px;padding-top:8px;padding-bottom:8px}.ra .opciones .op{line-height:1.25!important}.ra .resultado-tb .guia{gap:8px}.ra .resultado-tb .tbit.mini{width:50px;height:68px;padding:4px}.ra .resultado-tb .globo{padding:8px 12px}.ra .resultado-tb .globo p:not(.quien){font-size:15.5px;line-height:1.33}.ra .ra-fila{margin:2px 0 10px}.ra .ra-fila .paso{margin:0!important}.ra .guia.pp-jairo{margin-top:0!important;margin-bottom:10px!important}.ra .pp-jairo .guia-busto{width:52px;height:52px}.ra .pp-jairo .globo{font-size:15px!important;line-height:1.3!important;padding:8px 12px!important}.ra .pp-fig,.ra .pp-fig.ob-fig{width:84px!important;height:84px!important}.ra .pp-fig svg{max-width:72px!important;max-height:64px!important}.ra .instr{line-height:1.45}.ra .opciones .op{padding:10px 12px;font-size:16px;line-height:1.3;gap:10px}.ra .opciones{gap:8px}}
+</style></head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <div class="proto" role="note">Prototipo de plantilla para revisión interna. Por aprobar, no publicar.</div>
@@ -1301,19 +1338,19 @@ html body .mm,html body .guia{align-items:flex-start!important}
         <div class="sit" data-sit="1">
           <p class="situacion">Wilmer cierra cada trabajo distinto, según se acuerde. Nunca ha tenido una lista.</p>
           <fieldset class="opciones"><legend class="saltar">¿Qué le faltó?</legend><button class="op" type="button" aria-pressed="false" data-r="qf10"><span class="l">A</span><span>Le faltó un estándar.</span></button><button class="op" type="button" aria-pressed="false" data-r="qf11"><span class="l">B</span><span>Le faltó sostenerlo.</span></button></fieldset>
-          <div aria-live="polite"><div class="resultado bien" id="qf10" hidden><span class="k">Así es</span><p>Sin una forma fija de cerrar, cada día depende de la memoria.</p></div><div class="resultado mal" id="qf11" hidden><span class="k">No exactamente</span><p>No hay nada que sostener: Wilmer nunca ha tenido una forma fija de cerrar. Le faltó el estándar.</p></div></div>
+          <div aria-live="polite"><div class="resultado-tb bien" id="qf10" hidden><div class="guia"><figure class="tbit mini"><svg viewBox="186 893 2507 3588" aria-hidden="true" focusable="false"><use href="#gtbsaludo"/></svg></figure><div class="globo g-izq"><p class="quien">T-bit</p><p>Así es. Sin una forma fija de cerrar, cada día depende de la memoria.</p></div></div></div><div class="resultado-tb mal" id="qf11" hidden><div class="guia"><figure class="tbit mini"><svg viewBox="186 893 2507 3588" aria-hidden="true" focusable="false"><use href="#gtbsaludo"/></svg></figure><div class="globo g-izq"><p class="quien">T-bit</p><p>No hay nada que sostener: Wilmer nunca ha tenido una forma fija de cerrar. Le faltó el estándar.</p></div></div></div></div>
         </div><div class="sit" data-sit="2">
           <p class="situacion">Marta tiene su lista pegada en la caja, pero hace un mes que no la revisa.</p>
           <fieldset class="opciones"><legend class="saltar">¿Qué le faltó?</legend><button class="op" type="button" aria-pressed="false" data-r="qf20"><span class="l">A</span><span>Le faltó un estándar.</span></button><button class="op" type="button" aria-pressed="false" data-r="qf21"><span class="l">B</span><span>Le faltó sostenerlo.</span></button></fieldset>
-          <div aria-live="polite"><div class="resultado mal" id="qf20" hidden><span class="k">No exactamente</span><p>El estándar existe: la lista está pegada. Lo que se perdió fue usarla.</p></div><div class="resultado bien" id="qf21" hidden><span class="k">Así es</span><p>La lista existe; lo que se perdió fue el hábito de usarla.</p></div></div>
+          <div aria-live="polite"><div class="resultado-tb mal" id="qf20" hidden><div class="guia"><figure class="tbit mini"><svg viewBox="186 893 2507 3588" aria-hidden="true" focusable="false"><use href="#gtbsaludo"/></svg></figure><div class="globo g-izq"><p class="quien">T-bit</p><p>No exactamente. El estándar existe: la lista está pegada. Lo que se perdió fue usarla.</p></div></div></div><div class="resultado-tb bien" id="qf21" hidden><div class="guia"><figure class="tbit mini"><svg viewBox="186 893 2507 3588" aria-hidden="true" focusable="false"><use href="#gtbsaludo"/></svg></figure><div class="globo g-izq"><p class="quien">T-bit</p><p>Así es. La lista existe; lo que se perdió fue el hábito de usarla.</p></div></div></div></div>
         </div><div class="sit" data-sit="3">
           <p class="situacion">Un técnico dice «yo cierro bien», pero cada semana olvida algo distinto.</p>
           <fieldset class="opciones"><legend class="saltar">¿Qué le faltó?</legend><button class="op" type="button" aria-pressed="false" data-r="qf30"><span class="l">A</span><span>Le faltó un estándar.</span></button><button class="op" type="button" aria-pressed="false" data-r="qf31"><span class="l">B</span><span>Le faltó sostenerlo.</span></button></fieldset>
-          <div aria-live="polite"><div class="resultado bien" id="qf30" hidden><span class="k">Así es</span><p>«Cerrar bien» no es un paso que se pueda revisar.</p></div><div class="resultado mal" id="qf31" hidden><span class="k">No exactamente</span><p>No tiene qué sostener: «cerrar bien» no es un paso que se pueda revisar. Le falta el estándar.</p></div></div>
+          <div aria-live="polite"><div class="resultado-tb bien" id="qf30" hidden><div class="guia"><figure class="tbit mini"><svg viewBox="186 893 2507 3588" aria-hidden="true" focusable="false"><use href="#gtbsaludo"/></svg></figure><div class="globo g-izq"><p class="quien">T-bit</p><p>Así es. «Cerrar bien» no es un paso que se pueda revisar.</p></div></div></div><div class="resultado-tb mal" id="qf31" hidden><div class="guia"><figure class="tbit mini"><svg viewBox="186 893 2507 3588" aria-hidden="true" focusable="false"><use href="#gtbsaludo"/></svg></figure><div class="globo g-izq"><p class="quien">T-bit</p><p>No tiene qué sostener: «cerrar bien» no es un paso que se pueda revisar. Le falta el estándar.</p></div></div></div></div>
         </div><div class="sit" data-sit="4">
           <p class="situacion">Daniela usó la lista toda la semana; el viernes, cansada, se la saltó «por hoy».</p>
           <fieldset class="opciones"><legend class="saltar">¿Qué le faltó?</legend><button class="op" type="button" aria-pressed="false" data-r="qf40"><span class="l">A</span><span>Le faltó un estándar.</span></button><button class="op" type="button" aria-pressed="false" data-r="qf41"><span class="l">B</span><span>Le faltó sostenerlo.</span></button></fieldset>
-          <div aria-live="polite"><div class="resultado mal" id="qf40" hidden><span class="k">No exactamente</span><p>Daniela sí tiene su lista. Lo que falló fue usarla el viernes.</p></div><div class="resultado bien" id="qf41" hidden><span class="k">Así es</span><p>«Hoy no» es la primera señal: se retoma en el siguiente trabajo.</p></div></div>
+          <div aria-live="polite"><div class="resultado-tb mal" id="qf40" hidden><div class="guia"><figure class="tbit mini"><svg viewBox="186 893 2507 3588" aria-hidden="true" focusable="false"><use href="#gtbsaludo"/></svg></figure><div class="globo g-izq"><p class="quien">T-bit</p><p>No exactamente. Daniela sí tiene su lista. Lo que falló fue usarla el viernes.</p></div></div></div><div class="resultado-tb bien" id="qf41" hidden><div class="guia"><figure class="tbit mini"><svg viewBox="186 893 2507 3588" aria-hidden="true" focusable="false"><use href="#gtbsaludo"/></svg></figure><div class="globo g-izq"><p class="quien">T-bit</p><p>Así es. «Hoy no» es la primera señal: se retoma en el siguiente trabajo.</p></div></div></div></div>
         </div>
         <button type="button" class="btn-s paso-sig" hidden>Siguiente</button>
         <div class="paso-fin" hidden><p class="fb-t">Revisó los cuatro casos. Todas quedaron bien.<span class="pf-n" hidden></span></p></div>
@@ -1964,5 +2001,41 @@ function arma(c){if(c.querySelector(':scope>.ej-mano')||c.parentElement&&c.paren
  if(window.ResizeObserver)new ResizeObserver(pon).observe(c);
  if(window.IntersectionObserver)new IntersectionObserver(function(en){if(en[0].isIntersecting){pon();setTimeout(pon,450);setTimeout(pon,1200)}}).observe(c);c.addEventListener('animationend',pon);c.addEventListener('transitionend',pon)}
 function todo(){[].forEach.call(document.querySelectorAll('.pract,.video-intro'),arma)}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',todo);else todo()})();</script></body>
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',todo);else todo()})();</script><script id="resp-arriba-js">
+(function(){var IDS=["p1", "p3"];
+function arma(P){P.classList.add('ra');
+ if(!P.querySelector('.sit')){var fs0=P.querySelector('fieldset.opciones');if(!fs0)return;var lv=fs0.nextElementSibling,st=fs0.previousElementSibling;var w0=document.createElement('div');w0.className='sit';fs0.parentNode.insertBefore(w0,st&&st.classList.contains('situacion')?st:fs0);if(st&&st.classList.contains('situacion'))w0.appendChild(st);w0.appendChild(fs0);if(lv&&lv.querySelector('.resultado,.resultado-tb'))w0.appendChild(lv);
+  if(!P.querySelector('.paso')){var pp=document.createElement('p');pp.className='paso';pp.textContent='Situación';pp.style.visibility='hidden';w0.parentNode.insertBefore(pp,w0)}}
+ [].forEach.call(P.querySelectorAll('img[loading=lazy]'),function(i){i.loading='eager'});
+ var sits=[].slice.call(P.querySelectorAll('.sit'));
+ var paso=P.querySelector('.paso');var v=document.createElement('button');v.type='button';v.className='ra-ver';
+ var fila=document.createElement('div');fila.className='ra-fila';paso.parentNode.insertBefore(fila,paso);fila.appendChild(paso);fila.appendChild(v);
+ function vis(){for(var i=0;i<sits.length;i++)if(!sits[i].hidden)return sits[i];return null}
+ function rotula(){v.textContent=P.classList.contains('ra-ver-sit')?'Ver respuesta':'Ver situación'}
+ function act(){var s=vis();P.classList.toggle('ra-con-act',!!(s&&s.classList.contains('ra-con')))}
+ v.addEventListener('click',function(){P.classList.toggle('ra-ver-sit');rotula()});
+ sits.forEach(function(sit){var fs=sit.querySelector('fieldset.opciones');var live=null;
+  [].slice.call(sit.children).forEach(function(c){if(c.querySelector&&c.querySelector('.resultado,.resultado-tb'))live=c});
+  if(!fs||!live)return;var z=document.createElement('div');z.className='ra-zona';var zs=document.createElement('div');zs.className='ra-sit';
+  [].slice.call(sit.children).forEach(function(c){if(c!==fs&&c!==live&&!(c.compareDocumentPosition(fs)&Node.DOCUMENT_POSITION_PRECEDING))zs.appendChild(c)});
+  live.classList.add('ra-resp');z.appendChild(zs);z.appendChild(live);sit.insertBefore(z,fs);
+  function est(){var a=[].some.call(live.querySelectorAll('.resultado,.resultado-tb'),function(r){return !r.hidden});sit.classList.toggle('ra-con',a);P.classList.remove('ra-ver-sit');rotula();act()}
+  new MutationObserver(est).observe(live,{subtree:true,attributes:true,attributeFilter:['hidden']});
+  new MutationObserver(function(){P.classList.remove('ra-ver-sit');rotula();act()}).observe(sit,{attributes:true,attributeFilter:['hidden']});est();});
+ var sig=P.querySelector('.paso-sig'),fin=P.querySelector('.paso-fin'),pie=null;
+ if(sig){pie=document.createElement('div');pie.className='ra-pie';sig.parentNode.insertBefore(pie,sig);pie.appendChild(sig);if(fin)pie.appendChild(fin)}
+ var MX=0;function finl(){if(!fin||!pie||fin.hidden)return;if(vis()){if(fin.parentNode!==pie)pie.appendChild(fin);fin.style.minHeight=''}else{if(fin.nextSibling!==pie)pie.parentNode.insertBefore(fin,pie);fin.style.minHeight=MX+'px'}}
+ if(fin)new MutationObserver(finl).observe(fin,{attributes:true,attributeFilter:['hidden']});
+ function mide(){var est=sits.map(function(s){return s.hidden}),mx=0;
+  sits.forEach(function(s){s.style.minHeight=''});
+  sits.forEach(function(s,k){sits.forEach(function(x,j){x.hidden=j!==k});mx=Math.max(mx,s.getBoundingClientRect().height)});
+  sits.forEach(function(s,k){s.hidden=est[k];s.style.minHeight=mx+'px'});MX=mx;finl();cabe()}
+ function cabe(){v.style.display='';if(paso.scrollWidth>paso.clientWidth+1)v.style.display='none'}
+ new MutationObserver(cabe).observe(paso,{childList:true,characterData:true,subtree:true});
+ function centra(){var h=P.querySelector(':scope>.ej-mano'),s=vis();if(!h||!s||h.style.display==='none')return;var o=s.querySelector('.op');if(!o)return;var a=P.getBoundingClientRect(),b=o.getBoundingClientRect();var x=Math.round(b.left+b.width/2-a.left)+'px',y=Math.round(b.top+b.height/2-a.top)+'px';if(h.style.left!==x)h.style.left=x;if(h.style.top!==y)h.style.top=y}
+ var hm=P.querySelector(':scope>.ej-mano');if(hm)new MutationObserver(centra).observe(hm,{attributes:true,attributeFilter:['style']});
+ rotula();mide();centra();setTimeout(centra,600);var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(mide,150)});if(document.fonts)document.fonts.ready.then(mide);P.addEventListener('load',function(e){if(e.target.tagName==='IMG'){clearTimeout(t);t=setTimeout(mide,60)}},true);}
+function ini(){IDS.forEach(function(id){var P=document.getElementById(id);if(P&&!P.classList.contains('ra'))arma(P)})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini();})();
+</script></body>
 </html>
