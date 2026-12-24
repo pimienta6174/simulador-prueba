@@ -598,7 +598,7 @@ function local(txt){
  for(const s of activos()){if(nombra(norm(txt),s)){if(s.st!=='atento'||s.id==='gloria')r.cumple.push('todos');const vr=vidaUnica(s,txt);
   if(vr){dice(s,vr,'atento');continue}
   const tema=/(plata|gast|presupuest|ingres|ahorr|deud|cuenta|mes|sueldo|pago|pagan|arriendo|recibo|fijo|variable|guardar|anota|opina|piensa|cree|ejemplo|entend|estrategia|grupo)/.test(norm(txt));
-  if(!tema){dice(s,salida(s),'atento');continue}
+  if(!tema){dice(s,norm(txt).split(/\s+/).length<3?salida(s):(pick(claseResp(s))||salida(s)),'atento');continue}
   dice(s,s.st==='atento'?pick(claseResp(s)):s.st==='confundido'?pick(['Ay, profe, la verdad no he entendido bien… ¿me lo explica otra vez?','Pues… no estoy segura, profe. ¿Me da un ejemplo?','Uy, profe, ahí me perdí un poquito.'])||salida(s):pick(['Ay, perdón, profe. Sí, aquí estoy. ¿Me repite?','Uy, sí, profe, ¿me repite la pregunta?','Perdón, estaba con el celular. Ya le pongo atención.','Sí, sí, profe, aquí estoy, es que se me fue la señal.'])||salida(s),'atento')}}
  if(has('buenos días','buenas tardes','buenas noches','hola','bienvenid','cómo están','como están','cómo les ha ido')){r.cumple.push('saludo');const op=['Buenos días, profe.','Bien, profe, gracias. ¿Y usted cómo está?','Muy bien, profe, aquí juiciosos, jaja.','Bien, bien. Con sueñito, pero bien.','Hola, profe, ¿cómo le va?'].sort(()=>Math.random()-.5);at().slice(0,3).forEach((s,i)=>dice(s,op[i]))}
  if(has('me llamo','mi nombre','soy ','les habla'))r.cumple.push('saludo');
@@ -856,14 +856,16 @@ const webTts=()=>{if(!window.speechSynthesis)return null;
 (async()=>{try{dict=await claude.use('dictation')}catch(e){}if(!dict)dict=webDict();if(!dict)return;
  const m=$('mic');m.disabled=false;m.title='';
  if(dict.web){
-  let abierto=false,rec=null,vivoRec=false,cola=[];
+  let abierto=false,rec=null,vivoRec=false,cola=[],espera=null;
   const prender=()=>{if(!abierto||vivoRec||hablando)return;rec=new dict.SR();rec.lang='es-CO';rec.continuous=false;rec.interimResults=true;
-   rec.onresult=e=>{let p='',f='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)f+=t;else p+=t}if(p)$('vivo').textContent='Escuchando: '+p;if(f.trim())cola.push(f.trim())};
+   rec.onresult=e=>{clearTimeout(espera);let p='',f='';for(let i=0;i<e.results.length;i++){const t=e.results[i][0].transcript.trim();if(e.results[i].isFinal){if(t.length>f.length)f=t}else p=t}
+    if(f){const u=cola[cola.length-1]||'';if(u&&(norm(f).startsWith(norm(u))))cola[cola.length-1]=f;else if(!u||!norm(u).includes(norm(f)))cola.push(f)}
+    const ya=cola.join(' ');$('vivo').textContent='Escuchando: '+(p&&!norm(ya).endsWith(norm(p))?(ya+' '+p).trim():ya||p)};
    rec.onstart=()=>{vivoRec=true;if(!cola.length)$('vivo').textContent='Escuchando… hable con naturalidad.'};
-   rec.onend=()=>{vivoRec=false;enviar();setTimeout(prender,250)};
+   rec.onend=()=>{vivoRec=false;clearTimeout(espera);espera=setTimeout(enviar,1400);setTimeout(prender,150)};
    rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){abierto=false;m.setAttribute('aria-pressed','false');$('vivo').textContent='Chrome no dio permiso para el micrófono. Revise el candado junto a la dirección.'}};
    try{rec.start()}catch(e){}};
-  const enviar=async()=>{if(!cola.length||ocupado)return;const v=cola.join(' ');cola=[];hablando=true;await turno(v);hablando=false;if(abierto){$('vivo').textContent='Escuchando… siga cuando quiera.';prender()}};
+  const enviar=async()=>{if(!cola.length)return;if(ocupado){clearTimeout(espera);espera=setTimeout(enviar,700);return}const v=cola.join(' ');cola=[];hablando=true;if(rec&&vivoRec){try{rec.onend=null;rec.abort()}catch(e){}vivoRec=false}await turno(v);hablando=false;if(abierto){$('vivo').textContent='Escuchando… siga cuando quiera.';prender()}};
   window.__pausaMic=()=>{abierto=false;m.setAttribute('aria-pressed','false');if(rec&&vivoRec)try{rec.abort()}catch(e){}};
   m.addEventListener('click',()=>{abierto=!abierto;m.setAttribute('aria-pressed',abierto);if(abierto){if(tts)try{tts.stop()}catch(e){}prender()}else{try{rec&&rec.stop()}catch(e){}$('vivo').textContent='Micrófono apagado.'}});
   return}
@@ -871,7 +873,7 @@ const webTts=()=>{if(!window.speechSynthesis)return null;
  dict.onPartial(({text})=>{$('vivo').textContent='Escuchando: '+buf+text});
  dict.onFinal(({text})=>{buf+=text+' ';$('txt').value=buf.trim()});
  dict.onState(({state})=>{m.setAttribute('aria-pressed',state==='listening');if(state==='idle'){const v=buf.trim();buf='';$('txt').value='';if(v)turno(v)}});
- m.addEventListener('click',()=>{if(m.getAttribute('aria-pressed')==='true'){dict.stop().catch(()=>{})}else{if(tts)try{tts.stop()}catch(e){}dict.start().catch(e=>{if(e&&e.code==='not_granted'){m.hidden=true}})}});
+ m.addEventListener('click',()=>{if(m.getAttribute('aria-pressed')==='true'){dict.stop().catch(()=>{})}else{if(tts)try{tts.stop()}catch(e){}dict.start({language:'es-CO'}).catch(e=>{if(e&&e.code==='unavailable')return dict.start({language:'es'});throw e}).catch(e=>{if(e&&e.code==='not_granted'){m.hidden=true}else if(e&&e.code==='unavailable'){$('vivo').textContent='El dictado en español no está disponible aquí. Escríbales en el chat.'}})}});
 })();
 }
 
