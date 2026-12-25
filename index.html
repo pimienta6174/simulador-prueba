@@ -644,7 +644,7 @@ const marcar=(ids,porque)=>{for(const id of ids||[]){const r=RUB.find(x=>x.id===
   hechos.add(id);ptsDe[id]=p;motivos[id]=(porque||'')+(tarde?'|tarde':'');logR('+'+p+' · '+r.t+(porque?': '+porque:'')+(tarde?' (fuera de su momento: vale la mitad)':''))}drawRub()};
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 $('entrar').addEventListener('click',()=>{
- est=POB[pob].e.map(s=>({...s,st:s.s,m:null,mute:false}));calma=0;motivos={};evals=[];iaErr=[];verPend=false;iniciarSabotaje();ultFormador=Date.now();hechos=new Set();ptsDe={};profeF=null;trabajando=false;turno.ruidoDicho=0;hist=[];fase='inicio';dicho=new Set();HOY={};conQuien=null;for(const k in HOYS){const h=HOYS[k];HOY[k]=h[Math.floor(Math.random()*h.length)]}for(const x of est){const h=HOY[x.id];if(h)mente(x).animo=clamp(60+h.a)}entregas=[];$('lanzar').disabled=false;$('lanzar').querySelector('span').textContent='Actividad';$('log').textContent='';
+ est=POB[pob].e.map(s=>({...s,st:s.s,m:null,mute:false}));calma=0;motivos={};evals=[];iaErr=[];LAT=[];verPend=false;iniciarSabotaje();ultFormador=Date.now();hechos=new Set();ptsDe={};profeF=null;trabajando=false;turno.ruidoDicho=0;hist=[];fase='inicio';dicho=new Set();HOY={};conQuien=null;for(const k in HOYS){const h=HOYS[k];HOY[k]=h[Math.floor(Math.random()*h.length)]}for(const x of est){const h=HOY[x.id];if(h)mente(x).animo=clamp(60+h.a)}entregas=[];$('lanzar').disabled=false;$('lanzar').querySelector('span').textContent='Actividad';$('log').textContent='';
  $('tit').textContent='Aula simulada · '+POB[pob].n;$('pizAct').textContent='Actividad: '+$('act').value.trim().split(/[.:]/)[0];drawEst();drawRub();show('sal');est.forEach(x=>verClip(x.id,clipDe(x.st)));
  t0=Date.now();clearInterval(tick);tick=setInterval(()=>{const sg=Math.round((Date.now()-t0)/1000);$('reloj').textContent=fmt(sg)+' de 30:00';$('reloj').classList.toggle('poco',sg>=AVISO);if(sg===AVISO)chat('Sistema','Le quedan 5 minutos. Es buen momento para verificar, retroalimentar y cerrar con un resumen.');if(sg>=MAXS){clearInterval(tick);chat('Sistema','Se cumplieron los 30 minutos. La clase termina aquí.');setTimeout(()=>$('terminar').click(),1500)}},1000);
  camara();iniciarVida();iniciarGestos();iniciarEspont();esperaSalon();chat('Sistema','Le damos la bienvenida al salón. Sus participantes ya están conectados y lo esperan. Toque el micrófono para hablarles o escríbales aquí. Un buen comienzo es saludar y contarles qué van a aprender hoy.');
@@ -730,20 +730,21 @@ async function hablar(lineas){
  for(const l of lineas){const s=est.find(x=>x.id===l.id);if(!s||!l.dice||(s.m&&s.m.fuera))continue;
   if(profeF===true)l.dice=aFem(l.dice);
   hist.push(s.n+': '+l.dice);dicho.add(norm(l.dice));{const m=mente(s);(m.dijo=m.dijo||[]).push(l.dice.slice(0,80));if(m.dijo.length>4)m.dijo.shift();(m.todo=m.todo||[]).push(l.dice)}
-  if(!s.cam&&Math.random()<.6){chat(s.n,l.dice);$('g-'+s.id).textContent='(escribió en el chat)';await new Promise(r=>setTimeout(r,900));continue}
+  const lt=latT&&!latT.hecho?latT:null;if(lt)lt.hecho=1;
+  if(!s.cam&&Math.random()<.6){if(lt){lt.voz=Date.now()-lt.t;lt.como='chat'}chat(s.n,l.dice);$('g-'+s.id).textContent='(escribió en el chat)';await new Promise(r=>setTimeout(r,900));continue}
   document.querySelectorAll('.est').forEach(x=>x.classList.remove('habla'));
   const el=$('e-'+s.id);el.classList.remove('camoff');
   // La boca se mueve solo mientras suena la voz: el bucle «hablando» entra con la voz y sale con ella
   // Tiempo humano: piensa un momento antes de hablar (distinto según la persona y lo que le preguntaron)
-  {const base=(PERSONAS[s.id]||{}).pausa||.8;let pz=typeof l.pausa==='number'?l.pausa:base*(.7+Math.random()*.6);pz=Math.max(.25,Math.min(2.5,pz));if(rapido)pz=.1;
-   if(s.cam&&pz>=1.1&&!(s.sin||[]).includes('mano')&&Math.random()<.5){verClip(s.id,'mano');pz=Math.max(pz,1.6)}
-   await new Promise(r=>setTimeout(r,pz*1000))}
+  {const base=(PERSONAS[s.id]||{}).pausa||.8;let pz=typeof l.pausa==='number'?l.pausa:base*(.7+Math.random()*.6);pz=Math.max(.25,Math.min(2.5,pz));if(rapido)pz=.1;const yaEspero=latT&&latT.ia>2500&&(lt||!latT.voz);if(yaEspero)pz=Math.min(pz,.45);
+   if(!yaEspero&&s.cam&&pz>=1.1&&!(s.sin||[]).includes('mano')&&Math.random()<.5){verClip(s.id,'mano');pz=Math.max(pz,1.6)}
+   if(lt){lt.pausa=Math.round(pz*1000);lt.antesPausa=Date.now()-lt.t}await new Promise(r=>setTimeout(r,pz*1000))}
   el.classList.add('habla');
   if(s.mute){if(s.cam)verClip(s.id,'atento');$('g-'+s.id).textContent='Quiere hablar, pero tiene el micrófono silenciado.';await new Promise(r=>setTimeout(r,2200))}
   else{$('g-'+s.id).textContent=l.dice;$('vivo').textContent=s.n+': '+l.dice;
-   const boca=()=>{if(s.cam)verClip(s.id,'hablando')};
+   const boca=()=>{if(lt&&!lt.voz){lt.voz=Date.now()-lt.t;lt.como='voz'}if(s.cam)verClip(s.id,'hablando')};
    if(rapido){if(s.cam)verClip(s.id,'hablando');await new Promise(r=>setTimeout(r,250))}
-   else if(tts){if(!tts.conInicio){if(tts.onLine||tts.onState)bocaPend=boca;else boca()}try{await tts.speak(l.dice,{voice:s.v,language:'es',quien:s.id,alEmpezar:boca})}catch(e){await new Promise(r=>setTimeout(r,1200))}}
+   else if(tts){if(!tts.conInicio){if(tts.onLine||tts.onState)bocaPend=boca;else boca()}try{if(lt){lt.ttsPide=Date.now()-lt.t;lt.chars=l.dice.length}await tts.speak(l.dice,{voice:s.v,language:'es',quien:s.id,alEmpezar:boca});if(lt)lt.ttsFin=Date.now()-lt.t}catch(e){await new Promise(r=>setTimeout(r,1200))}}
    else{if(s.cam)verClip(s.id,'atento');await new Promise(r=>setTimeout(r,2400))}}
   bocaPend=null;el.classList.remove('habla');if(s.cam)verClip(s.id,clipDe(s.st))}
 }
@@ -876,7 +877,7 @@ ${RUB.filter(r=>r.id!=='grupo').map(r=>'- '+r.id+': '+r.d).join('\n')}
 Notas: "saludo" exige un clima de confianza: si en la misma intervención regaña, ridiculiza o señala a alguien delante del grupo, NO se cumple aunque diga su nombre; "objetivo" y "explica" exigen palabras sencillas para este grupo: si usa términos técnicos que el grupo no entiende sin explicarlos, NO se cumplen; "explica" exige pasos y un ejemplo concreto; "guiada" es resolver un caso CON el grupo antes de soltarlos; "verifica" no se cumple con un simple «¿entendieron?» y nunca en la misma intervención que "guiada": exige que el formador haya pedido a alguien explicar o resolver solo para ver si entendió Y que, ya oída esa respuesta (está en lo último que pasó), reaccione a ella como corresponde: si la respuesta fue correcta, lo confirma; si fue equivocada o incompleta, la corrige o aclara. Se marca en la intervención en que reacciona, NUNCA en la que solo hace la pregunta; si aprueba una respuesta equivocada (p. ej. «bien» cuando no lo era) o la ignora, NO se cumple; "acompana" solo cuenta mientras los grupos trabajan${trabajando?' (están trabajando AHORA: si el formador responde una duda con una pregunta que los hace pensar, sin darles la respuesta, cumple "acompana")':' (ahora NO están trabajando)'}; "comprueba" se cumple cuando pide a cada uno, o a varios por su nombre, que digan o muestren lo que ya pueden hacer; "todos" es invitar por su nombre a quien está callado o distraído o ajustar la explicación a su necesidad. ${verPend?'IMPORTANTE: en una intervención anterior el formador ya pidió a alguien explicar o resolver para verificar; si en ESTA reacciona bien a esa respuesta (confirma lo correcto o corrige lo equivocado), marca "verifica"; si aprueba algo equivocado o lo ignora, no. ':''}En "motivo" escribe en una frase corta qué dijo o hizo el formador que lo cumple. En "llamado" pon true solo si en esta intervención el formador le llamó la atención o puso orden a quien estaba interrumpiendo.
 Devuelve SOLO JSON: {"mentes":[{"id":"...","urgencia":0,"pausa":0.8,"dice":"... o vacío","a_quien":"formador o id de un compañero","gesto":"","estado":"atento|distraido|celular|confundido","animo":0,"entiende":0,"nota":"lo que esta persona se lleva de este momento, máximo 12 palabras"}],"cumple":[],"llamado":false,"motivo":"frase corta"}
 En "animo" y "entiende" va el CAMBIO (por ejemplo 5 o -10), no el valor nuevo. Incluye a todos los participantes activos.`}
-let iaErr=[],SM=null;const IA_MAX=14000;async function iaJSON(pr,yaTxt){if(!sample)return null;let x=null;
+let iaErr=[],LAT=[],latT=null,SM=null;const IA_MAX=10000;async function iaJSON(pr,yaTxt){if(!sample)return null;let x=null;
  if(yaTxt!=null)x={text:yaTxt};else try{x=typeof SM==='function'?await Promise.race([SM(pr,{modelTier:'default'}),new Promise(r=>setTimeout(()=>r(null),IA_MAX))]):sample.text?await sample.text(pr,{modelTier:'default'}):null;if(!x)return null}catch(e){console.warn('[aula IA] falla',e&&e.code,e&&e.message);iaErr.push('txt:'+(e&&e.code)+':'+String(e&&e.message).slice(0,80));if(e&&e.code==='not_granted')sample=null;if(e&&e.text)x={text:e.text,truncated:true};else return null}
  const t=String((x&&x.text)||'').replace(/^```(json)?/m,'').replace(/```\s*$/m,'');const i=t.indexOf('{'),j=t.lastIndexOf('}');
  if(i<0||j<=i){console.warn('[aula IA] sin JSON',x&&x.truncated,t.slice(0,160));iaErr.push('sinjson:'+t.slice(0,80));return null}
@@ -885,19 +886,34 @@ let iaErr=[],SM=null;const IA_MAX=14000;async function iaJSON(pr,yaTxt){if(!samp
   // Respuesta cortada: rescata las mentes completas que alcanzaron a llegar
   const m=t.slice(i).match(/"mentes"\s*:\s*\[/);if(m){const s=t.slice(i);let k=s.indexOf(m[0])+m[0].length,dep=0,ini=-1,ok=[];for(;k<s.length;k++){const c=s[k];if(c==='"'){k++;while(k<s.length&&s[k]!=='"'){if(s[k]==='\\')k++;k++}continue}if(c==='{'){if(!dep)ini=k;dep++}else if(c==='}'){dep--;if(!dep&&ini>=0){try{ok.push(JSON.parse(s.slice(ini,k+1)))}catch(_){}}}else if(c===']'&&!dep)break}if(ok.length){console.warn('[aula IA] rescatadas',ok.length);iaErr.push('rescatadas:'+ok.length);return {mentes:ok}}}
   return null}}
+// Rompehielo: en un saludo o una pregunta personal con nombre, alguien contesta de una vez
+// con su propia vida (fichas VIDA y HOY) mientras la inteligencia piensa lo de los demás.
+const SALUDA={valentina:['¡Hola, profe!','¡Holi, profe!'],mateo:['Quiubo, profe.','Hola, profe.'],daniela:['Hola, profe.','Buenas, profe.'],jhon:['¡Qué más, profe!','Buenas, profe.'],marcela:['¡Hola, profe!','Buenas, profe.'],luis:['¡Qué hubo, profe!','Buenas, profe.'],wilson:['Buenas, sumercé.','Quiubo, profe.'],gloria:['Buenas, profe.','Hola, profe, buenas.'],rosa:['Buenas, mijo.','Hola, profe, buenas.'],ernesto:['Buenas, sumercé.','Buenas, pues.']};
+function rompehielo(txt,tipoT){const t=norm(txt).replace(/^\(por el chat\)\s*/,'');const act=activos().filter(s=>!s.mute&&!(typeof sab!=='undefined'&&sab&&sab.id===s.id));
+ const nm=act.filter(s=>nombra(t,s)||destT.has(s.id));
+ if(nm.length===1&&destino(txt,nm[0])){const v=vidaUnica(nm[0],txt);return v?{id:nm[0].id,dice:v,pausa:.5}:null}
+ if(nm.length)return null;const hola=/(hola|buen[oa]s|bienvenid|que mas|quiubo)/.test(t),dia=DIA.test(t);if(!hola&&!dia)return null;
+ const c=act.filter(s=>s.cam&&s.st==='atento'&&!dicho.has('__rh_'+s.id));if(!c.length)return null;const s=c[Math.floor(Math.random()*c.length)];dicho.add('__rh_'+s.id);
+ const R=a=>a[Math.floor(Math.random()*a.length)];const sal=R(SALUDA[s.id]||['Hola, profe.']),hy=HOY[s.id];
+ let d=dia&&hy&&!dicho.has(norm(hy.r[0]))?(hola?sal+' '+hy.r[0].replace(/,?\s*\bprofe\b/i,'').replace(/^([^\wáéíóúñ¡¿]+)/,''):hy.r[0]):sal;
+ return {id:s.id,dice:d.replace(/\s+/g,' ').trim(),pausa:.45}}
 async function turno(txt,evento){if(txt&&profeF===null){const t=norm(txt),nm=(txt.match(/\b(?:[Ss]oy|me llamo)\s+(?:la\s+|el\s+)?(?:profe\s+)?([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)/)||[])[1]||'';if(/\b(profesora|instructora|enfermera|ingeniera|doctora|licenciada|maestra|tutora|facilitadora|la profe)\b/.test(t)||/a$/.test(nm)&&!/^(Luca|Nicola|Joshua|Bautista)$/.test(nm))profeF=true;else if(/\b(profesor|instructor|enfermero|ingeniero|doctor|licenciado|maestro|tutor|facilitador|el profe)\b/.test(t)||/[oe]$/.test(nm))profeF=false}
- if(!txt.trim()&&!evento)return;if(ocupado){turno.cola=(turno.cola||[]).concat(evento?[]:[txt]);return}ocupado=true;
+ if(!txt.trim()&&!evento)return;if(ocupado){turno.cola=(turno.cola||[]).concat(evento?[]:[txt]);return}ocupado=true;if(!evento){latT={t:Date.now(),dictado:window.__latDict||0,txt:txt.slice(0,30)};window.__latDict=0;LAT.push(latT)}else latT=null;
  const seg=Math.round((Date.now()-t0)/1000);
  destT=new Set();if(!evento){const tn=norm(txt),nm=activos().filter(s=>nombra(tn,s));const sn=tn.replace(/^\(por el chat\)\s*/,'').replace(/[¿?¡!.,]/g,' ').replace(/\s+/g,' ').trim();
   if(!nm.length&&conQuien&&Date.now()-conQuien.t<90000&&(REPQ.test(sn)||sn.split(' ').length<=4&&/\?|^(y|ah|uy|ay)\b/.test(sn+(txt.includes('?')?'?':'')))){const q=est.find(e=>e.id===conQuien.id);if(q&&!mente(q).fuera)destT.add(q.id)}}
  let tipoT=evento?(/^El formador lleva/.test(evento)?'espontaneo':'evento'):clasifica(txt);
  if(!evento){hist.push('Formador: '+txt);$('vivo').textContent='Usted: '+txt;ultFormador=Date.now();
   if(tipoT==='orden'){calma=3;hist.push('[El formador pone orden en la clase]')}else if(calma>0)calma--}
- let r=null;
+ let r=null;const rh=!evento?rompehielo(txt,tipoT):null;let pRH=null,manoId=null;
+ // Sin rompehielo, el salón reacciona enseguida con el cuerpo: quien va a contestar levanta la mano o se acomoda para hablar
+ if(!rh&&!evento&&txt.includes('?')){const tn=norm(txt),nm=activos().filter(s=>nombra(tn,s));const c=(nm.length?nm:activos().filter(s=>s.st==='atento')).filter(s=>s.cam&&!s.mute&&!(s.sin||[]).includes('mano'));const s=c[Math.floor(Math.random()*c.length)];if(s){verClip(s.id,'mano');manoId=s.id}}
  if(sample){$('estIA').textContent=evento?'Los participantes reaccionan…':'Los participantes están pensando…';
-  const t0IA=Date.now(),pM=promptMentes(txt,tipoT,seg,evento);try{const ac=new AbortController();let lento=false;const tm=setTimeout(()=>{lento=true;ac.abort()},IA_MAX);r=await Promise.race([sample.json(pM,{modelTier:'default',signal:ac.signal}),new Promise(res=>setTimeout(()=>res('__lento'),IA_MAX+300))]);clearTimeout(tm);if(r==='__lento'||lento){r=null;iaErr.push('lento:'+Math.round((Date.now()-t0IA)/1000)+'s')}}catch(e){r=null;if(Date.now()-t0IA>=IA_MAX)iaErr.push('lento:'+Math.round((Date.now()-t0IA)/1000)+'s');else iaErr.push('json:'+(e&&e.code)+':'+String(e&&e.message).slice(0,80));if(e&&e.code==='not_granted')sample=null;if(e&&e.text){r=await iaJSON('',e.text);if(r)iaErr.push('rescatada-de-texto')}}if(r&&!Array.isArray(r.mentes))iaErr.push('json-sin-mentes:'+Object.keys(r).join(','));
+  const t0IA=Date.now(),pM=promptMentes(txt,tipoT,seg,evento);if(rh)pRH=hablar([rh]);try{const ac=new AbortController();let lento=false;const tm=setTimeout(()=>{lento=true;ac.abort()},IA_MAX);r=await Promise.race([sample.json(pM,{modelTier:'default',signal:ac.signal}),new Promise(res=>setTimeout(()=>res('__lento'),IA_MAX+300))]);clearTimeout(tm);if(r==='__lento'||lento){r=null;iaErr.push('lento:'+Math.round((Date.now()-t0IA)/1000)+'s')}}catch(e){r=null;if(Date.now()-t0IA>=IA_MAX)iaErr.push('lento:'+Math.round((Date.now()-t0IA)/1000)+'s');else iaErr.push('json:'+(e&&e.code)+':'+String(e&&e.message).slice(0,80));if(e&&e.code==='not_granted')sample=null;if(e&&e.text){r=await iaJSON('',e.text);if(r)iaErr.push('rescatada-de-texto')}}if(r&&!Array.isArray(r.mentes))iaErr.push('json-sin-mentes:'+Object.keys(r).join(','));
   if(sample&&(!r||!Array.isArray(r.mentes))&&Date.now()-t0IA<IA_MAX/2)r=await iaJSON(pM+'\n\nIMPORTANTE: responde SOLO el objeto JSON, completo y bien cerrado, sin texto antes ni después; frases cortas.');
+  if(latT){latT.ia=Date.now()-latT.t;latT.fuente=(r&&Array.isArray(r.mentes))?'ia':'local'}
   if(!r||!Array.isArray(r.mentes)){$('estIA').textContent='La inteligencia no respondió a tiempo: esta vez contestaron con respuestas básicas.';clearTimeout(turno.av);turno.av=setTimeout(()=>{if($('estIA').textContent.startsWith('La inteligencia'))$('estIA').textContent=''},6000)}}
+ if(rh&&!pRH)pRH=hablar([rh]);if(pRH)await pRH;
  let cands;
  if(r&&Array.isArray(r.mentes)){actualizaMentes(r.mentes);cands=r.mentes;
   if(!evento){const tn=norm(txt);for(const s of activos()){if(!(nombra(tn,s)||destT.has(s.id))||s.mute)continue;let c=cands.find(x=>x.id===s.id);if(!destT.has(s.id)&&!destino(txt,s)){if(c&&c.dice&&destinoOtro(txt,s))c.dice='';continue}if(!c){c={id:s.id};cands.push(c)}
@@ -910,7 +926,9 @@ async function turno(txt,evento){if(txt&&profeF===null){const t=norm(txt),nm=(tx
  if(sample&&r&&Array.isArray(r.mentes))$('estIA').textContent='';
   if(!evento){let c=(r.cumple||[]).filter(k=>k!=='grupo');if(c.includes('guiada')&&c.includes('verifica')&&!hechos.has('guiada'))c=c.filter(k=>k!=='verifica');if(sample&&r&&Array.isArray(r.mentes)){const l=local(txt);const tardeOk=hechos.has('explica')||fase==='actividad'||fase==='cierre';const seg=['normas','ruta','acompana','objetivo'].concat(/(paso (uno|1)[^?]*paso (dos|2)[^?]*(ejemplo|como)|por ejemplo[^?]*(paso|primero))/.test(norm(txt))?['explica']:[]).concat(tardeOk?['comprueba','cierre']:[]).concat(/(hola|buen[oa]s)/.test(norm(txt))&&/\b(soy|me llamo|mi nombre es)\b/.test(norm(txt))&&!/(callese|silencio|groser|irrespet|no sea|que pena con usted|dejen de)/.test(norm(txt))?['saludo']:[]);const ex=((l&&l.cumple)||[]).filter(k=>seg.includes(k)&&!c.includes(k)&&!(k==='verifica'&&/(con sus palabras|con tus palabras|expli|que harias|que haria)/.test(norm(txt))===false));if(ex.length){c=c.concat(ex);if(!r.motivo)r.motivo='Lo dijo con palabras claras: '+txt.slice(0,80)}if(!tardeOk)c=c.filter(k=>k!=='comprueba'&&k!=='cierre');}if(sample){const reacV=/^(\(por el chat\)\s*)?[¡!]?(eso es|exacto|correcto|muy bien|bien|perfecto|casi|no,|no es|ojo|cuidado|claro)/i.test(txt.trim());if(verPend&&reacV&&!c.includes('verifica')&&!hechos.has('verifica')){c.push('verifica');if(!r.motivo)r.motivo='Reaccionó a la respuesta que pidió para comprobar si entendieron.'}
   const pideV=/(con sus palabras|con tus palabras|expli[qc]ue|expl[ií]c|rep[ií]ta|que harias|que haria|me dice|me cuenta|me cuentas)/.test(norm(txt))||(hechos.has('explica')&&txt.includes('?')&&activos().some(e=>destino(txt,e))&&/(en cual|cual de|cuanto (le |te )?queda|cuanto seria|cuanto es|que parte|donde (la|lo) pondr|como lo har|que pasa si|por que)/.test(norm(txt)));if(c.includes('verifica')&&verPend)verPend=false;else{if(c.includes('verifica')||pideV)verPend=true;c=c.filter(k=>k!=='verifica')}}const inc=[];evals.push({t:txt.slice(0,70),ia:(r.cumple||[]),inc,cuenta:c,motivo:r.motivo||''});marcar(c,r.motivo);revisaLlamado(txt,r)}
+ if(rh)cands=cands.filter(c=>c.id!==rh.id);
  const hablan=moderar(cands,tipoT,txt||'');
+ if(manoId&&!hablan.some(c=>c.id===manoId)){const s=est.find(e=>e.id===manoId);if(s)verClip(s.id,clipDe(s.st))}
  // quienes no hablan pueden reaccionar con el cuerpo (máximo dos gestos a la vez)
  let g=0;for(const c of cands){if(g>=2)break;const s=est.find(e=>e.id===c.id);if(!s||mente(s).fuera||hablan.includes(c)||!c.gesto||!(s.beh||[]).includes(c.gesto))continue;gesto(s,c.gesto);g++}
  for(const c of hablan)if(c.gesto){const s=est.find(e=>e.id===c.id);if(s&&(s.beh||[]).includes(c.gesto))c._g=c.gesto}
@@ -1026,7 +1044,7 @@ $('enviar').addEventListener('click',async()=>{
   if(f){if(!assets)throw{message:'No tiene permiso para subir videos en esta vista.'};estE.textContent='Subiendo el video…';const a=await assets.upload(f);vid=a.id}
   estE.textContent='Guardando la evidencia…';
   const id=await user.id();
-  await db.doc('entregas/'+id).set({nombre:nom,poblacion:POB[pob].n,puntos:p100(),total:100,aprueba:p100()>=70,cumplidos:[...hechos],evals:evals.slice(-40),iaErr:iaErr.slice(-30),transcripcion:hist.join('\n'),tipoActividad:tipo,actividad:$('act').value,entregas:entregas.map((x,i)=>({participante:est.find(e=>e.id===x.id).n,respuesta:x.respuesta,nota:$('n'+i)?.value||'',retro:$('f'+i)?.value||''})),video:vid,motivos,hoy:Object.fromEntries(Object.entries(HOY).map(([k,v])=>[k,v.d])),mentes:est.map(x=>({id:x.id,animo:(x.m||{}).animo,entiende:(x.m||{}).entiende,fuera:!!(x.m||{}).fuera})),enviado:new Date().toISOString()});
+  await db.doc('entregas/'+id).set({nombre:nom,poblacion:POB[pob].n,puntos:p100(),total:100,aprueba:p100()>=70,cumplidos:[...hechos],evals:evals.slice(-40),iaErr:iaErr,lat:LAT.slice(-30),transcripcion:hist.join('\n'),tipoActividad:tipo,actividad:$('act').value,entregas:entregas.map((x,i)=>({participante:est.find(e=>e.id===x.id).n,respuesta:x.respuesta,nota:$('n'+i)?.value||'',retro:$('f'+i)?.value||''})),video:vid,motivos,hoy:Object.fromEntries(Object.entries(HOY).map(([k,v])=>[k,v.d])),mentes:est.map(x=>({id:x.id,animo:(x.m||{}).animo,entiende:(x.m||{}).entiende,fuera:!!(x.m||{}).fuera})),enviado:new Date().toISOString()});
   estE.textContent='Evidencia enviada. El equipo de TvetLABS la calificará.';
  }catch(e){estE.textContent='No se pudo enviar: '+(e&&e.message?e.message:'error desconocido')+'. Intente de nuevo.';b.disabled=false}
 });
@@ -1086,10 +1104,10 @@ const webTts=()=>{if(!window.speechSynthesis)return null;
   window.__pausaMic=()=>{abierto=false;m.setAttribute('aria-pressed','false');if(rec&&vivoRec)try{rec.abort()}catch(e){}};
   m.addEventListener('click',()=>{abierto=!abierto;m.setAttribute('aria-pressed',abierto);if(abierto){if(tts)try{tts.stop()}catch(e){}prender()}else{try{rec&&rec.stop()}catch(e){}$('vivo').textContent='Micrófono apagado.'}});
   return}
- let buf='';
- dict.onPartial(({text})=>{$('vivo').textContent='Escuchando: '+buf+text});
- dict.onFinal(({text})=>{buf+=text+' ';$('txt').value=buf.trim()});
- dict.onState(({state})=>{m.setAttribute('aria-pressed',state==='listening');if(state==='idle'){const v=buf.trim();buf='';$('txt').value='';if(v)turno(v)}});
+ let buf='',finT=null;
+ dict.onPartial(({text})=>{window.__oido=Date.now();clearTimeout(finT);$('vivo').textContent='Escuchando: '+buf+text});
+ dict.onFinal(({text})=>{window.__oido=Date.now();buf+=text+' ';$('txt').value=buf.trim();clearTimeout(finT);finT=setTimeout(()=>{if(Date.now()-window.__oido>=1100&&m.getAttribute('aria-pressed')==='true')dict.stop().catch(()=>{})},1150)});
+ dict.onState(({state})=>{m.setAttribute('aria-pressed',state==='listening');if(state==='idle'){window.__latDict=window.__oido?Date.now()-window.__oido:0;const v=buf.trim();buf='';$('txt').value='';if(v)turno(v)}});
  m.addEventListener('click',()=>{if(m.getAttribute('aria-pressed')==='true'){dict.stop().catch(()=>{})}else{if(tts)try{tts.stop()}catch(e){}dict.start({language:'es-CO'}).catch(e=>{if(e&&e.code==='unavailable')return dict.start({language:'es'});throw e}).catch(e=>{if(e&&e.code==='not_granted'){m.hidden=true}else if(e&&e.code==='unavailable'){$('vivo').textContent='El dictado en español no está disponible aquí. Escríbales en el chat.'}})}});
 })();
 }
