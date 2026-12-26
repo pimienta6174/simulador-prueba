@@ -1092,7 +1092,8 @@ const SERV=(()=>{try{const q=new URLSearchParams(location.search);let s=q.get('s
  const u=localStorage.getItem('aulaServidor');return u?{url:u,codigo:localStorage.getItem('aulaCodigo')||''}:null}catch(e){return null}})();
 if(SERV)window.__serv={SM:()=>SM,servSM:()=>servSM,tts:()=>tts,dict:()=>dict,sample:()=>sample};
 const avisoTope=()=>{const e=document.getElementById('estIA');if(e)e.textContent='Se acabó el saldo de esta prueba: el aula sigue con respuestas básicas y voces del navegador.'};
-const SERVP=SERV?Promise.race([fetch(SERV.url+'/salud').then(r=>r.json()).then(j=>{if(j.agotado){setTimeout(avisoTope,1500);return false}return !!j.ok}).catch(()=>false),new Promise(r=>setTimeout(()=>r(false),4000))]):Promise.resolve(false);
+let SERVMODO=null;
+const SERVP=SERV?Promise.race([fetch(SERV.url+'/salud').then(r=>r.json()).then(j=>{SERVMODO=j.modo||'gratis';if(j.agotado){setTimeout(avisoTope,1500);return false}return !!j.ok}).catch(()=>false),new Promise(r=>setTimeout(()=>r(false),4000))]):Promise.resolve(false);
 const servSM=async(prompt,o={})=>{const r=await fetch(SERV.url+'/ia',{method:'POST',headers:{'Content-Type':'application/json','X-Codigo':SERV.codigo},body:JSON.stringify({prompt}),signal:o.signal});
  if(r.status===402)avisoTope();if(!r.ok)throw Object.assign(new Error('servidor '+r.status),{code:r.status===429||r.status===402?'tope':'servidor'});
  const lee=r.body.getReader(),dec=new TextDecoder();let text='';
@@ -1134,7 +1135,7 @@ const webTts=()=>{if(!window.speechSynthesis)return null;
   const viejo=VIEJ.includes(q);u.pitch=(f?1.15:.85)+((i%5)-2)*.05-(viejo?.08:0);u.rate=viejo?.9:1+((i%3)-1)*.06;
   u.onstart=()=>{if(o.alEmpezar)o.alEmpezar()};u.onend=res;u.onerror=res;speechSynthesis.speak(u)}),stop:()=>speechSynthesis.cancel(),conInicio:true}};
 (async()=>{try{tts=(await SERVP)?servTts():await claude.use('tts')}catch(e){}if(!tts)tts=webTts();else{const ya=()=>{if(bocaPend){const b=bocaPend;bocaPend=null;b()}};try{tts.onLine&&tts.onLine(ya)}catch(e){}try{tts.onState&&tts.onState(({state})=>{if(state==='speaking')ya()})}catch(e){}}})();
-(async()=>{try{dict=(await SERVP)?servDict():await claude.use('dictation')}catch(e){}if(!dict)dict=webDict();if(!dict)return;
+(async()=>{try{dict=((await SERVP)&&SERVMODO==='completo')?servDict():await claude.use('dictation')}catch(e){}if(!dict)dict=webDict();if(!dict)return;
  const m=$('mic');m.disabled=false;m.title='';
  if(dict.web){
   let abierto=false,rec=null,vivoRec=false,cola=[],espera=null;

@@ -12,7 +12,12 @@
 #  5. Instala el servicio con candado: un solo servidor a la vez, solo responde a la página del aula y a quien tenga el código.
 #  6. Le muestra el enlace del aula listo para abrir.
 set -euo pipefail
-TOPE_PESOS=${TOPE_PESOS:-20000}   # tope total de lo que puede cobrar Google por esta prueba
+# MODO=gratis (predeterminado): el dictado lo hace Chrome, las diez voces son Chirp 3 HD y el aula se detiene a los
+#   60.000 caracteres de voz, muy por debajo del millón gratis del mes. No se encienden Speech-to-Text ni Gemini.
+# MODO=completo (solo con aprobación de Andrés): voz a texto de Google y Gemini para Rosa y Ernesto, con tope en pesos.
+MODO=${MODO:-gratis}
+TOPE_CHIRP_TOTAL=${TOPE_CHIRP_TOTAL:-60000}
+if [ "$MODO" = "gratis" ]; then TOPE_PESOS=${TOPE_PESOS:-5000}; else TOPE_PESOS=${TOPE_PESOS:-20000}; fi
 TOPE_USD=$(awk "BEGIN{printf \"%.2f\", $TOPE_PESOS/4000}")   # a 4.000 pesos por dólar, para quedar por debajo
 REGION=us-central1
 SERVICIO=aula
@@ -40,24 +45,30 @@ if [ -z "$CUENTA_PAGO" ]; then
     echo "Todavía no veo la prueba gratis activada. Actívela en console.cloud.google.com (botón «Activar» o «Empezar gratis») y vuelva a pegar la orden."; exit 1
   fi
   if [ "${#CUENTAS[@]}" -gt 1 ]; then
-    echo "Su cuenta de Google tiene ${#CUENTAS[@]} cuentas de cobro y no sé cuál es la de la prueba gratis:"
+    echo "Su cuenta de Google tiene ${#CUENTAS[@]} cuentas de cobro y no sé cuál usar para el aula:"
     for C in "${CUENTAS[@]}"; do echo "   - ${C#*$'\t'}"; done
-    echo "Me detengo sin cobrar nada. Dígale a Claude cuál es la de la prueba gratis y él le ajusta la orden."; exit 1
+    echo "Me detengo sin cobrar nada. Dígale a Claude cuál quiere usar y él le ajusta la orden."; exit 1
   fi
   CUENTA_PAGO="${CUENTAS[0]%%$'\t'*}"; NOMBRE="${CUENTAS[0]#*$'\t'}"
 else
   NOMBRE=$(gcloud billing accounts describe "${CUENTA_PAGO#billingAccounts/}" --format="value(displayName)")
 fi
-echo "La cuenta de cobro que usará el aula es: «$NOMBRE». Google le puede cobrar a la tarjeta de esa cuenta."
-echo "El aula se detiene sola cuando lo cobrado por Google llegue a \$$TOPE_PESOS pesos, y además Google le avisa por correo."
+echo "La cuenta de cobro que usará el aula es: «$NOMBRE»."
+if [ "$MODO" = "gratis" ]; then
+  echo "En este modo el aula solo usa la parte gratis de Google: el dictado lo hace Chrome y las voces se detienen a los $TOPE_CHIRP_TOTAL caracteres."
+  echo "Google le avisa por correo si el proyecto llegara a cobrar \$$TOPE_PESOS pesos."
+else
+  echo "Google le puede cobrar a la tarjeta de esa cuenta. El aula se detiene sola cuando lo cobrado llegue a \$$TOPE_PESOS pesos, y Google le avisa por correo."
+fi
 echo "¿Sigue? Escriba si y presione Enter. Si no está seguro, escriba no."
 read -r OK
 case "$OK" in [sS]|[sS][iíIÍ]) ;; *) echo "Me detengo sin cobrar nada. Consulte con Claude."; exit 1;; esac
 gcloud billing projects link "$PROYECTO" --billing-account="${CUENTA_PAGO#billingAccounts/}" --quiet >/dev/null
 
 paso "2/6 · Encendiendo los servicios de Google (tarda uno o dos minutos la primera vez)"
-gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com storage.googleapis.com \
-  speech.googleapis.com texttospeech.googleapis.com aiplatform.googleapis.com secretmanager.googleapis.com billingbudgets.googleapis.com --quiet
+APIS="run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com storage.googleapis.com texttospeech.googleapis.com secretmanager.googleapis.com billingbudgets.googleapis.com"
+if [ "$MODO" = "completo" ]; then APIS="$APIS speech.googleapis.com aiplatform.googleapis.com"; fi
+gcloud services enable $APIS --quiet
 
 paso "3/6 · Clave de Anthropic"
 if gcloud secrets describe anthropic-key >/dev/null 2>&1; then
@@ -73,12 +84,14 @@ fi
 
 paso "4/6 · Código de acceso y cuenta del aula"
 if ! gcloud secrets describe aula-codigo >/dev/null 2>&1; then
-  head -c 32 /dev/urandom | base64 | tr -dc 'a-zA-Z0-9' | head -c 12 | gcloud secrets create aula-codigo --data-file=- --replication-policy=automatic --quiet >/dev/null
+  printf '%s' "$(openssl rand -hex 8)" | gcloud secrets create aula-codigo --data-file=- --replication-policy=automatic --quiet >/dev/null
 fi
 CODIGO=$(gcloud secrets versions access latest --secret=aula-codigo)
 SA="aula-servicio@${PROYECTO}.iam.gserviceaccount.com"
 gcloud iam service-accounts describe "$SA" >/dev/null 2>&1 || gcloud iam service-accounts create aula-servicio --display-name="Aula simulada" --quiet
-for ROL in roles/speech.client roles/aiplatform.user roles/serviceusage.serviceUsageConsumer; do
+ROLES="roles/serviceusage.serviceUsageConsumer"
+if [ "$MODO" = "completo" ]; then ROLES="$ROLES roles/speech.client roles/aiplatform.user"; fi
+for ROL in $ROLES; do
   gcloud projects add-iam-policy-binding "$PROYECTO" --member="serviceAccount:$SA" --role="$ROL" --condition=None --quiet >/dev/null
 done
 for S in anthropic-key aula-codigo; do
@@ -97,11 +110,11 @@ else gcloud billing budgets create --billing-account="${CUENTA_PAGO#billingAccou
   --budget-amount="$MONTO" --filter-projects="projects/$PROYECTO" --threshold-rule=percent=0.5 --threshold-rule=percent=0.9 --threshold-rule=percent=1.0 --quiet >/dev/null \
   && echo "   creado." || echo "   no se pudo crear el aviso (el tope del aula sigue activo)."; fi
 
-paso "5/6 · Instalando el servicio (unos 3 a 5 minutos)"
+paso "5/6 · Instalando el servicio en modo $MODO (unos 3 a 5 minutos)"
 gcloud run deploy "$SERVICIO" --source "$AQUI" --region "$REGION" \
   --service-account "$SA" \
   --set-secrets "ANTHROPIC_API_KEY=anthropic-key:latest,CODIGO_ACCESO=aula-codigo:latest" \
-  --set-env-vars "PROYECTO=${PROYECTO},ORIGENES=https://pimienta6174.github.io,CUBETA_USO=${CUBETA},TOPE_GOOGLE_USD=${TOPE_USD}" \
+  --set-env-vars "PROYECTO=${PROYECTO},ORIGENES=https://pimienta6174.github.io,CUBETA_USO=${CUBETA},TOPE_GOOGLE_USD=${TOPE_USD},MODO_GOOGLE=${MODO},TOPE_CHIRP_TOTAL=${TOPE_CHIRP_TOTAL}" \
   --min-instances 0 --max-instances 1 --concurrency 40 --memory 512Mi --cpu 1 \
   --timeout 3600 --session-affinity --allow-unauthenticated --quiet
 URL=$(gcloud run services describe "$SERVICIO" --region "$REGION" --format="value(status.url)")

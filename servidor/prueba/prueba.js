@@ -3,7 +3,8 @@
 const { spawn } = require('child_process');
 const WebSocket = require('ws');
 const P = 8099, B = `http://localhost:${P}`, O = 'http://localhost:' + P;
-const env = { ...process.env, PORT: P, MODO_ENSAYO: '1', CODIGO_ACCESO: 'prueba123', ORIGENES: O };
+const env = { ...process.env, PORT: P, MODO_ENSAYO: '1', MODO_GOOGLE: process.argv[2] || 'completo', CODIGO_ACCESO: 'prueba123', ORIGENES: O };
+const GRATIS = env.MODO_GOOGLE === 'gratis';
 const srv = spawn(process.execPath, [__dirname + '/../server.js'], { env, stdio: ['ignore', 'pipe', 'inherit'] });
 let fallas = 0; const ok = (c, m) => { console.log((c ? 'bien ' : 'FALLA ') + m); if (!c) fallas++; };
 const h = (x = {}) => ({ 'Content-Type': 'application/json', Origin: O, ...x });
@@ -21,6 +22,7 @@ const h = (x = {}) => ({ 'Content-Type': 'application/json', Origin: O, ...x });
   ok(malo === 'rechazado', '/aula con código malo: rechazado');
   const msgs = await new Promise(res => {
     const w = new WebSocket(`ws://localhost:${P}/aula?codigo=prueba123`, { origin: O }), m = [];
+    w.on('error', () => res(m));
     w.on('message', d => m.push(JSON.parse(d)));
     w.on('open', async () => {
       w.send(JSON.stringify({ tipo: 'inicio' }));
@@ -29,7 +31,8 @@ const h = (x = {}) => ({ 'Content-Type': 'application/json', Origin: O, ...x });
       setTimeout(() => { w.close(); res(m); }, 300);
     });
   });
-  ok(msgs.some(x => x.tipo === 'listo') && msgs.some(x => x.tipo === 'parcial') && msgs.some(x => x.tipo === 'final'), '/aula: listo, parcial y final');
-  const u = await (await fetch(B + '/salud')).json(); ok(u.uso.ia === 1 && u.uso.oidoSeg > 2, 'uso del día contado');
+  if (GRATIS) ok(msgs.length === 0, 'modo gratis: /aula (Speech-to-Text) cerrado');
+  else ok(msgs.some(x => x.tipo === 'listo') && msgs.some(x => x.tipo === 'parcial') && msgs.some(x => x.tipo === 'final'), '/aula: listo, parcial y final');
+  const u = await (await fetch(B + '/salud')).json(); ok(u.uso.ia === 1 && (GRATIS ? u.modo === 'gratis' && u.uso.oidoSeg === 0 : u.uso.oidoSeg > 2), 'uso del día contado');
   srv.kill(); process.exit(fallas ? 1 : 0);
 })().catch(e => { console.error(e); srv.kill(); process.exit(1); });

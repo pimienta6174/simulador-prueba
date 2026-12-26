@@ -23,8 +23,9 @@ La orden se puede repetir sin daño: si la clave ya está guardada, no la vuelve
 
 - Solo responde a la página del aula (pimienta6174.github.io) y a quien tenga el código que trae el enlace.
 - Un solo servidor a la vez, que se apaga solo cuando nadie lo usa.
-- Topes diarios: 1.500 respuestas de participantes, 150.000 caracteres de voz y 240 minutos de voz a texto (variables `TOPE_IA_DIA`, `TOPE_VOZ_CHARS_DIA`, `TOPE_OIDO_MIN_DIA`).
-- Tope total de Google: el aula se detiene cuando lo cobrado por voz a texto y voces llega a $20.000 (estimado a precio de lista, sin descontar lo gratis; se guarda en Cloud Storage y sobrevive a reinicios). Además, aviso de presupuesto de Google por correo al 50, 90 y 100 %.
+- Modo gratis (el predeterminado): el dictado lo hace Chrome, las diez voces son Chirp 3 HD y el aula se detiene a los 60.000 caracteres de voz en total (el mes trae 1.000.000 gratis). Speech-to-Text y Gemini ni se encienden. El modo completo se instala con `MODO=completo` y solo con aprobación de Andrés.
+- Topes diarios: 300 respuestas de participantes, 20.000 caracteres de voz y 90 minutos de voz a texto (variables `TOPE_IA_DIA`, `TOPE_VOZ_CHARS_DIA`, `TOPE_OIDO_MIN_DIA`).
+- Tope total de Google en modo completo: el aula se detiene cuando lo cobrado por voz a texto y voces llega a $20.000 (estimado a precio de lista, sin descontar lo gratis; se guarda en Cloud Storage y sobrevive a reinicios). Además, aviso de presupuesto de Google por correo al 50, 90 y 100 %.
 - Anthropic es prepago: nunca gasta más de lo cargado.
 - El instalador nunca usa el proyecto abierto en la consola (p. ej. Finix): crea o escoge «tvetlabs-aula», muestra la cuenta de cobro y pide confirmación; si hay varias cuentas de cobro, se detiene.
 

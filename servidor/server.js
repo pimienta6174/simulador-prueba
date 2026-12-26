@@ -27,9 +27,9 @@ const PROYECTO = ENV.GOOGLE_CLOUD_PROJECT || ENV.PROYECTO || '';
 const MODELO_IA = 'claude-haiku-5-5';
 const MAX_TOKENS_IA = 1500;
 const TOPE = {
-  ia: Number(ENV.TOPE_IA_DIA || 1500),          // respuestas de participantes por día
-  vozChars: Number(ENV.TOPE_VOZ_CHARS_DIA || 150000), // caracteres de voz por día
-  oidoSeg: Number(ENV.TOPE_OIDO_MIN_DIA || 240) * 60,  // minutos de voz a texto por día
+  ia: Number(ENV.TOPE_IA_DIA || 300),          // respuestas de participantes por día
+  vozChars: Number(ENV.TOPE_VOZ_CHARS_DIA || 20000), // caracteres de voz por día
+  oidoSeg: Number(ENV.TOPE_OIDO_MIN_DIA || 90) * 60,  // minutos de voz a texto por día
 };
 const GEMINI_MODELO = ENV.GEMINI_TTS_MODELO || 'gemini-3.1-flash-tts-preview';
 const GEMINI_IDIOMA = ENV.GEMINI_TTS_IDIOMA || 'es-419';
@@ -38,6 +38,11 @@ const STT_REGION = 'us';
 // Tope acumulado de lo que cobra Google (voz a texto y voces), en dólares estimados con precio de lista y
 // sin descontar partes gratis. Se guarda en Cloud Storage para que sobreviva a los reinicios.
 const TOPE_GOOGLE_USD = Number(ENV.TOPE_GOOGLE_USD || 5);
+// MODO_GOOGLE=gratis (predeterminado): sin Speech-to-Text ni Gemini TTS (el dictado lo hace Chrome) y solo
+// voces Chirp 3 HD, con un tope total de caracteres muy por debajo del millón gratis de cada mes.
+// MODO_GOOGLE=completo: voz a texto con chirp_3 y Gemini para Rosa y Ernesto, con el tope en dólares.
+const MODO_GOOGLE = ENV.MODO_GOOGLE === 'completo' ? 'completo' : 'gratis';
+const TOPE_CHIRP_TOTAL = Number(ENV.TOPE_CHIRP_TOTAL || 60000);
 const CUBETA = ENV.CUBETA_USO || '';
 const PRECIO = { sttMin: 0.016, chirpChar: 30 / 1e6, geminiChar: 25 / 1e6 }; // gemini: ~14 caracteres por segundo y 25 fichas por segundo = 1,8 fichas por carácter, a US$10 por millón, con margen x1,4
 
@@ -70,9 +75,9 @@ async function guardarGasto() {
   if (!gastoSucio || ENSAYO || !CUBETA) return; gastoSucio = false;
   try { await archivoGasto().save(JSON.stringify(gasto), { contentType: 'application/json', resumable: false }); } catch (e) { gastoSucio = true; console.error('no pude guardar el gasto', e.message); }
 }
-setInterval(guardarGasto, 10e3).unref();
+setInterval(guardarGasto, 60e3).unref(); // una escritura por minuto como mucho: queda dentro de lo gratis de Cloud Storage
 process.on('SIGTERM', async () => { await guardarGasto(); process.exit(0); });
-const googleAgotado = () => !gastoListo || gasto.usd >= TOPE_GOOGLE_USD;
+const googleAgotado = () => !gastoListo || (MODO_GOOGLE === 'gratis' ? gasto.chirpChars >= TOPE_CHIRP_TOTAL : gasto.usd >= TOPE_GOOGLE_USD);
 function cobra(tipo, cantidad) {
   if (tipo === 'stt') { gasto.sttSeg += cantidad; gasto.usd += cantidad / 60 * PRECIO.sttMin; }
   if (tipo === 'chirp') { gasto.chirpChars += cantidad; gasto.usd += cantidad * PRECIO.chirpChar; }
@@ -193,6 +198,7 @@ async function sintetizar(p, texto) {
     return { audio: r.audioContent, motor: 'chirp3-hd:' + voz };
   };
   if (conf.motor !== 'gemini-tts') return chirp(conf.voz);
+  if (MODO_GOOGLE === 'gratis') return chirp(conf.respaldoChirp || conf.voz);
   try {
     const pedido = tts().synthesizeSpeech({
       input: { text: texto, prompt: `${conf.estilo} ${VOCES.estiloComun}` },
@@ -215,6 +221,7 @@ async function rutaVoz(req, res) {
   const texto = String(b.texto || '').trim().slice(0, 600);
   if (!texto) return json(res, 400, { error: 'sin_texto' });
   if (u.vozChars + texto.length > TOPE.vozChars) return json(res, 429, { error: 'tope_diario' });
+  if (MODO_GOOGLE === 'gratis' && gasto.chirpChars + texto.length > TOPE_CHIRP_TOTAL) return json(res, 402, { error: 'tope_total' });
   if (!VOCES.participantes[p]) return json(res, 400, { error: 'participante' });
   if (googleAgotado()) return json(res, 402, { error: 'tope_total' });
   u.vozChars += texto.length;
@@ -309,7 +316,7 @@ const servidor = http.createServer(async (req, res) => {
     if (req.method === 'OPTIONS') { res.writeHead(origenOk(req.headers.origin) ? 204 : 403); return res.end(); }
     if (url.pathname === '/salud') {
       const u = usoHoy();
-      return json(res, 200, { ok: true, ensayo: ENSAYO, modelo: MODELO_IA, agotado: googleAgotado(), gastoGoogleUsd: Math.round(gasto.usd * 1000) / 1000, topeGoogleUsd: TOPE_GOOGLE_USD, uso: u, topes: { ia: TOPE.ia, vozChars: TOPE.vozChars, oidoMin: TOPE.oidoSeg / 60 } });
+      return json(res, 200, { ok: true, ensayo: ENSAYO, modo: MODO_GOOGLE, modelo: MODELO_IA, vozCharsTotal: gasto.chirpChars, topeVozCharsTotal: MODO_GOOGLE === 'gratis' ? TOPE_CHIRP_TOTAL : null, agotado: googleAgotado(), gastoGoogleUsd: Math.round(gasto.usd * 1000) / 1000, topeGoogleUsd: TOPE_GOOGLE_USD, uso: u, topes: { ia: TOPE.ia, vozChars: TOPE.vozChars, oidoMin: TOPE.oidoSeg / 60 } });
     }
     if (AULA_LOCAL && req.method === 'GET' && !url.pathname.startsWith('/ia') && !url.pathname.startsWith('/voz')) {
       const f = path.join(AULA_LOCAL, url.pathname === '/' ? 'index.html' : decodeURIComponent(url.pathname));
@@ -335,11 +342,11 @@ const servidor = http.createServer(async (req, res) => {
 const wss = new WebSocketServer({ noServer: true, maxPayload: 256 * 1024 });
 servidor.on('upgrade', (req, sock, cabeza) => {
   const url = new URL(req.url, 'http://x');
-  if (url.pathname !== '/aula' || !origenOk(req.headers.origin) || !codigoOk(url.searchParams.get('codigo')) || !porIp(ipDe(req), 'aula', 60)) {
+  if (url.pathname !== '/aula' || MODO_GOOGLE !== 'completo' || !origenOk(req.headers.origin) || !codigoOk(url.searchParams.get('codigo')) || !porIp(ipDe(req), 'aula', 60)) {
     sock.write('HTTP/1.1 403 Forbidden\r\n\r\n'); return sock.destroy();
   }
   wss.handleUpgrade(req, sock, cabeza, ws => aula(ws, req));
 });
 
 cargarGasto();
-servidor.listen(PUERTO, () => console.log(`Aula lista en el puerto ${PUERTO}${ENSAYO ? ' (modo ensayo, sin servicios pagos)' : ''}`));
+servidor.listen(PUERTO, () => console.log(`Aula lista en el puerto ${PUERTO}, modo ${MODO_GOOGLE}${ENSAYO ? ' (ensayo, sin servicios pagos)' : ''}`));
