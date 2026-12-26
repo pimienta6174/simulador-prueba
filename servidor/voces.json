@@ -1,0 +1,16 @@
+{
+  "nota": "Voz fija de cada participante del aula simulada. Voz del profesor a texto: Google Speech-to-Text, modelo chirp_3, es-US, StreamingRecognize en punto regional us. Muestras: https://claude.ai/artifact/2Ajfmg2JRhWfZNZgU43Ft2 (aprobadas por Andrés el 25-dic). Rosa y Ernesto usan Gemini TTS con instrucción de edad; si en la prueba tardan más que Chirp 3 HD, se pasan a Chirp 3 HD con la misma voz.",
+  "estiloComun": "Colombian Spanish accent from Bogotá (c and z sound like s). Natural, conversational pace.",
+  "participantes": {
+    "valentina": {"motor": "chirp3-hd", "voz": "Leda"},
+    "mateo":     {"motor": "chirp3-hd", "voz": "Enceladus"},
+    "daniela":   {"motor": "chirp3-hd", "voz": "Autonoe"},
+    "jhon":      {"motor": "chirp3-hd", "voz": "Puck"},
+    "marcela":   {"motor": "chirp3-hd", "voz": "Kore"},
+    "luis":      {"motor": "chirp3-hd", "voz": "Zubenelgenubi"},
+    "wilson":    {"motor": "chirp3-hd", "voz": "Algenib"},
+    "gloria":    {"motor": "chirp3-hd", "voz": "Achernar"},
+    "rosa":      {"motor": "gemini-tts", "voz": "Gacrux", "respaldoChirp": "Sulafat", "estilo": "A 68-year-old Colombian grandmother from Bogotá, Colombian Spanish accent (c and z sound like s). Elderly voice: a little shaky, gentle, unhurried, affectionate."},
+    "ernesto":   {"motor": "gemini-tts", "voz": "Charon", "respaldoChirp": "Charon", "estilo": "A 72-year-old Colombian farmer from Boyacá, rural Colombian Spanish accent (c and z sound like s). Elderly voice: slightly hoarse, a bit slow and unhurried, warm."}
+  }
+}
