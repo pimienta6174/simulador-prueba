@@ -1082,8 +1082,44 @@ function esperaSalon(){setTimeout(ajustaRejilla,50);setTimeout(ajustaRejilla,800
  const mira=()=>{if(fin)return;let ok=0;for(const s of est){const v=document.querySelector(`#e-${s.id} .cam video.on`);const y=!s.cam||(v&&v.readyState>=3);if(y){ok++;$('pc-'+s.id)?.classList.add('ya')}}
   PC.bar.style.width=Math.round(ok/est.length*100)+'%';PC.t.textContent=ok<est.length?'Sus participantes se están conectando · '+ok+' de '+est.length:'Todos conectados. ¡Adelante!';
   if(ok>=est.length||Date.now()-t1>10000){fin=true;setTimeout(pcFin,500)}else setTimeout(mira,250)};mira()}
+// Versión definitiva: servicio propio (voz a texto de Google, participantes con Claude Haiku y voces de Google).
+// Se activa con ?servidor=https://...&codigo=... (queda guardado en este navegador; ?servidor=no lo quita).
+// Si el servicio no responde, el aula sigue por el camino de siempre.
+const SERV=(()=>{try{const q=new URLSearchParams(location.search);let s=q.get('servidor'),c=q.get('codigo');
+ if(s==='no'){localStorage.removeItem('aulaServidor');localStorage.removeItem('aulaCodigo');s=null}
+ else if(s){localStorage.setItem('aulaServidor',s.replace(/\/+$/,''));if(c)localStorage.setItem('aulaCodigo',c)}
+ if(q.has('codigo')){q.delete('codigo');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}
+ const u=localStorage.getItem('aulaServidor');return u?{url:u,codigo:localStorage.getItem('aulaCodigo')||''}:null}catch(e){return null}})();
+if(SERV)window.__serv={SM:()=>SM,servSM:()=>servSM,tts:()=>tts,dict:()=>dict,sample:()=>sample};
+const SERVP=SERV?Promise.race([fetch(SERV.url+'/salud').then(r=>r.ok).catch(()=>false),new Promise(r=>setTimeout(()=>r(false),4000))]):Promise.resolve(false);
+const servSM=async(prompt,o={})=>{const r=await fetch(SERV.url+'/ia',{method:'POST',headers:{'Content-Type':'application/json','X-Codigo':SERV.codigo},body:JSON.stringify({prompt}),signal:o.signal});
+ if(!r.ok)throw Object.assign(new Error('servidor '+r.status),{code:r.status===429?'tope':'servidor'});
+ const lee=r.body.getReader(),dec=new TextDecoder();let text='';
+ for(;;){const {done,value}=await lee.read();if(done)break;text+=dec.decode(value,{stream:true});if(o.onText)try{o.onText({text})}catch(e){}}
+ if(!text)throw Object.assign(new Error('respuesta vacía'),{code:'vacia'});return {text}};
+const servTts=()=>{let cur=null,resp=null;const web=webTts();
+ return {conInicio:true,servidor:true,
+  speak:async(texto,o={})=>{try{const r=await fetch(SERV.url+'/voz',{method:'POST',headers:{'Content-Type':'application/json','X-Codigo':SERV.codigo},body:JSON.stringify({participante:o.quien,texto})});
+    if(!r.ok)throw new Error('voz '+r.status);const url=URL.createObjectURL(await r.blob());
+    await new Promise(res=>{const a=new Audio(url);cur=a;resp=res;a.onplaying=()=>{if(o.alEmpezar)o.alEmpezar()};a.onended=a.onerror=()=>res();a.play().catch(()=>res())});
+    URL.revokeObjectURL(url);cur=null}
+   catch(e){console.warn('[aula voz] respaldo del navegador',e.message);if(web)return web.speak(texto,o)}},
+  stop:()=>{if(cur){cur.pause();cur=null;if(resp)resp()}if(web)web.stop()}}};
+const servDict=()=>{let ws=null,ctx=null,nodo=null,mic=null,oye=false,ultParcial='',cbP=()=>{},cbF=()=>{},cbS=()=>{};
+ const abreWs=()=>new Promise((ok,no)=>{if(ws&&ws.readyState===1)return ok();ws=new WebSocket(SERV.url.replace(/^http/,'ws')+'/aula?codigo='+encodeURIComponent(SERV.codigo));ws.binaryType='arraybuffer';
+  ws.onopen=()=>ok();ws.onerror=()=>no(Object.assign(new Error('sin conexión'),{code:'unavailable'}));ws.onclose=()=>{if(oye){oye=false;cbS({state:'idle'})}};
+  ws.onmessage=ev=>{if(!oye)return;let m;try{m=JSON.parse(ev.data)}catch(e){return}
+   if(m.tipo==='parcial'){ultParcial=m.texto;cbP({text:m.texto})}else if(m.tipo==='final'){ultParcial='';cbF({text:m.texto})}else if(m.tipo==='error'&&m.error==='tope_diario'){$('vivo').textContent='Se alcanzó el uso de hoy. Escríbales en el chat.'}}});
+ const abreMic=async()=>{if(nodo)return;mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,channelCount:1}});
+  ctx=new AudioContext();const cod=`class P extends AudioWorkletProcessor{constructor(){super();this.r=sampleRate/16000;this.acc=0;this.sum=0;this.n=0;this.buf=new Int16Array(1600);this.i=0}
+   process(ins){const c=ins[0]&&ins[0][0];if(!c)return true;for(let k=0;k<c.length;k++){this.sum+=c[k];this.n++;this.acc+=1;if(this.acc>=this.r){this.acc-=this.r;const v=Math.max(-1,Math.min(1,this.sum/this.n));this.sum=0;this.n=0;this.buf[this.i++]=v<0?v*32768:v*32767;if(this.i===this.buf.length){this.port.postMessage(this.buf.slice().buffer,[]);this.i=0}}}return true}}registerProcessor('pcm16',P)`;
+  await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([cod],{type:'text/javascript'})));
+  nodo=new AudioWorkletNode(ctx,'pcm16');nodo.port.onmessage=ev=>{if(oye&&ws&&ws.readyState===1)ws.send(ev.data)};ctx.createMediaStreamSource(mic).connect(nodo)};
+ return {servidor:true,onPartial:f=>{cbP=f},onFinal:f=>{cbF=f},onState:f=>{cbS=f},
+  start:async()=>{try{await abreMic()}catch(e){throw Object.assign(e,{code:'not_granted'})}await abreWs();if(ctx.state==='suspended')await ctx.resume();ultParcial='';oye=true;ws.send(JSON.stringify({tipo:'inicio'}));cbS({state:'listening'})},
+  stop:async()=>{if(!oye)return;oye=false;if(ws&&ws.readyState===1)ws.send(JSON.stringify({tipo:'pausa'}));if(ultParcial){const t=ultParcial;ultParcial='';cbF({text:t})}cbS({state:'idle'})}}};
 // capacidades
-(async()=>{try{const sm=await claude.use('sample');if(sm){const tope=(pr,ms)=>Promise.race([pr,new Promise((_,no)=>setTimeout(()=>no(Object.assign(new Error('La respuesta tardó demasiado'),{code:'tiempo'})),ms))]);SM=sm;sample=Object.create(sm);sample.json=(...a)=>tope(sm.json(...a),30000);if(sm.text)sample.text=(...a)=>tope(sm.text(...a),30000)}}catch(e){}if(!sample){$('estIA').textContent='Respuestas básicas: en esta página los participantes no usan inteligencia artificial.';$('avisoBasico').hidden=false}})();
+(async()=>{if(await SERVP){SM=servSM;sample={json:(p,o)=>SM(p,o).then(a=>iaJSON('',a.text)),text:(p,o)=>SM(p,o)};$('estIA').textContent='';return}try{const sm=await claude.use('sample');if(sm){const tope=(pr,ms)=>Promise.race([pr,new Promise((_,no)=>setTimeout(()=>no(Object.assign(new Error('La respuesta tardó demasiado'),{code:'tiempo'})),ms))]);SM=sm;sample=Object.create(sm);sample.json=(...a)=>tope(sm.json(...a),30000);if(sm.text)sample.text=(...a)=>tope(sm.text(...a),30000)}}catch(e){}if(!sample){$('estIA').textContent='Respuestas básicas: en esta página los participantes no usan inteligencia artificial.';$('avisoBasico').hidden=false}})();
 
 // Respaldo fuera del visor de Claude: voz a texto y voces del navegador
 const webDict=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;return {web:true,SR}};
@@ -1096,8 +1132,8 @@ const webTts=()=>{if(!window.speechSynthesis)return null;
   const lista=gen.length?gen:pool;if(lista.length)u.voice=lista[i%lista.length];u.lang=u.voice?u.voice.lang:'es-CO';
   const viejo=VIEJ.includes(q);u.pitch=(f?1.15:.85)+((i%5)-2)*.05-(viejo?.08:0);u.rate=viejo?.9:1+((i%3)-1)*.06;
   u.onstart=()=>{if(o.alEmpezar)o.alEmpezar()};u.onend=res;u.onerror=res;speechSynthesis.speak(u)}),stop:()=>speechSynthesis.cancel(),conInicio:true}};
-(async()=>{try{tts=await claude.use('tts')}catch(e){}if(!tts)tts=webTts();else{const ya=()=>{if(bocaPend){const b=bocaPend;bocaPend=null;b()}};try{tts.onLine&&tts.onLine(ya)}catch(e){}try{tts.onState&&tts.onState(({state})=>{if(state==='speaking')ya()})}catch(e){}}})();
-(async()=>{try{dict=await claude.use('dictation')}catch(e){}if(!dict)dict=webDict();if(!dict)return;
+(async()=>{try{tts=(await SERVP)?servTts():await claude.use('tts')}catch(e){}if(!tts)tts=webTts();else{const ya=()=>{if(bocaPend){const b=bocaPend;bocaPend=null;b()}};try{tts.onLine&&tts.onLine(ya)}catch(e){}try{tts.onState&&tts.onState(({state})=>{if(state==='speaking')ya()})}catch(e){}}})();
+(async()=>{try{dict=(await SERVP)?servDict():await claude.use('dictation')}catch(e){}if(!dict)dict=webDict();if(!dict)return;
  const m=$('mic');m.disabled=false;m.title='';
  if(dict.web){
   let abierto=false,rec=null,vivoRec=false,cola=[],espera=null;
