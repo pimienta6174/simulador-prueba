@@ -1091,9 +1091,10 @@ const SERV=(()=>{try{const q=new URLSearchParams(location.search);let s=q.get('s
  if(q.has('codigo')){q.delete('codigo');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}
  const u=localStorage.getItem('aulaServidor');return u?{url:u,codigo:localStorage.getItem('aulaCodigo')||''}:null}catch(e){return null}})();
 if(SERV)window.__serv={SM:()=>SM,servSM:()=>servSM,tts:()=>tts,dict:()=>dict,sample:()=>sample};
-const SERVP=SERV?Promise.race([fetch(SERV.url+'/salud').then(r=>r.ok).catch(()=>false),new Promise(r=>setTimeout(()=>r(false),4000))]):Promise.resolve(false);
+const avisoTope=()=>{const e=document.getElementById('estIA');if(e)e.textContent='Se acabó el saldo de esta prueba: el aula sigue con respuestas básicas y voces del navegador.'};
+const SERVP=SERV?Promise.race([fetch(SERV.url+'/salud').then(r=>r.json()).then(j=>{if(j.agotado){setTimeout(avisoTope,1500);return false}return !!j.ok}).catch(()=>false),new Promise(r=>setTimeout(()=>r(false),4000))]):Promise.resolve(false);
 const servSM=async(prompt,o={})=>{const r=await fetch(SERV.url+'/ia',{method:'POST',headers:{'Content-Type':'application/json','X-Codigo':SERV.codigo},body:JSON.stringify({prompt}),signal:o.signal});
- if(!r.ok)throw Object.assign(new Error('servidor '+r.status),{code:r.status===429?'tope':'servidor'});
+ if(r.status===402)avisoTope();if(!r.ok)throw Object.assign(new Error('servidor '+r.status),{code:r.status===429||r.status===402?'tope':'servidor'});
  const lee=r.body.getReader(),dec=new TextDecoder();let text='';
  for(;;){const {done,value}=await lee.read();if(done)break;text+=dec.decode(value,{stream:true});if(o.onText)try{o.onText({text})}catch(e){}}
  if(!text)throw Object.assign(new Error('respuesta vacía'),{code:'vacia'});return {text}};
@@ -1109,7 +1110,7 @@ const servDict=()=>{let ws=null,ctx=null,nodo=null,mic=null,oye=false,ultParcial
  const abreWs=()=>new Promise((ok,no)=>{if(ws&&ws.readyState===1)return ok();ws=new WebSocket(SERV.url.replace(/^http/,'ws')+'/aula?codigo='+encodeURIComponent(SERV.codigo));ws.binaryType='arraybuffer';
   ws.onopen=()=>ok();ws.onerror=()=>no(Object.assign(new Error('sin conexión'),{code:'unavailable'}));ws.onclose=()=>{if(oye){oye=false;cbS({state:'idle'})}};
   ws.onmessage=ev=>{if(!oye)return;let m;try{m=JSON.parse(ev.data)}catch(e){return}
-   if(m.tipo==='parcial'){ultParcial=m.texto;cbP({text:m.texto})}else if(m.tipo==='final'){ultParcial='';cbF({text:m.texto})}else if(m.tipo==='error'&&m.error==='tope_diario'){$('vivo').textContent='Se alcanzó el uso de hoy. Escríbales en el chat.'}}});
+   if(m.tipo==='parcial'){ultParcial=m.texto;cbP({text:m.texto})}else if(m.tipo==='final'){ultParcial='';cbF({text:m.texto})}else if(m.tipo==='error'&&(m.error==='tope_diario'||m.error==='tope_total')){$('vivo').textContent=m.error==='tope_total'?'Se acabó el saldo de esta prueba. Escríbales en el chat.':'Se alcanzó el uso de hoy. Escríbales en el chat.'}}});
  const abreMic=async()=>{if(nodo)return;mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,channelCount:1}});
   ctx=new AudioContext();const cod=`class P extends AudioWorkletProcessor{constructor(){super();this.r=sampleRate/16000;this.acc=0;this.sum=0;this.n=0;this.buf=new Int16Array(1600);this.i=0}
    process(ins){const c=ins[0]&&ins[0][0];if(!c)return true;for(let k=0;k<c.length;k++){this.sum+=c[k];this.n++;this.acc+=1;if(this.acc>=this.r){this.acc-=this.r;const v=Math.max(-1,Math.min(1,this.sum/this.n));this.sum=0;this.n=0;this.buf[this.i++]=v<0?v*32768:v*32767;if(this.i===this.buf.length){this.port.postMessage(this.buf.slice().buffer,[]);this.i=0}}}return true}}registerProcessor('pcm16',P)`;

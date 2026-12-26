@@ -35,6 +35,11 @@ const GEMINI_MODELO = ENV.GEMINI_TTS_MODELO || 'gemini-3.1-flash-tts-preview';
 const GEMINI_IDIOMA = ENV.GEMINI_TTS_IDIOMA || 'es-419';
 const GEMINI_MAX_MS = Number(ENV.GEMINI_MAX_MS || 6000);
 const STT_REGION = 'us';
+// Tope acumulado de lo que cobra Google (voz a texto y voces), en dólares estimados con precio de lista y
+// sin descontar partes gratis. Se guarda en Cloud Storage para que sobreviva a los reinicios.
+const TOPE_GOOGLE_USD = Number(ENV.TOPE_GOOGLE_USD || 5);
+const CUBETA = ENV.CUBETA_USO || '';
+const PRECIO = { sttMin: 0.016, chirpChar: 30 / 1e6, geminiChar: 25 / 1e6 }; // gemini: ~14 caracteres por segundo y 25 fichas por segundo = 1,8 fichas por carácter, a US$10 por millón, con margen x1,4
 
 if (!ENSAYO && !CODIGO) {
   console.error('Falta CODIGO_ACCESO: el servicio no arranca sin candado.');
@@ -47,6 +52,33 @@ const VOCES = JSON.parse(fs.readFileSync(path.join(__dirname, 'voces.json'), 'ut
 const hoyBogota = () => new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10);
 let uso = { dia: hoyBogota(), ia: 0, vozChars: 0, oidoSeg: 0 };
 const usoHoy = () => { const d = hoyBogota(); if (uso.dia !== d) uso = { dia: d, ia: 0, vozChars: 0, oidoSeg: 0 }; return uso; };
+
+// ---------- gasto acumulado de Google ----------
+let gasto = { usd: 0, sttSeg: 0, chirpChars: 0, geminiChars: 0, desde: new Date().toISOString() };
+let gastoListo = false, gastoSucio = false;
+let _archivo = null;
+const archivoGasto = () => _archivo || (_archivo = new (require('@google-cloud/storage').Storage)().bucket(CUBETA).file('gasto-google.json'));
+async function cargarGasto() {
+  if (ENSAYO || !CUBETA) { gastoListo = ENSAYO; if (!CUBETA && !ENSAYO) console.error('Falta CUBETA_USO: Google queda apagado.'); return; }
+  try {
+    const [d] = await archivoGasto().download(); gasto = { ...gasto, ...JSON.parse(String(d)) }; gastoListo = true;
+  } catch (e) {
+    if (e.code === 404) { gastoListo = true; gastoSucio = true; } else { console.error('no pude leer el gasto', e.message); setTimeout(cargarGasto, 15e3); }
+  }
+}
+async function guardarGasto() {
+  if (!gastoSucio || ENSAYO || !CUBETA) return; gastoSucio = false;
+  try { await archivoGasto().save(JSON.stringify(gasto), { contentType: 'application/json', resumable: false }); } catch (e) { gastoSucio = true; console.error('no pude guardar el gasto', e.message); }
+}
+setInterval(guardarGasto, 10e3).unref();
+process.on('SIGTERM', async () => { await guardarGasto(); process.exit(0); });
+const googleAgotado = () => !gastoListo || gasto.usd >= TOPE_GOOGLE_USD;
+function cobra(tipo, cantidad) {
+  if (tipo === 'stt') { gasto.sttSeg += cantidad; gasto.usd += cantidad / 60 * PRECIO.sttMin; }
+  if (tipo === 'chirp') { gasto.chirpChars += cantidad; gasto.usd += cantidad * PRECIO.chirpChar; }
+  if (tipo === 'gemini') { gasto.geminiChars += cantidad; gasto.usd += cantidad * PRECIO.geminiChar; }
+  gastoSucio = true;
+}
 
 // ---------- límite por IP (ventana de 10 minutos) ----------
 const ventanas = new Map();
@@ -108,6 +140,7 @@ function leerJSON(req, max) {
 async function rutaIA(req, res) {
   const u = usoHoy();
   if (u.ia >= TOPE.ia) return json(res, 429, { error: 'tope_diario' });
+  if (googleAgotado()) return json(res, 402, { error: 'tope_total' });
   if (!porIp(ipDe(req), 'ia', 400)) return json(res, 429, { error: 'demasiadas' });
   const b = await leerJSON(req, 64 * 1024);
   const prompt = String(b.prompt || '').slice(0, 40000);
@@ -156,6 +189,7 @@ async function sintetizar(p, texto) {
       voice: { languageCode: 'es-US', name: `es-US-Chirp3-HD-${voz}` },
       audioConfig: { audioEncoding: 'MP3' },
     });
+    cobra('chirp', texto.length);
     return { audio: r.audioContent, motor: 'chirp3-hd:' + voz };
   };
   if (conf.motor !== 'gemini-tts') return chirp(conf.voz);
@@ -166,6 +200,7 @@ async function sintetizar(p, texto) {
       audioConfig: { audioEncoding: 'MP3' },
     });
     const [r] = await Promise.race([pedido, espera(GEMINI_MAX_MS).then(() => { throw new Error('gemini lento'); })]);
+    cobra('gemini', texto.length);
     return { audio: r.audioContent, motor: 'gemini-tts:' + conf.voz };
   } catch (e) {
     console.warn('gemini-tts -> chirp', p, e.message);
@@ -181,6 +216,7 @@ async function rutaVoz(req, res) {
   if (!texto) return json(res, 400, { error: 'sin_texto' });
   if (u.vozChars + texto.length > TOPE.vozChars) return json(res, 429, { error: 'tope_diario' });
   if (!VOCES.participantes[p]) return json(res, 400, { error: 'participante' });
+  if (googleAgotado()) return json(res, 402, { error: 'tope_total' });
   u.vozChars += texto.length;
   const t0 = Date.now();
   if (ENSAYO) {
@@ -247,7 +283,9 @@ function aula(ws, req) {
     const u = usoHoy();
     const seg = dato.length / BYTES_SEG;
     if (u.oidoSeg + seg > TOPE.oidoSeg) { manda({ tipo: 'error', error: 'tope_diario' }); activo = false; cerrarFlujo(); return; }
+    if (googleAgotado()) { manda({ tipo: 'error', error: 'tope_total' }); activo = false; cerrarFlujo(); return; }
     u.oidoSeg += seg; bytes += dato.length;
+    if (!ENSAYO) cobra('stt', seg);
     if (ENSAYO) {
       const antes = Math.floor(ensayoBytes / BYTES_SEG); ensayoBytes += dato.length;
       if (Math.floor(ensayoBytes / BYTES_SEG) > antes) manda({ tipo: 'parcial', texto: 'Hola a todos' });
@@ -271,7 +309,7 @@ const servidor = http.createServer(async (req, res) => {
     if (req.method === 'OPTIONS') { res.writeHead(origenOk(req.headers.origin) ? 204 : 403); return res.end(); }
     if (url.pathname === '/salud') {
       const u = usoHoy();
-      return json(res, 200, { ok: true, ensayo: ENSAYO, modelo: MODELO_IA, uso: u, topes: { ia: TOPE.ia, vozChars: TOPE.vozChars, oidoMin: TOPE.oidoSeg / 60 } });
+      return json(res, 200, { ok: true, ensayo: ENSAYO, modelo: MODELO_IA, agotado: googleAgotado(), gastoGoogleUsd: Math.round(gasto.usd * 1000) / 1000, topeGoogleUsd: TOPE_GOOGLE_USD, uso: u, topes: { ia: TOPE.ia, vozChars: TOPE.vozChars, oidoMin: TOPE.oidoSeg / 60 } });
     }
     if (AULA_LOCAL && req.method === 'GET' && !url.pathname.startsWith('/ia') && !url.pathname.startsWith('/voz')) {
       const f = path.join(AULA_LOCAL, url.pathname === '/' ? 'index.html' : decodeURIComponent(url.pathname));
@@ -303,4 +341,5 @@ servidor.on('upgrade', (req, sock, cabeza) => {
   wss.handleUpgrade(req, sock, cabeza, ws => aula(ws, req));
 });
 
+cargarGasto();
 servidor.listen(PUERTO, () => console.log(`Aula lista en el puerto ${PUERTO}${ENSAYO ? ' (modo ensayo, sin servicios pagos)' : ''}`));
